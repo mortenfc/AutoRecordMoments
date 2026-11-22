@@ -11,7 +11,7 @@
 <nav aria-label="Main navigation"><a href="index.html">Home</a><a href="guide.html">User guide</a><a href="account-deletion.html">Delete account</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
 
         <h1>Privacy Policy for Auto Record Moments</h1>
-        <p class="last-updated">Last updated: October 27, 2026</p>
+        <p class="last-updated">Last updated: November 22, 2026</p>
 
         <p>This policy describes the current app developed in the AutoRecordMomentsPro repository; older app versions may not offer all optional features described here. This privacy policy governs your use of the software application "Auto Record Moments" (the "Application") for mobile devices.</p>
 
@@ -38,9 +38,9 @@
         <h3>Cloud transcription providers</h3>
         <p>Cloud transcription uploads the selected recording to Firebase Cloud Functions, which forward it to the provider for the model you choose:</p>
         <ul>
-            <li><strong>Google Gemini API</strong> for the Gemini transcription models.</li>
-            <li><strong>Microsoft Azure AI Speech</strong> for the MAI-Transcribe model.</li>
-            <li><strong>ElevenLabs</strong> (Scribe) as a second pass, only when you turn on word-timing enhancement.</li>
+            <li><strong>Google Gemini API</strong> for Gemini 3.5 Transcribe (and Gemini 3.6 Flash in older app versions).</li>
+            <li><strong>Microsoft Azure AI Speech</strong> for MAI-Transcribe 2, the default model.</li>
+            <li><strong>ElevenLabs</strong> for the Scribe v2 model, and as a second pass when you turn on word-timing enhancement for another model.</li>
         </ul>
         <p>We attempt to delete uploaded audio from our storage when the job finishes. An hourly cleanup removes abandoned uploads older than one hour, normally within about two hours of upload. Service failures can delay deletion; cleanup is retried. Each provider processes the audio under its own terms and privacy policy.</p>
 
