@@ -3,46 +3,279 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Rolling audio recording, speaker-triggered saving and customizable transcription for Android.">
-<title>Capture the moments that matter — Auto Record Moments</title>
+<meta name="description" content="Auto Record Moments keeps a rolling audio buffer on your Android phone so you can save recent moments, auto-save by speaker, and transcribe on your device.">
+<meta property="og:title" content="Auto Record Moments, Catch the moment even after it happened">
+<meta property="og:description" content="Rolling audio buffer, speaker-triggered saving, and on-device AI transcription and summaries for Android.">
+<meta property="og:image" content="https://autorecordmoments.com/assets/og-banner.png">
+<meta property="og:type" content="website">
+<title>Auto Record Moments | Rolling Audio Recorder for Android</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="site.css">
 </head>
-<body><main>
-<nav aria-label="Main navigation"><a href="index.html">Home</a><a href="guide.html">User guide</a><a href="account-deletion.html">Delete account</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
-<h1>Catch the moment.<br>Even after it happened.</h1>
-<p class="lead">Auto Record Moments keeps a rolling audio buffer on your Android phone. Start recording, then save the conversation, idea or sound you want to keep from the recent past.</p>
-<p>Choose a quick preset or make it your own: recording quality, buffer duration, voice-triggered saving and transcription all have settings you can tune.</p>
-<p class="note">This site describes the latest app developed in the private AutoRecordMomentsPro repository. Features depend on your installed version and phone; older releases may not include everything described here.</p>
-<h2>More than a record button</h2>
-<ul>
-<li><strong>Save the recent past.</strong> Keep a rolling buffer and save from the app or recording notification.</li>
-<li><strong>Auto-save by speaker.</strong> Enroll a voice and choose when its conversations should be saved.</li>
-<li><strong>Keep the sound you want.</strong> Preserve the full recording or trim away non-speech when saving.</li>
-<li><strong>Turn conversations into text.</strong> Use on-device or cloud transcription with speaker labels. Available acceleration and models depend on your phone.</li>
-</ul>
-<h2>Your recordings, your settings</h2>
-<p>Choose <strong>App theme</strong> at the top of Settings: follow your system theme, or keep the app in Light or Dark mode. The choice is saved on your device.</p>
-<p>Start with Small Moments, Typical Use, Extended Buffer or Music and detail. Then adjust sample rate, bit depth and buffer duration, with estimates for memory, file size and battery impact.</p>
-<p>Fine-tune voice recognition, quiet time before saving and whether short conversations join into one file. Choose transcription language, speaker separation and local or cloud processing.</p>
-<p><a href="guide.html">Explore customization and get started →</a></p>
-<h2>See the current app</h2>
-<p>Captured from the version 3.0.0 development build on 8 October 2026 (UTC). Available options vary by device.</p>
-<div class="screenshots">
-<figure><a href="screenshots/2026-10-08/01-home.png"><img loading="lazy" src="screenshots/2026-10-08/01-home.png" width="1080" height="1920" alt="Rolling recording and quick actions"></a><figcaption>Rolling recording and quick actions</figcaption></figure>
-<figure><a href="screenshots/2026-10-08/02-settings.png"><img loading="lazy" src="screenshots/2026-10-08/02-settings.png" width="1080" height="1920" alt="Recording and automatic-save settings"></a><figcaption>Recording and automatic-save settings</figcaption></figure>
-<figure><a href="screenshots/2026-10-08/03-audio-presets.png"><img loading="lazy" src="screenshots/2026-10-08/03-audio-presets.png" width="1080" height="1920" alt="Audio presets"></a><figcaption>Audio presets</figcaption></figure>
-<figure><a href="screenshots/2026-10-08/04-auto-save.png"><img loading="lazy" src="screenshots/2026-10-08/04-auto-save.png" width="1080" height="1920" alt="Conversation and silence controls"></a><figcaption>Conversation and silence controls</figcaption></figure>
-<figure><a href="screenshots/2026-10-08/05-transcription.png"><img loading="lazy" src="screenshots/2026-10-08/05-transcription.png" width="1080" height="1920" alt="On-device speaker separation and word timing"></a><figcaption>On-device speaker separation and word timing</figcaption></figure>
-<figure><a href="screenshots/2026-10-08/06-audio-quality.png"><img loading="lazy" src="screenshots/2026-10-08/06-audio-quality.png" width="1080" height="1920" alt="Sample rate and bit depth"></a><figcaption>Sample rate and bit depth</figcaption></figure>
-<figure><a href="screenshots/2026-10-08/07-home-dark.png"><img loading="lazy" src="screenshots/2026-10-08/07-home-dark.png" width="1080" height="1920" alt="Home in dark mode"></a><figcaption>Home in dark mode</figcaption></figure>
-</div>
-<h2>Choose how your audio is processed</h2>
-<p>On-device processing works offline after the required models are downloaded. Cloud transcription uses credits and uploads the selected audio. With cloud fallback, the app asks before uploading; Always Cloud uses your selected cloud model. Signing in also synchronizes settings and speaker profiles, including speaker samples where present.</p>
-<p><a href="privacy.html">Read what is stored, shared and retained</a></p>
-<h2 id="account-deletion">Account deletion and support</h2>
-<p>In the current app, open Settings and select <strong>Delete Account Permanently</strong> in the account section. Saved recordings on your phone are not removed by account deletion, and limited payment and abuse-prevention records remain.</p>
-<p><a href="account-deletion.html">Full deletion instructions and retained-data details</a></p>
-<p>Need help? <a href="mailto:morten@autorecordmoments.com">Email morten@autorecordmoments.com</a>.</p>
-<footer><a href="mailto:morten@autorecordmoments.com">Email support</a><a href="account-deletion.html">Account deletion</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a></footer>
-</main></body>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <img src="assets/icon-192.png" width="34" height="34" alt="">
+      <span>Auto Record Moments</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="guide.html">User guide</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="account-deletion.html">Delete account</a>
+      <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.mfc.recentaudiobuffer" rel="noopener">Get the app</a>
+    </nav>
+  </div>
+</header>
+
+<main id="content">
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow"><span class="eyebrow-dot"></span>Android app, on-device first</span>
+          <h1>Catch the moment.<br>Even after it happened.</h1>
+          <p class="hero-lead">Auto Record Moments keeps a rolling audio buffer on your Android phone. Start recording ahead of time, then save the conversation, idea, or sound you only realized mattered afterwards.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.mfc.recentaudiobuffer" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.4c-.37.39-.6.99-.6 1.77v15.66c0 .78.23 1.38.6 1.77l.1.09 8.77-8.77v-.21L3.7 2.31l-.1.09zm11.79 12.1-2.92-2.93v-.21l2.92-2.92.07.04 3.46 1.97c.99.56.99 1.48 0 2.04l-3.46 1.97-.07.04zm.07-3.04-2.99-2.99L4.7 16.24c.31.33.83.37 1.41.04l9.35-5.32zm0-2.92L6.11 3.22c-.58-.33-1.1-.29-1.41.04l7.77 7.77 2.99-2.99z"/></svg>
+              Get it on Google Play
+            </a>
+            <a class="btn btn-secondary" href="guide.html">Explore user guide</a>
+          </div>
+          <ul class="trust-strip">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              Works offline
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              No account needed
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              Privacy first
+            </li>
+          </ul>
+        </div>
+        <div class="hero-visual">
+          <div class="phone-frame phone-main">
+            <img src="screenshots/2026-10-22/01-home.png" width="1080" height="1920" alt="Auto Record Moments home screen with rolling recording controls">
+          </div>
+          <div class="phone-frame phone-secondary">
+            <img src="screenshots/2026-10-22/07-recording-notification.png" width="1080" height="1920" alt="Lock-screen notification showing rolling buffer duration and quick Save action">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">How it works</span>
+        <h2>Always ready, without filling your phone</h2>
+        <p>Start the buffer before a meeting, conversation, or day out. Keep only what you want.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <span class="step-num">1</span>
+          <h3>Keep a rolling buffer</h3>
+          <p>Start recording in the background. New audio overwrites old audio in memory, so nothing piles up in storage until you save it.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">2</span>
+          <h3>Save manually or by voice</h3>
+          <p>Tap Save in the app or from the ongoing notification, or enroll familiar voices so their conversations save automatically.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">3</span>
+          <h3>Read transcripts and summaries</h3>
+          <p>Turn saved recordings into speaker-labeled transcripts and AI summaries on your phone, or pick optional cloud models when you want extra accuracy.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Features</span>
+        <h2>More than a record button</h2>
+        <p>Start with a quick preset, or tune every detail of recording quality, voice triggers, and transcription.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+          </div>
+          <h3>Save the recent past</h3>
+          <p>Choose a buffer length in minutes or hours, then save what just happened from the app or the lock-screen notification.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon violet">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8a6 6 0 0 1 0 8"/><path d="M22 5a10 10 0 0 1 0 14"/></svg>
+          </div>
+          <h3>Auto-save by speaker</h3>
+          <p>Enroll a voice on your device and let the app automatically save conversations when that person speaks.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+          </div>
+          <h3>On-device transcripts and summaries</h3>
+          <p>Transcribe with speaker labels and generate concise summaries offline. Available models and NPU, GPU, or CPU acceleration depend on your phone.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon violet">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
+          </div>
+          <h3>Full atmosphere or speech only</h3>
+          <p>Preserve every pause and background sound, or automatically trim away silence and non-speech for smaller files.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+          </div>
+          <h3>Made to fit your day</h3>
+          <p>Pick Small Moments, Typical Use, Extended Buffer, or Music and detail, with live estimates for memory, file size, and battery impact plus 15 app themes.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon violet">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+          </div>
+          <h3>Optional cloud AI</h3>
+          <p>Stay 100% local, use cloud fallback only when you approve an upload, or choose Always Cloud with pay-as-you-go Google Play credit packs.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Screenshots</span>
+        <h2>See the app in action</h2>
+        <p>Tap any screenshot to view it full size. Available models and options depend on your phone and app version.</p>
+      </div>
+      <div class="gallery-grid">
+        <figure class="shot-card">
+          <a href="screenshots/2026-10-22/01-home.png">
+            <img loading="lazy" src="screenshots/2026-10-22/01-home.png" width="1080" height="1920" alt="Rolling recording and quick actions">
+          </a>
+          <figcaption>Rolling recording and quick actions</figcaption>
+        </figure>
+        <figure class="shot-card">
+          <a href="screenshots/2026-10-22/07-recording-notification.png">
+            <img loading="lazy" src="screenshots/2026-10-22/07-recording-notification.png" width="1080" height="1920" alt="Save right from the notification">
+          </a>
+          <figcaption>Save from the notification</figcaption>
+        </figure>
+        <figure class="shot-card">
+          <a href="screenshots/2026-10-22/02-settings.png">
+            <img loading="lazy" src="screenshots/2026-10-22/02-settings.png" width="1080" height="1920" alt="Recording and battery impact estimates">
+          </a>
+          <figcaption>Settings and battery estimates</figcaption>
+        </figure>
+        <figure class="shot-card">
+          <a href="screenshots/2026-10-22/03-audio-presets.png">
+            <img loading="lazy" src="screenshots/2026-10-22/03-audio-presets.png" width="1080" height="1920" alt="Quick audio presets">
+          </a>
+          <figcaption>Quick audio presets</figcaption>
+        </figure>
+        <figure class="shot-card">
+          <a href="screenshots/2026-10-22/04-auto-save.png">
+            <img loading="lazy" src="screenshots/2026-10-22/04-auto-save.png" width="1080" height="1920" alt="Speaker auto-save and silence controls">
+          </a>
+          <figcaption>Speaker auto-save controls</figcaption>
+        </figure>
+        <figure class="shot-card">
+          <a href="screenshots/2026-10-22/06-on-device-transcription.png">
+            <img loading="lazy" src="screenshots/2026-10-22/06-on-device-transcription.png" width="1080" height="1920" alt="On-device transcription settings">
+          </a>
+          <figcaption>On-device AI transcription</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="spotlight">
+        <div>
+          <span class="eyebrow">Privacy by design</span>
+          <h2>Your microphone, your phone</h2>
+          <p>Core recording, speaker matching, and on-device transcription run locally. Nothing is uploaded to the cloud unless you turn on cloud transcription or sign in to sync settings and speaker profiles.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="privacy.html">Read the privacy policy</a>
+            <a class="btn btn-secondary" href="terms.html">Terms of service</a>
+          </div>
+        </div>
+        <ul class="spotlight-points">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <span>The rolling buffer lives only in device memory and overwrites itself.</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <span>Saved recordings stay in the folder you pick on your phone.</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <span>Account sync never uploads your recording library.</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <span>Uploaded cloud audio is deleted once transcription finishes.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="account-deletion">
+    <div class="container">
+      <div class="support-grid">
+        <div class="info-card">
+          <h2>Account deletion</h2>
+          <p>Open Settings in the app, scroll to <strong>Account &amp; privacy</strong>, and select <strong>Delete Account Permanently</strong>. You can also request deletion by email without opening the app.</p>
+          <p>Saved recordings in your phone's folder are never deleted when you delete your account.</p>
+          <p><a href="account-deletion.html">Full deletion instructions and details</a></p>
+        </div>
+        <div class="info-card">
+          <h2>Need help?</h2>
+          <p>Questions about setup, battery settings, transcription, or billing? Check the user guide or send an email.</p>
+          <p><a href="guide.html">Open the user guide</a></p>
+          <p>Email <a href="mailto:morten@autorecordmoments.com">morten@autorecordmoments.com</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="assets/icon-192.png" width="28" height="28" alt="">
+      <div>
+        <strong>Auto Record Moments</strong>
+        <span>Made in Sweden by Morten Fjord Christensen</span>
+      </div>
+    </div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="guide.html">User guide</a>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="terms.html">Terms of service</a>
+      <a href="account-deletion.html">Account deletion</a>
+      <a href="mailto:morten@autorecordmoments.com">Email support</a>
+    </div>
+  </div>
+</footer>
+</body>
 </html>

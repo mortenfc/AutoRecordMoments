@@ -3,37 +3,160 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Set up recording, customize automatic saving and choose how Auto Record Moments transcribes your audio.">
-<title>User guide and customization — Auto Record Moments</title>
+<meta name="description" content="Set up rolling recording, speaker auto-save, audio quality, and transcription in Auto Record Moments.">
+<meta property="og:title" content="User Guide, Auto Record Moments">
+<meta property="og:description" content="How to configure the rolling buffer, speaker auto-save, on-device AI transcription, and cloud credits.">
+<meta property="og:image" content="https://autorecordmoments.com/assets/og-banner.png">
+<meta property="og:type" content="website">
+<title>User Guide | Auto Record Moments</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="site.css">
 </head>
-<body><main>
-<nav aria-label="Main navigation"><a href="index.html">Home</a><a href="guide.html">User guide</a><a href="account-deletion.html">Delete account</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
-<h1>Make it work your way</h1>
-<p class="note">These instructions describe the latest app. Available settings vary with your installed version, downloaded models and device.</p>
-<h2>Start with the basics</h2>
-<ol><li>Choose an audio preset and buffer duration in Settings, or start with Typical Use.</li><li>Tap Start recording, allow microphone and notification access, and confirm the first-start guidance. The microphone starts only after confirmation.</li><li>New audio replaces the oldest audio in the rolling buffer. Tap Save when something matters.</li><li>Choose a folder when you first save. If you enable automatic saving, choose its folder before starting recording.</li></ol>
-<p>The buffer is temporary, not a permanent archive. Save what you want to keep. Automatic saving must be enabled separately.</p>
-<h2>Audio quality and buffer</h2>
-<ul><li><strong>Presets:</strong> Small Moments, Typical Use, Extended Buffer, and Music and detail provide starting points.</li><li><strong>Buffer duration:</strong> choose hours, minutes and seconds to control how far back you can save. Longer buffers use more memory.</li><li><strong>Sample rate and bit depth:</strong> balance audio detail with memory and file size. Settings shows resource and battery estimates, not guarantees.</li><li><strong>Speech-only saves:</strong> optionally remove pauses, music and other non-speech and save detected speech at 16 kHz. This starts off for new settings and the Typical Use preset. Keep it off to preserve the original sound; other speech-focused presets may enable it.</li></ul>
-<h2>Auto-save by speaker</h2>
-<p>Enroll a voice and enable speaker-triggered saving. Live voice matching happens on your phone.</p>
-<ul><li><strong>Saved audio:</strong> keep full conversations with pauses and background sound, or save speech only.</li><li><strong>Save when:</strong> wait for the selected speaker to go quiet, or wait for everyone to go quiet.</li><li><strong>Quiet time:</strong> choose how long silence must last before saving. Shorter waits save sooner but may split conversations.</li><li><strong>Join short conversations:</strong> set a minimum conversation duration and how long to wait for more speech. Set the joining duration to zero to turn joining off.</li><li><strong>Recognition:</strong> adjust how long a person must speak and how many voice matches are required. More sensitive settings can also trigger on unwanted voices or TV.</li></ul>
-<h2>Transcription</h2>
-<ul><li><strong>Only On-Device:</strong> process locally; download the required models first.</li><li><strong>Fallback Cloud:</strong> try local processing first and ask before uploading if it needs help.</li><li><strong>Always Cloud:</strong> upload when transcribing without asking again. Speaker scans may also upload audio.</li></ul>
-<p>Choose a recording language or automatic detection, speaker separation and its engine, and supported word-timing options. Choose the cloud model and optional word enhancement when using cloud processing. On supported devices, you can enable on-device transcription after saving.</p>
-<p>Local processing does not spend cloud credits. Cloud transcription and optional enhancement use credits. Model availability and CPU, GPU or NPU acceleration depend on your phone.</p>
-<h2>Cloud credit and saved cards</h2>
-<p>Auto Top-Up is optional. When enabled, a manual top-up can save your card with Stripe for later charges at the threshold and amount shown in Settings. Review the card-saving notice before paying.</p>
-<p>Turning Auto Top-Up off stops future automatic attempts but keeps the saved card. Use <strong>Remove saved card</strong> in Settings to request its removal and turn Auto Top-Up off. If removal is pending, use the retry action. A payment already submitted may still complete.</p>
-<p>If a charge result is uncertain, the app waits for confirmation instead of starting another automatic charge. Credit can arrive after reconnection or backend reconciliation; do not assume a closed payment screen means payment failed.</p>
-<h2>Common questions</h2><h3>Why are notifications required?</h3><p>Auto Record Moments requires microphone and notification access before recording can start. Its ongoing notification makes recording visible and provides pause and save controls, including from the lock screen. If notifications are denied, recording stays blocked: open Android Settings, choose Auto Record Moments, and allow notifications. This is an app requirement. Battery restrictions can still interrupt background recording; review the app’s recording info and your phone’s battery settings.</p><h3>What happens when I clear the buffer?</h3><p>After you confirm, unsaved audio in the rolling buffer is discarded. Files you already saved are unaffected. If recording is active, it continues collecting new audio.</p>
-<h3>Does deleting my account remove recordings from my phone?</h3>
-<p>No. Delete saved files from your chosen recording folder. <a href="account-deletion.html">Account deletion instructions</a> explain which cloud data is removed and retained.</p>
-<h3>Why are features missing on my phone?</h3>
-<p>You may have an older app version or a device that does not support a particular model or accelerator. The <a href="index.html">website screenshot gallery</a> shows the version 3.0.0 development build on a supported phone; older dated image files remain in the repository as historical assets.</p>
-<h3>Where can I get help?</h3>
-<p>Email <a href="mailto:morten@autorecordmoments.com">morten@autorecordmoments.com</a> with your app version, phone model and a description of the issue. Do not send passwords, payment-card details or private recordings.</p>
-<footer><a href="mailto:morten@autorecordmoments.com">Email support</a><a href="account-deletion.html">Account deletion</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a></footer>
-</main></body>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <img src="assets/icon-192.png" width="34" height="34" alt="">
+      <span>Auto Record Moments</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="guide.html" aria-current="page">User guide</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="account-deletion.html">Delete account</a>
+      <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.mfc.recentaudiobuffer" rel="noopener">Get the app</a>
+    </nav>
+  </div>
+</header>
+
+<main id="content">
+  <section class="page-hero">
+    <div class="prose-container">
+      <span class="eyebrow"><span class="eyebrow-dot"></span>User guide</span>
+      <h1>Make it work your way</h1>
+      <p class="page-subtitle">Start with a quick preset, or dial in buffer length, speaker auto-save, themes, and local or cloud AI.</p>
+      <p class="meta-line">Describes the current Android app. Available options and local models vary with your app version and phone.</p>
+      <nav class="jump-bar" aria-label="Guide sections">
+        <a href="#basics">Getting started</a>
+        <a href="#audio">Audio and buffer</a>
+        <a href="#speakers">Auto-save by speaker</a>
+        <a href="#transcription">Transcription</a>
+        <a href="#credits">Cloud credits</a>
+        <a href="#faq">Common questions</a>
+      </nav>
+    </div>
+  </section>
+
+  <div class="doc-body">
+    <div class="prose-container">
+
+      <section class="doc-section" id="basics">
+        <h2>Start with the basics</h2>
+        <ol>
+          <li>Open Settings and pick an audio preset and buffer duration, or start with Typical Use. You can also pick from 15 app themes at the top of Settings.</li>
+          <li>Tap <strong>Start recording</strong>, allow microphone and notification access, and confirm the first-start guidance. The microphone only starts after you confirm.</li>
+          <li>New audio replaces the oldest audio in the rolling buffer. Tap <strong>Save</strong> in the app or notification whenever something matters.</li>
+          <li>Choose a folder when you first save. If you turn on automatic saving, pick its folder before starting recording.</li>
+        </ol>
+        <div class="callout">
+          <p>The rolling buffer is temporary, not a permanent archive. Save anything you want to keep, or turn on speaker auto-save separately.</p>
+        </div>
+      </section>
+
+      <section class="doc-section" id="audio">
+        <h2>Audio quality and buffer</h2>
+        <ul>
+          <li><strong>Presets.</strong> Small Moments, Typical Use, Extended Buffer, and Music and detail give you fast starting points.</li>
+          <li><strong>Buffer duration.</strong> Choose hours, minutes, and seconds to control how far back you can save. Longer buffers use more memory.</li>
+          <li><strong>Sample rate and bit depth.</strong> Balance audio detail against memory and file size. Settings shows memory and battery estimates as helpful guidance, not guarantees.</li>
+          <li><strong>Speech-only saves.</strong> Optionally trim pauses, music, and background noise and save detected speech at 16 kHz. This starts off for Typical Use so original sound is preserved, while speech-focused presets may enable it.</li>
+        </ul>
+      </section>
+
+      <section class="doc-section" id="speakers">
+        <h2>Auto-save by speaker</h2>
+        <p>Enroll a voice and turn on speaker-triggered saving. Live voice matching runs locally on your phone.</p>
+        <ul>
+          <li><strong>Saved audio.</strong> Keep full conversations with pauses and background sound, or save speech only.</li>
+          <li><strong>Save when.</strong> Wait for the selected speaker to go quiet, or wait for everyone to go quiet.</li>
+          <li><strong>Quiet time.</strong> Choose how long silence must last before saving. Shorter waits save sooner, while longer waits keep slow conversations in one file.</li>
+          <li><strong>Join short conversations.</strong> Set a minimum conversation length and how long to wait for more speech. Set the joining duration to zero to turn joining off.</li>
+          <li><strong>Recognition sensitivity.</strong> Adjust how long someone must speak and how many matches are needed. Very sensitive settings can also trigger on similar voices or TV audio.</li>
+        </ul>
+      </section>
+
+      <section class="doc-section" id="transcription">
+        <h2>Transcription and summaries</h2>
+        <p>Choose how Auto Record Moments turns recordings into text:</p>
+        <ul>
+          <li><strong>Only On-Device.</strong> Processes locally on your phone once the required models are downloaded.</li>
+          <li><strong>Fallback Cloud.</strong> Tries local processing first and asks for your approval before uploading if it needs cloud help.</li>
+          <li><strong>Always Cloud.</strong> Uploads recordings directly using your chosen cloud model without asking each time. Speaker scans may also upload audio.</li>
+        </ul>
+        <p>You can pick a specific language or automatic language detection, enable speaker separation, and generate on-device AI summaries of transcripts on supported phones. You can also turn on automatic transcription after saving.</p>
+        <p>On-device processing never spends cloud credits. Cloud transcription uses credits. Available local models and CPU, GPU, or NPU acceleration depend on your device.</p>
+      </section>
+
+      <section class="doc-section" id="credits">
+        <h2>Cloud credits</h2>
+        <p>Cloud transcription is optional and uses prepaid cloud credits. New signed-in accounts receive a small amount of free starter credit to try it out.</p>
+        <p>In the current app, you can buy credit packs through Google Play whenever you want more cloud time. There are no recurring subscriptions, and purchased credit does not expire while your account exists.</p>
+        <h3>Saved cards from older versions</h3>
+        <p>Older app versions offered optional Auto Top-Up through Stripe. If you still have a saved card from an older version, open Settings and choose <strong>Remove saved card</strong> to request its removal. A payment already submitted may still complete.</p>
+      </section>
+
+      <section class="doc-section" id="faq">
+        <h2>Common questions</h2>
+        <div class="faq-list">
+          <details open>
+            <summary>Why are notifications required?</summary>
+            <p>Auto Record Moments requires microphone and notification access before recording starts. The ongoing notification makes active recording visible and gives you Pause and Save controls, including from the lock screen. If notifications are denied, open Android Settings, choose Auto Record Moments, and allow notifications. Battery restrictions on some phones can also pause background recording, so review your phone's battery settings if recording stops unexpectedly.</p>
+          </details>
+          <details>
+            <summary>What happens when I empty the buffer?</summary>
+            <p>After you confirm, unsaved audio currently in the rolling buffer is discarded. Files you already saved are untouched. If recording is running, it continues collecting fresh audio.</p>
+          </details>
+          <details>
+            <summary>Does deleting my account remove recordings from my phone?</summary>
+            <p>No. Recordings stay in the folder you chose on your phone until you delete them yourself. Read the <a href="account-deletion.html">account deletion page</a> to see what cloud data is removed and what limited records remain.</p>
+          </details>
+          <details>
+            <summary>Why are some AI models or options missing on my phone?</summary>
+            <p>On-device models and hardware acceleration depend on your phone's chip, memory, and Android version, as well as the version of the app you have installed.</p>
+          </details>
+          <details>
+            <summary>Where can I get help?</summary>
+            <p>Email <a href="mailto:morten@autorecordmoments.com">morten@autorecordmoments.com</a> with your app version, phone model, and a short description of what happened. Please do not email passwords, card details, or private recordings.</p>
+          </details>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="assets/icon-192.png" width="28" height="28" alt="">
+      <div>
+        <strong>Auto Record Moments</strong>
+        <span>Made in Sweden by Morten Fjord Christensen</span>
+      </div>
+    </div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="guide.html">User guide</a>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="terms.html">Terms of service</a>
+      <a href="account-deletion.html">Account deletion</a>
+      <a href="mailto:morten@autorecordmoments.com">Email support</a>
+    </div>
+  </div>
+</footer>
+</body>
 </html>
