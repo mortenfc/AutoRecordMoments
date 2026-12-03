@@ -145,7 +145,7 @@
         <h2>Optional sign-in and sync</h2>
         <p>You do not need an account to use recording, speaker auto-save, or on-device transcription.</p>
         <p>If you sign in with Google, Firebase Authentication handles sign-in. While signed in, the app syncs your settings, speaker names, voice embeddings, and saved speaker samples through Firebase Firestore and Firebase Storage so you can carry them across devices.</p>
-        <p>Starting in version 5.3.0, synced settings, speaker profiles, and speaker samples are encrypted on your phone before upload with a key stored on your device and backed up through Google Block Store where end-to-end backup is available. Because the key never leaves your device or Google backup, Firebase admins cannot view your synced settings, speaker names, voice profiles, or speaker samples. You can also view or enter your sync recovery code in Settings. Older app versions before 5.3.0 synced this data without client-side encryption, and updating migrates it automatically when you sign in.</p>
+        <p>Starting in version 5.3.0, synced settings, speaker profiles, and speaker samples are encrypted on your phone before upload with a key stored on your device and backed up through Google Block Store where end-to-end backup is available. Because the key never leaves your device or Google backup, Firebase admins cannot view your synced settings, speaker names, voice profiles, or speaker samples. You can also view or enter your sync recovery code in Settings. Older app versions before 5.3.0 synced this data without client-side encryption. Updating migrates synced settings and speaker profiles automatically when you sign in. A speaker sample uploaded by an older version is encrypted again when a phone that still has that sample signs in, and until then it stays in Firebase Storage as it was uploaded.</p>
         <div class="callout">
           <p><strong>Account sync never uploads your recording library.</strong> Your saved audio files stay on your phone.</p>
         </div>
@@ -166,7 +166,7 @@
           <li><strong>ElevenLabs</strong> for Scribe v2, and for word-timing enhancement in older app versions.</li>
         </ul>
         <p>We delete uploaded audio from our storage once transcription finishes. An hourly cleanup also removes abandoned uploads older than one hour, usually within about two hours of upload, and retries if a service error causes a delay. Each provider handles the audio under its own terms and privacy policy.</p>
-        <p>Completed cloud transcripts are stored with your account so an interrupted request can recover its result without charging you twice. Starting in version 5.3.0, the server encrypts stored recovery transcripts with your device's public key before saving them to Firestore, so admins cannot read stored transcripts at rest. Deleting your account deletes these transcripts.</p>
+        <p>Completed cloud transcripts are stored with your account so an interrupted request can recover its result without charging you twice. Starting in version 5.3.0, the server encrypts stored recovery transcripts with your device's public key before saving them to Firestore, so admins cannot read stored transcripts at rest. Transcripts from older app versions, and from requests where your phone could not prepare its key in time, are stored without this extra encryption. Your usage history is not encrypted. Deleting your account deletes these transcripts.</p>
       </section>
 
       <section class="doc-section" id="payments">
@@ -210,8 +210,8 @@
             <ul>
               <li>Your sign-in account and local sync encryption key</li>
               <li>Encrypted synced settings</li>
-              <li>Encrypted speaker names, voice profiles, and cloud speaker samples</li>
-              <li>Encrypted stored cloud transcripts and usage history</li>
+              <li>Speaker names, voice profiles, and cloud speaker samples</li>
+              <li>Stored cloud transcripts and usage history</li>
               <li>Your cloud credit balance</li>
               <li>Any pending cloud audio uploads</li>
             </ul>
