@@ -1,0 +1,27 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.mfc.recentaudiobuffer",
+      "sha256_cert_fingerprints": [
+        "63:C4:01:BE:C3:EB:16:62:43:57:91:F5:5A:45:97:F6:1C:E7:81:EF:78:7A:FC:D7:2D:13:CC:71:9F:27:63:02"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.mfc.recentaudiobuffer.debug",
+      "sha256_cert_fingerprints": [
+        "71:01:8F:6E:2A:C7:66:38:54:4A:75:2E:6A:89:B5:0C:CE:08:E6:07:94:2E:51:16:BC:2C:49:44:FE:77:C9:EE",
+        "88:D4:F0:79:26:25:9B:6E:5C:68:01:1F:AF:F8:8D:00:C5:8C:73:98:1C:51:20:E2:72:DC:D8:13:C7:CB:EC:FF"
+      ]
+    }
+  }
+]

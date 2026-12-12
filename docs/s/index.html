@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Open an end-to-end encrypted transcript shared from Auto Record Moments.">
+<meta property="og:title" content="Shared transcript | Auto Record Moments">
+<meta property="og:description" content="Open this end-to-end encrypted transcript in Auto Record Moments for Android.">
+<meta property="og:image" content="https://autorecordmoments.com/assets/og-banner.png">
+<meta property="og:type" content="website">
+<title>Shared transcript | Auto Record Moments</title>
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../site.css">
+<style>
+  .share-wrap {
+    max-width: 600px;
+    margin: 48px auto;
+    padding: 0 20px;
+  }
+  .share-card {
+    background: var(--surface, #ffffff);
+    border: 1px solid var(--border, rgba(15, 23, 42, 0.12));
+    border-radius: 18px;
+    padding: 32px 28px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+  }
+  .share-card h1 {
+    font-size: 1.75rem;
+    margin: 12px 0 12px;
+  }
+  .share-card p {
+    line-height: 1.6;
+    margin: 0 0 16px;
+  }
+  .share-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .share-note {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    margin-top: 20px;
+  }
+  .share-error {
+    display: none;
+    color: #b91c1c;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html">
+      <img src="../assets/icon-192.png" width="34" height="34" alt="">
+      <span>Auto Record Moments</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../index.html">Home</a>
+      <a href="../privacy.html">Privacy</a>
+      <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.mfc.recentaudiobuffer" rel="noopener">Get the app</a>
+    </nav>
+  </div>
+</header>
+
+<main id="content" class="share-wrap">
+  <article class="share-card">
+    <span class="eyebrow"><span class="eyebrow-dot"></span>End-to-end encrypted</span>
+    <h1>Someone shared a transcript with you</h1>
+    <p id="share-body">
+      Install or open Auto Record Moments on your Android phone to view this transcript.
+      The decryption key stays in your link and never leaves your device.
+    </p>
+    <p id="share-error" class="share-error">
+      This share link is incomplete or invalid. Ask the sender to share the full link again.
+    </p>
+    <div id="share-actions" class="share-actions">
+      <a id="play-btn" class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.mfc.recentaudiobuffer" rel="noopener">
+        Get Auto Record Moments on Google Play
+      </a>
+      <a id="open-btn" class="btn btn-secondary" href="#" style="display: none;">
+        Open in app
+      </a>
+    </div>
+    <p class="share-note">
+      After you install the app from the button above and open it, the shared transcript will load automatically and save to your recordings folder if you have one set up. Links expire after 30 days.
+    </p>
+  </article>
+</main>
+
+<script>
+(function () {
+  var PACKAGE_NAME = "com.mfc.recentaudiobuffer";
+  var params = new URLSearchParams(window.location.search);
+  var shareId = (params.get("id") || "").trim();
+  var key = window.location.hash ? window.location.hash.slice(1).trim() : (params.get("k") || "").trim();
+
+  var validId = /^[A-Za-z0-9_-]{12,32}$/.test(shareId);
+  var validKey = /^[A-Za-z0-9_-]{43}$/.test(key);
+
+  var playBtn = document.getElementById("play-btn");
+  var openBtn = document.getElementById("open-btn");
+  var errorEl = document.getElementById("share-error");
+  var actionsEl = document.getElementById("share-actions");
+
+  if (!validId || !validKey) {
+    errorEl.style.display = "block";
+    actionsEl.style.display = "none";
+    return;
+  }
+
+  var referrer = "arm_share=" + shareId + "." + key;
+  var playUrl =
+    "https://play.google.com/store/apps/details?id=" +
+    PACKAGE_NAME +
+    "&referrer=" +
+    encodeURIComponent(referrer);
+  playBtn.href = playUrl;
+
+  var isAndroid = /Android/i.test(navigator.userAgent || "");
+  if (isAndroid) {
+    // Keep the key out of the server request: only Chrome's local intent:// handoff sees it.
+    var intentUrl =
+      "intent://autorecordmoments.com/s/?id=" +
+      encodeURIComponent(shareId) +
+      "&k=" +
+      encodeURIComponent(key) +
+      "#Intent;scheme=https;package=" +
+      PACKAGE_NAME +
+      ";S.browser_fallback_url=" +
+      encodeURIComponent(playUrl) +
+      ";end";
+    openBtn.href = intentUrl;
+    openBtn.style.display = "inline-flex";
+
+    // Automatically hand off to the installed app or Google Play with the install referrer.
+    window.location.replace(intentUrl);
+  }
+})();
+</script>
+</body>
+</html>
