@@ -99,7 +99,7 @@
 .bench-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.9rem;
+  font-size: 0.89rem;
   line-height: 1.4;
   white-space: nowrap;
 }
@@ -109,12 +109,16 @@
   background: var(--bg-subtle);
   color: var(--ink-secondary);
   font-weight: 700;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   text-transform: uppercase;
   letter-spacing: 0.03em;
-  padding: 12px 11px;
+  padding: 12px 10px;
   text-align: left;
   border-bottom: 1px solid var(--surface-border-strong);
+}
+.bench-table thead th[title] {
+  text-decoration: underline dotted rgba(85, 102, 122, 0.55);
+  text-underline-offset: 4px;
 }
 .bench-table thead th.sortable {
   cursor: pointer;
@@ -129,7 +133,7 @@
   font-variant-numeric: tabular-nums;
 }
 .bench-table tbody td {
-  padding: 11px 11px;
+  padding: 11px 10px;
   border-bottom: 1px solid var(--surface-border);
   color: var(--ink);
 }
@@ -195,6 +199,66 @@
   border-bottom: 1px solid var(--surface-border);
   background: var(--bg-elevated);
 }
+.glossary-box {
+  margin-top: 24px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-md);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-sm);
+}
+.glossary-box h2 {
+  margin: 0 0 6px;
+  font-size: 1.2rem;
+}
+.glossary-intro {
+  margin: 0 0 18px;
+  font-size: 0.94rem;
+  color: var(--ink-secondary);
+}
+.glossary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px 20px;
+}
+.glossary-item {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  border: 1px solid var(--surface-border);
+}
+.glossary-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+.glossary-head strong {
+  font-size: 0.94rem;
+  color: var(--ink);
+}
+.dir-tag {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+.dir-up {
+  background: var(--bg-tint-teal);
+  color: var(--brand-teal-strong);
+}
+.dir-down {
+  background: var(--bg-tint-violet);
+  color: var(--brand-violet-strong);
+}
+.glossary-item p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
 .method-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -257,6 +321,7 @@
       <p class="bench-lead">Most public speech benchmarks test clean studio audio or English on server GPUs. This open benchmark scores 14 commercial-licence models on noisy far-field phone acoustics, pure-noise hallucinations, speaker attribution, and real Android CPU speed and RAM.</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="https://huggingface.co/datasets/mortenfc/phone-asr-bench" target="_blank" rel="noopener">Dataset and scripts on Hugging Face</a>
+        <a class="btn btn-secondary" href="#metrics">What the metrics mean</a>
         <a class="btn btn-secondary" href="#methodology">Read methodology</a>
       </div>
       <div class="stat-row">
@@ -280,27 +345,28 @@
 
       <div id="panel-4l" class="tab-panel" role="tabpanel" aria-labelledby="tab-4l">
         <div class="table-card">
-          <div class="table-caption">All 14 models scored across English, Danish, Swedish, and Norwegian. Click any column header to sort. Models covering fewer than 4 languages receive proportional per-language accuracy, zero invented-word credit on unsupported languages, and coverage-scaled Speed, Android, and Memory sub-scores.</div>
+          <div class="table-caption">All 14 models scored across English, Danish, Swedish, and Norwegian. Hover any column header for its definition, click to sort, or read the metric guide below. Models covering fewer than 4 languages receive proportional per-language accuracy, zero silence score on unsupported languages, and coverage-scaled Speed, Android, and Memory sub-scores.</div>
           <div class="table-scroll">
             <table class="bench-table" data-sortable="true">
               <thead>
                 <tr>
-                  <th class="num sortable" data-col="0">Rank</th>
-                  <th class="sortable" data-col="1">Model</th>
-                  <th class="sortable" data-col="2">Quant</th>
-                  <th class="num sortable" data-col="3">Langs</th>
-                  <th class="num sortable" data-col="4">Total</th>
-                  <th class="num sortable" data-col="5">Acc 35</th>
-                  <th class="num sortable" data-col="6">Spk 20</th>
-                  <th class="num sortable" data-col="7">Spd 15</th>
-                  <th class="num sortable" data-col="8">Inv 10</th>
-                  <th class="num sortable" data-col="9">Mem 10</th>
-                  <th class="num sortable" data-col="10">Mean WER</th>
-                  <th class="num sortable" data-col="11">Spk Acc</th>
-                  <th class="num sortable" data-col="12">Spk|Match</th>
-                  <th class="num sortable" data-col="13">Noise WPM</th>
-                  <th class="num sortable" data-col="14">NX809J RTF</th>
-                  <th class="num sortable" data-col="15">Peak RAM</th>
+                  <th class="num sortable" data-col="0" title="Overall rank by weighted Total score">Rank</th>
+                  <th class="sortable" data-col="1" title="Model name linking to its Hugging Face repository">Model</th>
+                  <th class="sortable" data-col="2" title="Quantization precision used in CrispASR, such as q8_0 for 8-bit or q4_k for 4-bit">Quant</th>
+                  <th class="num sortable" data-col="3" title="How many of the 4 benchmark languages the model transcribes with WER under 85%">Langs</th>
+                  <th class="num sortable" data-col="4" title="Weighted total score from 0 to 100 across all 6 sub-scores. Higher is better">Total</th>
+                  <th class="num sortable" data-col="5" title="Accuracy sub-score, weight 35%: 100 at 0% WER, 0 at 60% WER, averaged per language. Higher is better">Accuracy 35</th>
+                  <th class="num sortable" data-col="6" title="Speaker attribution sub-score, weight 20%: percentage of reference words matched and assigned to the right speaker. Higher is better">Speaker 20</th>
+                  <th class="num sortable" data-col="7" title="Phone speed sub-score, weight 15%: log scale from 100 at RTF 0.05 to 0 at RTF 1.0, scaled by language coverage. Higher is better">Speed 15</th>
+                  <th class="num sortable" data-col="8" title="No-hallucination sub-score, weight 10%: 100 at 0 invented words per minute on pure noise, 0 at 60 wpm. Unsupported languages score 0. Higher is better">No Halluc. 10</th>
+                  <th class="num sortable" data-col="9" title="Android runtime tier sub-score, weight 10%: Tier 1 NPU is 100, Tier 2 public phone CPU is 70, scaled by language coverage. Higher is better">Android 10</th>
+                  <th class="num sortable" data-col="10" title="Phone memory sub-score, weight 10%: log scale from 100 at 1 GB peak RAM to 0 at 8 GB, scaled by language coverage. Higher is better">Memory 10</th>
+                  <th class="num sortable" data-col="11" title="Mean capped word error rate across all 4 languages and 3 noisy conditions. Lower is better">Mean WER</th>
+                  <th class="num sortable" data-col="12" title="Share of all reference words both transcribed correctly and matched to the right speaker. Higher is better">Speaker Acc</th>
+                  <th class="num sortable" data-col="13" title="Share of correctly transcribed words assigned to the right speaker, isolating word timestamp accuracy from WER. Higher is better">Timing Acc</th>
+                  <th class="num sortable" data-col="14" title="Hallucinated words per minute emitted during 30-second speech-free background noise windows. Lower is better">Halluc. WPM</th>
+                  <th class="num sortable" data-col="15" title="Real-Time Factor on Snapdragon 8 Elite NX809J: decode time divided by audio length. Lower is faster, 0.15 means 6.7x faster than real time">Phone RTF</th>
+                  <th class="num sortable" data-col="16" title="Peak resident RAM measured on NX809J while decoding with word timestamps enabled. Lower is better">Peak RAM</th>
                 </tr>
               </thead>
               <tbody>
@@ -314,6 +380,7 @@
             <td class="num" data-val="62.36">62.4</td>
             <td class="num" data-val="58.45">58.5</td>
             <td class="num" data-val="88.89">88.9</td>
+            <td class="num" data-val="70.00">70.0</td>
             <td class="num" data-val="82.01">82.0</td>
             <td class="num" data-val="23.15">23.1%</td>
             <td class="num" data-val="62.36">62.4%</td>
@@ -332,6 +399,7 @@
             <td class="num" data-val="62.04">62.0</td>
             <td class="num" data-val="61.34">61.3</td>
             <td class="num" data-val="86.25">86.2</td>
+            <td class="num" data-val="70.00">70.0</td>
             <td class="num" data-val="82.63">82.6</td>
             <td class="num" data-val="23.50">23.5%</td>
             <td class="num" data-val="62.04">62.0%</td>
@@ -350,6 +418,7 @@
             <td class="num" data-val="51.24">51.2</td>
             <td class="num" data-val="6.21">6.2</td>
             <td class="num" data-val="70.28">70.3</td>
+            <td class="num" data-val="70.00">70.0</td>
             <td class="num" data-val="100.00">100.0</td>
             <td class="num" data-val="34.96">35.0%</td>
             <td class="num" data-val="51.24">51.2%</td>
@@ -368,6 +437,7 @@
             <td class="num" data-val="52.01">52.0</td>
             <td class="num" data-val="25.79">25.8</td>
             <td class="num" data-val="91.53">91.5</td>
+            <td class="num" data-val="70.00">70.0</td>
             <td class="num" data-val="44.58">44.6</td>
             <td class="num" data-val="36.62">36.6%</td>
             <td class="num" data-val="52.01">52.0%</td>
@@ -386,6 +456,7 @@
             <td class="num" data-val="50.19">50.2</td>
             <td class="num" data-val="25.71">25.7</td>
             <td class="num" data-val="81.67">81.7</td>
+            <td class="num" data-val="70.00">70.0</td>
             <td class="num" data-val="44.27">44.3</td>
             <td class="num" data-val="36.55">36.5%</td>
             <td class="num" data-val="50.19">50.2%</td>
@@ -404,6 +475,7 @@
             <td class="num" data-val="51.63">51.6</td>
             <td class="num" data-val="27.81">27.8</td>
             <td class="num" data-val="60.69">60.7</td>
+            <td class="num" data-val="70.00">70.0</td>
             <td class="num" data-val="44.17">44.2</td>
             <td class="num" data-val="36.34">36.3%</td>
             <td class="num" data-val="51.63">51.6%</td>
@@ -422,6 +494,7 @@
             <td class="num" data-val="52.83">52.8</td>
             <td class="num" data-val="26.06">26.1</td>
             <td class="num" data-val="57.22">57.2</td>
+            <td class="num" data-val="70.00">70.0</td>
             <td class="num" data-val="44.15">44.1</td>
             <td class="num" data-val="36.07">36.1%</td>
             <td class="num" data-val="52.83">52.8%</td>
@@ -440,6 +513,7 @@
             <td class="num" data-val="45.01">45.0</td>
             <td class="num" data-val="31.40">31.4</td>
             <td class="num" data-val="71.25">71.2</td>
+            <td class="num" data-val="70.00">70.0</td>
             <td class="num" data-val="63.40">63.4</td>
             <td class="num" data-val="45.48">45.5%</td>
             <td class="num" data-val="45.01">45.0%</td>
@@ -458,6 +532,7 @@
             <td class="num" data-val="49.24">49.2</td>
             <td class="num" data-val="26.81">26.8</td>
             <td class="num" data-val="38.33">38.3</td>
+            <td class="num" data-val="70.00">70.0</td>
             <td class="num" data-val="43.81">43.8</td>
             <td class="num" data-val="42.56">42.6%</td>
             <td class="num" data-val="49.24">49.2%</td>
@@ -476,6 +551,7 @@
             <td class="num" data-val="20.90">20.9</td>
             <td class="num" data-val="25.00">25.0</td>
             <td class="num" data-val="0.00">0.0</td>
+            <td class="num" data-val="17.50">17.5</td>
             <td class="num" data-val="24.95">24.9</td>
             <td class="num" data-val="78.86">78.9%</td>
             <td class="num" data-val="20.90">20.9%</td>
@@ -494,6 +570,7 @@
             <td class="num" data-val="21.25">21.2</td>
             <td class="num" data-val="16.46">16.5</td>
             <td class="num" data-val="19.72">19.7</td>
+            <td class="num" data-val="17.50">17.5</td>
             <td class="num" data-val="7.34">7.3</td>
             <td class="num" data-val="78.22">78.2%</td>
             <td class="num" data-val="21.25">21.2%</td>
@@ -512,6 +589,7 @@
             <td class="num" data-val="20.85">20.9</td>
             <td class="num" data-val="9.14">9.1</td>
             <td class="num" data-val="8.75">8.8</td>
+            <td class="num" data-val="17.50">17.5</td>
             <td class="num" data-val="12.67">12.7</td>
             <td class="num" data-val="78.33">78.3%</td>
             <td class="num" data-val="20.85">20.9%</td>
@@ -530,6 +608,7 @@
             <td class="num" data-val="18.39">18.4</td>
             <td class="num" data-val="0.00">0.0</td>
             <td class="num" data-val="20.42">20.4</td>
+            <td class="num" data-val="17.50">17.5</td>
             <td class="num" data-val="6.14">6.1</td>
             <td class="num" data-val="77.35">77.3%</td>
             <td class="num" data-val="18.39">18.4%</td>
@@ -548,6 +627,7 @@
             <td class="num" data-val="16.66">16.7</td>
             <td class="num" data-val="0.00">0.0</td>
             <td class="num" data-val="23.33">23.3</td>
+            <td class="num" data-val="17.50">17.5</td>
             <td class="num" data-val="7.24">7.2</td>
             <td class="num" data-val="78.73">78.7%</td>
             <td class="num" data-val="16.66">16.7%</td>
@@ -564,27 +644,28 @@
 
       <div id="panel-en" class="tab-panel" role="tabpanel" aria-labelledby="tab-en" hidden>
         <div class="table-card">
-          <div class="table-caption">Same locked 35, 20, 15, 10, 10, 10 weights evaluated strictly on English across cafe, pocket, and home so English-focused models compete directly against multilingual models. All 14 models run on Android Tier 2 phone CPU for apples-to-apples fairness.</div>
+          <div class="table-caption">Same locked 35, 20, 15, 10, 10, 10 weights evaluated strictly on English across cafe, pocket, and home so English-focused models compete directly against multilingual models. Hover any column header for its definition.</div>
           <div class="table-scroll">
             <table class="bench-table" data-sortable="true">
               <thead>
                 <tr>
-                  <th class="num sortable" data-col="0">Rank</th>
-                  <th class="sortable" data-col="1">Model</th>
-                  <th class="sortable" data-col="2">Quant</th>
-                  <th class="num sortable" data-col="3">Timed</th>
-                  <th class="num sortable" data-col="4">Total</th>
-                  <th class="num sortable" data-col="5">Acc 35</th>
-                  <th class="num sortable" data-col="6">Spk 20</th>
-                  <th class="num sortable" data-col="7">Spd 15</th>
-                  <th class="num sortable" data-col="8">Inv 10</th>
-                  <th class="num sortable" data-col="9">Mem 10</th>
-                  <th class="num sortable" data-col="10">EN WER</th>
-                  <th class="num sortable" data-col="11">Spk Acc</th>
-                  <th class="num sortable" data-col="12">Spk|Match</th>
-                  <th class="num sortable" data-col="13">Noise WPM</th>
-                  <th class="num sortable" data-col="14">NX809J RTF</th>
-                  <th class="num sortable" data-col="15">Peak RAM</th>
+                  <th class="num sortable" data-col="0" title="Overall rank on English by weighted Total score">Rank</th>
+                  <th class="sortable" data-col="1" title="Model name linking to its Hugging Face repository">Model</th>
+                  <th class="sortable" data-col="2" title="Quantization precision used in CrispASR, such as q8_0 for 8-bit or q4_k for 4-bit">Quant</th>
+                  <th class="num sortable" data-col="3" title="Whether the model outputs native word timestamps in CrispASR instead of uniform 30-second window spreading">Timed</th>
+                  <th class="num sortable" data-col="4" title="Weighted total score on English from 0 to 100 across all 6 sub-scores. Higher is better">Total</th>
+                  <th class="num sortable" data-col="5" title="English accuracy sub-score, weight 35%: 100 at 0% WER, 0 at 60% WER. Higher is better">Accuracy 35</th>
+                  <th class="num sortable" data-col="6" title="English speaker attribution sub-score, weight 20%. Higher is better">Speaker 20</th>
+                  <th class="num sortable" data-col="7" title="Phone speed sub-score, weight 15%: log scale from 100 at RTF 0.05 to 0 at RTF 1.0. Higher is better">Speed 15</th>
+                  <th class="num sortable" data-col="8" title="No-hallucination sub-score on English pure noise, weight 10%: 100 at 0 wpm, 0 at 60 wpm. Higher is better">No Halluc. 10</th>
+                  <th class="num sortable" data-col="9" title="Android runtime tier sub-score, weight 10%: Tier 2 public phone CPU is 70 for all 14 models">Android 10</th>
+                  <th class="num sortable" data-col="10" title="Phone memory sub-score, weight 10%: log scale from 100 at 1 GB peak RAM to 0 at 8 GB. Higher is better">Memory 10</th>
+                  <th class="num sortable" data-col="11" title="English capped word error rate averaged across cafe, pocket, and home. Lower is better">EN WER</th>
+                  <th class="num sortable" data-col="12" title="Share of English reference words both transcribed correctly and matched to the right speaker. Higher is better">Speaker Acc</th>
+                  <th class="num sortable" data-col="13" title="Share of correctly transcribed English words assigned to the right speaker, isolating word timestamp accuracy. Higher is better">Timing Acc</th>
+                  <th class="num sortable" data-col="14" title="Hallucinated words per minute emitted on English 30-second pure-noise windows. Lower is better">Halluc. WPM</th>
+                  <th class="num sortable" data-col="15" title="Real-Time Factor on Snapdragon 8 Elite NX809J: decode time divided by audio length. Lower is faster">Phone RTF</th>
+                  <th class="num sortable" data-col="16" title="Peak resident RAM measured on NX809J while decoding with word timestamps enabled. Lower is better">Peak RAM</th>
                 </tr>
               </thead>
               <tbody>
@@ -598,6 +679,7 @@
             <td class="num" data-val="83.58">83.6</td>
             <td class="num" data-val="100.00">100.0</td>
             <td class="num" data-val="0.00">0.0</td>
+            <td class="num" data-val="70.00">70.0</td>
             <td class="num" data-val="99.82">99.8</td>
             <td class="num" data-val="15.44">15.4%</td>
             <td class="num" data-val="83.58">83.6%</td>
@@ -616,6 +698,7 @@
             <td class="num" data-val="66.52">66.5</td>
             <td class="num" data-val="58.45">58.5</td>
             <td class="num" data-val="100.00">100.0</td>
+            <td class="num" data-val="70.00">70.0</td>
             <td class="num" data-val="82.01">82.0</td>
             <td class="num" data-val="17.04">17.0%</td>
             <td class="num" data-val="66.52">66.5%</td>
@@ -634,6 +717,7 @@
             <td class="num" data-val="84.99">85.0</td>
             <td class="num" data-val="65.85">65.8</td>
             <td class="num" data-val="78.89">78.9</td>
+            <td class="num" data-val="70.00">70.0</td>
             <td class="num" data-val="29.35">29.4</td>
             <td class="num" data-val="12.90">12.9%</td>
             <td class="num" data-val="84.99">85.0%</td>
@@ -652,6 +736,7 @@
             <td class="num" data-val="67.02">67.0</td>
             <td class="num" data-val="61.34">61.3</td>
             <td class="num" data-val="88.89">88.9</td>
+            <td class="num" data-val="70.00">70.0</td>
             <td class="num" data-val="82.63">82.6</td>
             <td class="num" data-val="17.16">17.2%</td>
             <td class="num" data-val="67.02">67.0%</td>
@@ -670,6 +755,7 @@
             <td class="num" data-val="65.34">65.3</td>
             <td class="num" data-val="25.79">25.8</td>
             <td class="num" data-val="87.78">87.8</td>
+            <td class="num" data-val="70.00">70.0</td>
             <td class="num" data-val="44.58">44.6</td>
             <td class="num" data-val="17.16">17.2%</td>
             <td class="num" data-val="65.34">65.3%</td>
@@ -688,6 +774,7 @@
             <td class="num" data-val="78.71">78.7</td>
             <td class="num" data-val="36.55">36.5</td>
             <td class="num" data-val="35.00">35.0</td>
+            <td class="num" data-val="70.00">70.0</td>
             <td class="num" data-val="50.68">50.7</td>
             <td class="num" data-val="18.50">18.5%</td>
             <td class="num" data-val="78.71">78.7%</td>
@@ -706,6 +793,7 @@
             <td class="num" data-val="61.23">61.2</td>
             <td class="num" data-val="31.40">31.4</td>
             <td class="num" data-val="75.56">75.6</td>
+            <td class="num" data-val="70.00">70.0</td>
             <td class="num" data-val="63.40">63.4</td>
             <td class="num" data-val="22.84">22.8%</td>
             <td class="num" data-val="61.23">61.2%</td>
@@ -724,6 +812,7 @@
             <td class="num" data-val="66.98">67.0</td>
             <td class="num" data-val="26.06">26.1</td>
             <td class="num" data-val="58.89">58.9</td>
+            <td class="num" data-val="70.00">70.0</td>
             <td class="num" data-val="44.15">44.1</td>
             <td class="num" data-val="17.34">17.3%</td>
             <td class="num" data-val="66.98">67.0%</td>
@@ -742,6 +831,7 @@
             <td class="num" data-val="64.52">64.5</td>
             <td class="num" data-val="6.21">6.2</td>
             <td class="num" data-val="53.89">53.9</td>
+            <td class="num" data-val="70.00">70.0</td>
             <td class="num" data-val="100.00">100.0</td>
             <td class="num" data-val="20.20">20.2%</td>
             <td class="num" data-val="64.52">64.5%</td>
@@ -760,6 +850,7 @@
             <td class="num" data-val="61.85">61.9</td>
             <td class="num" data-val="25.71">25.7</td>
             <td class="num" data-val="82.22">82.2</td>
+            <td class="num" data-val="70.00">70.0</td>
             <td class="num" data-val="44.27">44.3</td>
             <td class="num" data-val="20.42">20.4%</td>
             <td class="num" data-val="61.85">61.9%</td>
@@ -778,6 +869,7 @@
             <td class="num" data-val="61.67">61.7</td>
             <td class="num" data-val="27.81">27.8</td>
             <td class="num" data-val="75.56">75.6</td>
+            <td class="num" data-val="70.00">70.0</td>
             <td class="num" data-val="44.17">44.2</td>
             <td class="num" data-val="20.11">20.1%</td>
             <td class="num" data-val="61.67">61.7%</td>
@@ -796,6 +888,7 @@
             <td class="num" data-val="65.48">65.5</td>
             <td class="num" data-val="0.00">0.0</td>
             <td class="num" data-val="93.33">93.3</td>
+            <td class="num" data-val="70.00">70.0</td>
             <td class="num" data-val="28.94">28.9</td>
             <td class="num" data-val="16.39">16.4%</td>
             <td class="num" data-val="65.48">65.5%</td>
@@ -814,6 +907,7 @@
             <td class="num" data-val="67.41">67.4</td>
             <td class="num" data-val="0.00">0.0</td>
             <td class="num" data-val="81.67">81.7</td>
+            <td class="num" data-val="70.00">70.0</td>
             <td class="num" data-val="24.57">24.6</td>
             <td class="num" data-val="15.90">15.9%</td>
             <td class="num" data-val="67.41">67.4%</td>
@@ -832,6 +926,7 @@
             <td class="num" data-val="66.61">66.6</td>
             <td class="num" data-val="26.81">26.8</td>
             <td class="num" data-val="0.00">0.0</td>
+            <td class="num" data-val="70.00">70.0</td>
             <td class="num" data-val="43.81">43.8</td>
             <td class="num" data-val="21.60">21.6%</td>
             <td class="num" data-val="66.61">66.6%</td>
@@ -855,14 +950,14 @@
                 <tr>
                   <th>Model</th>
                   <th>Quant</th>
-                  <th class="num">English</th>
-                  <th class="num">Danish</th>
-                  <th class="num">Swedish</th>
-                  <th class="num">Norwegian</th>
-                  <th class="num">Cafe 3 dB</th>
-                  <th class="num">Pocket 4 dB</th>
-                  <th class="num">Home 6 dB</th>
-                  <th class="num">4-Lang Mean</th>
+                  <th class="num" title="English WER across cafe, pocket, and home">English</th>
+                  <th class="num" title="Danish WER across cafe, pocket, and home">Danish</th>
+                  <th class="num" title="Swedish WER across cafe, pocket, and home">Swedish</th>
+                  <th class="num" title="Norwegian Bokmal WER across cafe, pocket, and home">Norwegian</th>
+                  <th class="num" title="4-language WER in simulated cafe chatter at 3 dB SNR">Cafe 3 dB</th>
+                  <th class="num" title="4-language WER in simulated muffled pocket audio at 4 dB SNR">Pocket 4 dB</th>
+                  <th class="num" title="4-language WER in simulated home kitchen and living room noise at 6 dB SNR">Home 6 dB</th>
+                  <th class="num" title="Equal-weighted mean WER across all 4 languages">4-Lang Mean</th>
                 </tr>
               </thead>
               <tbody>
@@ -1042,18 +1137,18 @@
 
       <div id="panel-noise" class="tab-panel" role="tabpanel" aria-labelledby="tab-noise" hidden>
         <div class="table-card">
-          <div class="table-caption">Invented words per minute emitted on dedicated 30-second speech-free noise windows. Zero foreground speech is present, so every emitted word is a hallucination. Lower is better.</div>
+          <div class="table-caption">Hallucinated words per minute emitted on dedicated 30-second speech-free noise windows. Zero foreground speech is present, so every emitted word is invented. Lower is better.</div>
           <div class="table-scroll">
             <table class="bench-table">
               <thead>
                 <tr>
                   <th>Model</th>
                   <th class="num">Langs</th>
-                  <th class="num">Cafe Noise WPM</th>
-                  <th class="num">Pocket Noise WPM</th>
-                  <th class="num">Home Noise WPM</th>
-                  <th class="num">English WPM</th>
-                  <th class="num">Supported Mean WPM</th>
+                  <th class="num" title="Invented words per minute on pure cafeteria and restaurant noise">Cafe Noise WPM</th>
+                  <th class="num" title="Invented words per minute on muffled square and station noise">Pocket Noise WPM</th>
+                  <th class="num" title="Invented words per minute on pure kitchen and living room noise">Home Noise WPM</th>
+                  <th class="num" title="Mean invented words per minute on English noise windows">English WPM</th>
+                  <th class="num" title="Mean invented words per minute averaged over the languages this model supports">Supported Mean WPM</th>
                 </tr>
               </thead>
               <tbody>
@@ -1199,9 +1294,9 @@
                   <th>Model</th>
                   <th class="num">Phone WER</th>
                   <th class="num">Host WER</th>
-                  <th class="num">Delta</th>
-                  <th class="num">Phone Spk Acc</th>
-                  <th class="num">Host Spk Acc</th>
+                  <th class="num" title="Phone WER minus Host WER in percentage points">Delta</th>
+                  <th class="num">Phone Speaker Acc</th>
+                  <th class="num">Host Speaker Acc</th>
                 </tr>
               </thead>
               <tbody>
@@ -1322,6 +1417,45 @@
           </div>
         </div>
       </div>
+
+      <div class="glossary-box" id="metrics">
+        <h2>What the columns mean</h2>
+        <p class="glossary-intro">The first six scored columns after Total are 0 to 100 sub-scores whose weights add up to 100. The remaining columns show the raw measurements behind those scores.</p>
+        <div class="glossary-grid">
+          <div class="glossary-item">
+            <div class="glossary-head"><strong>Total</strong><span class="dir-tag dir-up">Higher is better</span></div>
+            <p>Weighted sum of the six 0 to 100 sub-scores: Accuracy 35%, Speaker 20%, Speed 15%, No Halluc. 10%, Android 10%, and Memory 10%.</p>
+          </div>
+          <div class="glossary-item">
+            <div class="glossary-head"><strong>Accuracy 35 &amp; Mean WER</strong><span class="dir-tag dir-down">Lower WER is better</span></div>
+            <p>Word Error Rate measures substitutions, deletions, and insertions, capped at 100% per clip. Each language scores 100 at 0% WER and 0 at 60% WER, then languages are averaged equally.</p>
+          </div>
+          <div class="glossary-item">
+            <div class="glossary-head"><strong>No Halluc. 10 &amp; Halluc. WPM</strong><span class="dir-tag dir-down">Lower WPM is better</span></div>
+            <p>Measures invented words during 30-second background noise windows that contain zero foreground speech. Scores 100 at 0 hallucinated words per minute and 0 at 60 wpm or above. Unsupported languages score 0 so silent failures earn no free points.</p>
+          </div>
+          <div class="glossary-item">
+            <div class="glossary-head"><strong>Speaker 20, Speaker Acc &amp; Timing Acc</strong><span class="dir-tag dir-up">Higher is better</span></div>
+            <p>Every model shares one blind ReDimNet2+ speaker diarizer. Speaker Acc is the share of all reference words both transcribed right and placed on the right speaker. Timing Acc looks only at correctly transcribed words so you can see how much native word timestamps help.</p>
+          </div>
+          <div class="glossary-item">
+            <div class="glossary-head"><strong>Speed 15 &amp; Phone RTF</strong><span class="dir-tag dir-down">Lower RTF is faster</span></div>
+            <p>Real-Time Factor is decode time divided by audio length on a Snapdragon 8 Elite NX809J phone from a cool 30.0 C start. An RTF of 0.15 means 6.7x faster than real time. Scores 100 at 0.05 and 0 at 1.0 on a log scale.</p>
+          </div>
+          <div class="glossary-item">
+            <div class="glossary-head"><strong>Memory 10 &amp; Peak RAM</strong><span class="dir-tag dir-down">Lower RAM is better</span></div>
+            <p>Peak resident memory used on the phone during decoding with word timestamps turned on. Scores 100 at 1 GB or less and 0 at 8 GB or more on a log scale.</p>
+          </div>
+          <div class="glossary-item">
+            <div class="glossary-head"><strong>Android 10</strong><span class="dir-tag dir-up">Higher is better</span></div>
+            <p>On-device runtime tier: 100 for public phone NPU, 70 for public phone CPU, 40 for custom benchmark ports, and 0 for GPU-only models. All 14 models here run on the same public CrispASR CPU runtime at Tier 2 for fair comparison.</p>
+          </div>
+          <div class="glossary-item">
+            <div class="glossary-head"><strong>Quant, Langs &amp; Timed</strong><span class="dir-tag dir-up">Context</span></div>
+            <p>Quant shows weight precision, such as q8_0 for 8-bit or q4_k for 4-bit. Langs counts how many of the 4 languages achieve under 85% WER. Timed shows whether the model emits native word timestamps instead of spreading words across each 30-second window.</p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1345,10 +1479,10 @@
           </div>
           <ul>
             <li>Accuracy 35: per-language capped WER from 0% to 60%</li>
-            <li>Speaker attribution 20: share of correctly matched words mapped to the right ReDimNet2+ speaker</li>
+            <li>Speaker 20: share of correctly matched words mapped to the right ReDimNet2+ speaker</li>
             <li>Speed 15: log-scale NX809J decode RTF from 0.05 to 1.0</li>
-            <li>Invented words 10: pure-noise hallucinations from 0 to 60 words per minute</li>
-            <li>Android support 10: runtime tier, all 14 models currently evaluated at public phone CPU Tier 2 for parity</li>
+            <li>No Halluc. 10: pure-noise hallucinations from 0 to 60 words per minute</li>
+            <li>Android 10: runtime tier, all 14 models currently evaluated at public phone CPU Tier 2 for parity</li>
             <li>Memory 10: log-scale peak phone RSS from 1 GB to 8 GB</li>
           </ul>
         </article>
@@ -1412,7 +1546,7 @@
   document.querySelectorAll('table[data-sortable="true"]').forEach(table => {
     const headers = table.querySelectorAll('thead th.sortable');
     headers.forEach(th => {
-      let asc = th.dataset.col === '0' || th.dataset.col === '10' || th.dataset.col === '13' || th.dataset.col === '14' || th.dataset.col === '15';
+      let asc = ['0', '11', '14', '15', '16'].includes(th.dataset.col);
       th.addEventListener('click', () => {
         const col = Number(th.dataset.col);
         const tbody = table.tBodies[0];
