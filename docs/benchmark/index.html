@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Open benchmark of 14 commercial on-device speech recognition models across noisy simulated phone-microphone acoustics in English, Danish, Swedish, and Norwegian.">
 <meta property="og:title" content="Phone-Microphone ASR Benchmark | Auto Record Moments">
-<meta property="og:description" content="14 commercial speech recognition models tested on noisy far-field phone acoustics, pure-noise hallucinations, speaker attribution, speed, and RAM on a Snapdragon 8 Elite Android phone.">
+<meta property="og:description" content="14 commercial speech recognition models tested on noisy far-field phone acoustics, fake words in background noise, speaker attribution, speed, and RAM on a Snapdragon 8 Elite Android phone.">
 <meta property="og:image" content="https://autorecordmoments.com/assets/og-banner.png">
 <meta property="og:type" content="website">
 <title>Phone-Microphone ASR Benchmark | Auto Record Moments</title>
@@ -109,7 +109,7 @@
   background: var(--bg-subtle);
   color: var(--ink-secondary);
   font-weight: 700;
-  font-size: 0.78rem;
+  font-size: 0.77rem;
   text-transform: uppercase;
   letter-spacing: 0.03em;
   padding: 12px 10px;
@@ -318,10 +318,10 @@
     <div class="container">
       <span class="eyebrow"><span class="eyebrow-dot"></span>Open benchmark, version 2, December 2026</span>
       <h1>Nordic and English Simulated Phone-Microphone ASR Benchmark</h1>
-      <p class="bench-lead">Most public speech benchmarks test clean studio audio or English on server GPUs. This open benchmark scores 14 commercial-licence models on noisy far-field phone acoustics, pure-noise hallucinations, speaker attribution, and real Android CPU speed and RAM.</p>
+      <p class="bench-lead">Most public speech benchmarks test clean studio audio or English on server GPUs. This open benchmark scores 14 commercial-licence models on noisy far-field phone acoustics, fake words in background noise, speaker labeling, and real Android phone speed and RAM.</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="https://huggingface.co/datasets/mortenfc/phone-asr-bench" target="_blank" rel="noopener">Dataset and scripts on Hugging Face</a>
-        <a class="btn btn-secondary" href="#metrics">What the metrics mean</a>
+        <a class="btn btn-secondary" href="#metrics">What the columns mean</a>
         <a class="btn btn-secondary" href="#methodology">Read methodology</a>
       </div>
       <div class="stat-row">
@@ -338,35 +338,35 @@
       <div class="tabs" role="tablist" aria-label="Benchmark views">
         <button class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-4l" id="tab-4l">4-Language Leaderboard</button>
         <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-en" id="tab-en">English-Only Leaderboard</button>
-        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-lang" id="tab-lang">Per-Language and Condition WER</button>
-        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-noise" id="tab-noise">Pure-Noise Hallucinations</button>
-        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-parity" id="tab-parity">Phone vs Host Parity</button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-lang" id="tab-lang">Per-Language and Scene Error %</button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-noise" id="tab-noise">Fake Words in Noise</button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-parity" id="tab-parity">Phone vs PC Parity</button>
       </div>
 
       <div id="panel-4l" class="tab-panel" role="tabpanel" aria-labelledby="tab-4l">
         <div class="table-card">
-          <div class="table-caption">All 14 models scored across English, Danish, Swedish, and Norwegian. Hover any column header for its definition, click to sort, or read the metric guide below. Models covering fewer than 4 languages receive proportional per-language accuracy, zero silence score on unsupported languages, and coverage-scaled Speed, Android, and Memory sub-scores.</div>
+          <div class="table-caption">All 14 models scored across English, Danish, Swedish, and Norwegian. Hover any column header for a quick explanation, click to sort, or read the plain-English guide right below. Models covering fewer than 4 languages get credit only for the languages they support.</div>
           <div class="table-scroll">
             <table class="bench-table" data-sortable="true">
               <thead>
                 <tr>
                   <th class="num sortable" data-col="0" title="Overall rank by weighted Total score">Rank</th>
                   <th class="sortable" data-col="1" title="Model name linking to its Hugging Face repository">Model</th>
-                  <th class="sortable" data-col="2" title="Quantization precision used in CrispASR, such as q8_0 for 8-bit or q4_k for 4-bit">Quant</th>
-                  <th class="num sortable" data-col="3" title="How many of the 4 benchmark languages the model transcribes with WER under 85%">Langs</th>
-                  <th class="num sortable" data-col="4" title="Weighted total score from 0 to 100 across all 6 sub-scores. Higher is better">Total</th>
-                  <th class="num sortable" data-col="5" title="Accuracy sub-score, weight 35%: 100 at 0% WER, 0 at 60% WER, averaged per language. Higher is better">Accuracy 35</th>
-                  <th class="num sortable" data-col="6" title="Speaker attribution sub-score, weight 20%: percentage of reference words matched and assigned to the right speaker. Higher is better">Speaker 20</th>
-                  <th class="num sortable" data-col="7" title="Phone speed sub-score, weight 15%: log scale from 100 at RTF 0.05 to 0 at RTF 1.0, scaled by language coverage. Higher is better">Speed 15</th>
-                  <th class="num sortable" data-col="8" title="No-hallucination sub-score, weight 10%: 100 at 0 invented words per minute on pure noise, 0 at 60 wpm. Unsupported languages score 0. Higher is better">No Halluc. 10</th>
-                  <th class="num sortable" data-col="9" title="Android runtime tier sub-score, weight 10%: Tier 1 NPU is 100, Tier 2 public phone CPU is 70, scaled by language coverage. Higher is better">Android 10</th>
-                  <th class="num sortable" data-col="10" title="Phone memory sub-score, weight 10%: log scale from 100 at 1 GB peak RAM to 0 at 8 GB, scaled by language coverage. Higher is better">Memory 10</th>
-                  <th class="num sortable" data-col="11" title="Mean capped word error rate across all 4 languages and 3 noisy conditions. Lower is better">Mean WER</th>
-                  <th class="num sortable" data-col="12" title="Share of all reference words both transcribed correctly and matched to the right speaker. Higher is better">Speaker Acc</th>
-                  <th class="num sortable" data-col="13" title="Share of correctly transcribed words assigned to the right speaker, isolating word timestamp accuracy from WER. Higher is better">Timing Acc</th>
-                  <th class="num sortable" data-col="14" title="Hallucinated words per minute emitted during 30-second speech-free background noise windows. Lower is better">Halluc. WPM</th>
-                  <th class="num sortable" data-col="15" title="Real-Time Factor on Snapdragon 8 Elite NX809J: decode time divided by audio length. Lower is faster, 0.15 means 6.7x faster than real time">Phone RTF</th>
-                  <th class="num sortable" data-col="16" title="Peak resident RAM measured on NX809J while decoding with word timestamps enabled. Lower is better">Peak RAM</th>
+                  <th class="sortable" data-col="2" title="Model compression precision, such as 8-bit q8_0 or 4-bit q4_k">Precision</th>
+                  <th class="num sortable" data-col="3" title="How many of the 4 benchmark languages the model transcribes with under 85% word error">Langs</th>
+                  <th class="num sortable" data-col="4" title="Weighted 0 to 100 total combining the six category scores. Higher is better">Total</th>
+                  <th class="num sortable" data-col="5" title="Accuracy score out of 100, worth 35% of Total: 100 at 0% word error, 0 at 60% word error. Higher is better">Accuracy 35%</th>
+                  <th class="num sortable" data-col="6" title="Speaker score out of 100, worth 20% of Total: percentage of spoken words transcribed right and matched to the right speaker. Higher is better">Speaker 20%</th>
+                  <th class="num sortable" data-col="7" title="Speed score out of 100, worth 15% of Total: 100 at 20x faster than real time, 0 at 1x real time, scaled by languages supported. Higher is better">Speed 15%</th>
+                  <th class="num sortable" data-col="8" title="No Fake Words score out of 100, worth 10% of Total: 100 at 0 invented words per minute on pure noise, 0 at 60 words per minute. Unsupported languages score 0. Higher is better">No Fake Words 10%</th>
+                  <th class="num sortable" data-col="9" title="Android support score out of 100, worth 10% of Total: 100 for public phone NPU, 70 for public phone CPU, scaled by languages supported. Higher is better">Android 10%</th>
+                  <th class="num sortable" data-col="10" title="Memory score out of 100, worth 10% of Total: 100 at 1 GB peak RAM or less, 0 at 8 GB, scaled by languages supported. Higher is better">Memory 10%</th>
+                  <th class="num sortable" data-col="11" title="Average Word Error Rate across all 4 languages and 3 noisy scenes. Lower is better">Word Error %</th>
+                  <th class="num sortable" data-col="12" title="Percentage of all spoken words both transcribed right and labeled with the right speaker. Higher is better">Speaker %</th>
+                  <th class="num sortable" data-col="13" title="Among words transcribed right, percentage labeled with the right speaker. Shows how much native word timestamps help. Higher is better">Word Timing %</th>
+                  <th class="num sortable" data-col="14" title="Invented words per minute produced during 30-second background noise clips with zero speech. Lower is better">Fake words/min</th>
+                  <th class="num sortable" data-col="15" title="Processing seconds per second of audio on a Snapdragon 8 Elite phone. Lower is faster: 0.15 means 6.7x faster than real time">Speed Ratio</th>
+                  <th class="num sortable" data-col="16" title="Peak phone RAM used while transcribing with word timestamps enabled. Lower is better">Peak RAM</th>
                 </tr>
               </thead>
               <tbody>
@@ -644,28 +644,28 @@
 
       <div id="panel-en" class="tab-panel" role="tabpanel" aria-labelledby="tab-en" hidden>
         <div class="table-card">
-          <div class="table-caption">Same locked 35, 20, 15, 10, 10, 10 weights evaluated strictly on English across cafe, pocket, and home so English-focused models compete directly against multilingual models. Hover any column header for its definition.</div>
+          <div class="table-caption">Same locked category weights evaluated strictly on English across cafe, pocket, and home so English-focused models compete head to head against multilingual models.</div>
           <div class="table-scroll">
             <table class="bench-table" data-sortable="true">
               <thead>
                 <tr>
                   <th class="num sortable" data-col="0" title="Overall rank on English by weighted Total score">Rank</th>
                   <th class="sortable" data-col="1" title="Model name linking to its Hugging Face repository">Model</th>
-                  <th class="sortable" data-col="2" title="Quantization precision used in CrispASR, such as q8_0 for 8-bit or q4_k for 4-bit">Quant</th>
-                  <th class="num sortable" data-col="3" title="Whether the model outputs native word timestamps in CrispASR instead of uniform 30-second window spreading">Timed</th>
-                  <th class="num sortable" data-col="4" title="Weighted total score on English from 0 to 100 across all 6 sub-scores. Higher is better">Total</th>
-                  <th class="num sortable" data-col="5" title="English accuracy sub-score, weight 35%: 100 at 0% WER, 0 at 60% WER. Higher is better">Accuracy 35</th>
-                  <th class="num sortable" data-col="6" title="English speaker attribution sub-score, weight 20%. Higher is better">Speaker 20</th>
-                  <th class="num sortable" data-col="7" title="Phone speed sub-score, weight 15%: log scale from 100 at RTF 0.05 to 0 at RTF 1.0. Higher is better">Speed 15</th>
-                  <th class="num sortable" data-col="8" title="No-hallucination sub-score on English pure noise, weight 10%: 100 at 0 wpm, 0 at 60 wpm. Higher is better">No Halluc. 10</th>
-                  <th class="num sortable" data-col="9" title="Android runtime tier sub-score, weight 10%: Tier 2 public phone CPU is 70 for all 14 models">Android 10</th>
-                  <th class="num sortable" data-col="10" title="Phone memory sub-score, weight 10%: log scale from 100 at 1 GB peak RAM to 0 at 8 GB. Higher is better">Memory 10</th>
-                  <th class="num sortable" data-col="11" title="English capped word error rate averaged across cafe, pocket, and home. Lower is better">EN WER</th>
-                  <th class="num sortable" data-col="12" title="Share of English reference words both transcribed correctly and matched to the right speaker. Higher is better">Speaker Acc</th>
-                  <th class="num sortable" data-col="13" title="Share of correctly transcribed English words assigned to the right speaker, isolating word timestamp accuracy. Higher is better">Timing Acc</th>
-                  <th class="num sortable" data-col="14" title="Hallucinated words per minute emitted on English 30-second pure-noise windows. Lower is better">Halluc. WPM</th>
-                  <th class="num sortable" data-col="15" title="Real-Time Factor on Snapdragon 8 Elite NX809J: decode time divided by audio length. Lower is faster">Phone RTF</th>
-                  <th class="num sortable" data-col="16" title="Peak resident RAM measured on NX809J while decoding with word timestamps enabled. Lower is better">Peak RAM</th>
+                  <th class="sortable" data-col="2" title="Model compression precision, such as 8-bit q8_0 or 4-bit q4_k">Precision</th>
+                  <th class="num sortable" data-col="3" title="Whether the model outputs native word timestamps instead of spreading words evenly across each 30-second window">Word Times</th>
+                  <th class="num sortable" data-col="4" title="Weighted 0 to 100 total on English combining the six category scores. Higher is better">Total</th>
+                  <th class="num sortable" data-col="5" title="English accuracy score out of 100, worth 35% of Total. Higher is better">Accuracy 35%</th>
+                  <th class="num sortable" data-col="6" title="English speaker score out of 100, worth 20% of Total. Higher is better">Speaker 20%</th>
+                  <th class="num sortable" data-col="7" title="Phone speed score out of 100, worth 15% of Total. Higher is better">Speed 15%</th>
+                  <th class="num sortable" data-col="8" title="No Fake Words score out of 100 on English background noise, worth 10% of Total. Higher is better">No Fake Words 10%</th>
+                  <th class="num sortable" data-col="9" title="Android support score out of 100, worth 10% of Total: 70 for public phone CPU">Android 10%</th>
+                  <th class="num sortable" data-col="10" title="Phone memory score out of 100, worth 10% of Total. Higher is better">Memory 10%</th>
+                  <th class="num sortable" data-col="11" title="English Word Error Rate averaged across cafe, pocket, and home. Lower is better">English Error %</th>
+                  <th class="num sortable" data-col="12" title="Percentage of English spoken words both transcribed right and labeled with the right speaker. Higher is better">Speaker %</th>
+                  <th class="num sortable" data-col="13" title="Among English words transcribed right, percentage labeled with the right speaker. Higher is better">Word Timing %</th>
+                  <th class="num sortable" data-col="14" title="Invented words per minute emitted on English 30-second pure background noise clips. Lower is better">Fake words/min</th>
+                  <th class="num sortable" data-col="15" title="Processing seconds per second of audio on a Snapdragon 8 Elite phone. Lower is faster">Speed Ratio</th>
+                  <th class="num sortable" data-col="16" title="Peak phone RAM used while transcribing with word timestamps enabled. Lower is better">Peak RAM</th>
                 </tr>
               </thead>
               <tbody>
@@ -943,21 +943,21 @@
 
       <div id="panel-lang" class="tab-panel" role="tabpanel" aria-labelledby="tab-lang" hidden>
         <div class="table-card">
-          <div class="table-caption">Capped utterance word error rate averaged across conditions for each language and averaged across all four languages for each acoustic condition. Lower is better.</div>
+          <div class="table-caption">Word Error Rate averaged across scenes for each language and averaged across all four languages for each acoustic scene. Lower is better.</div>
           <div class="table-scroll">
             <table class="bench-table">
               <thead>
                 <tr>
                   <th>Model</th>
-                  <th>Quant</th>
-                  <th class="num" title="English WER across cafe, pocket, and home">English</th>
-                  <th class="num" title="Danish WER across cafe, pocket, and home">Danish</th>
-                  <th class="num" title="Swedish WER across cafe, pocket, and home">Swedish</th>
-                  <th class="num" title="Norwegian Bokmal WER across cafe, pocket, and home">Norwegian</th>
-                  <th class="num" title="4-language WER in simulated cafe chatter at 3 dB SNR">Cafe 3 dB</th>
-                  <th class="num" title="4-language WER in simulated muffled pocket audio at 4 dB SNR">Pocket 4 dB</th>
-                  <th class="num" title="4-language WER in simulated home kitchen and living room noise at 6 dB SNR">Home 6 dB</th>
-                  <th class="num" title="Equal-weighted mean WER across all 4 languages">4-Lang Mean</th>
+                  <th>Precision</th>
+                  <th class="num" title="English Word Error Rate across cafe, pocket, and home">English</th>
+                  <th class="num" title="Danish Word Error Rate across cafe, pocket, and home">Danish</th>
+                  <th class="num" title="Swedish Word Error Rate across cafe, pocket, and home">Swedish</th>
+                  <th class="num" title="Norwegian Bokmal Word Error Rate across cafe, pocket, and home">Norwegian</th>
+                  <th class="num" title="4-language Word Error Rate in loud cafe chatter">Cafe</th>
+                  <th class="num" title="4-language Word Error Rate in muffled pocket audio">Pocket</th>
+                  <th class="num" title="4-language Word Error Rate in home kitchen and living room noise">Home</th>
+                  <th class="num" title="Equal-weighted average Word Error Rate across all 4 languages">4-Lang Average</th>
                 </tr>
               </thead>
               <tbody>
@@ -1137,18 +1137,18 @@
 
       <div id="panel-noise" class="tab-panel" role="tabpanel" aria-labelledby="tab-noise" hidden>
         <div class="table-card">
-          <div class="table-caption">Hallucinated words per minute emitted on dedicated 30-second speech-free noise windows. Zero foreground speech is present, so every emitted word is invented. Lower is better.</div>
+          <div class="table-caption">Invented words per minute produced during 30-second background noise clips with zero speech. Because nobody is speaking, every single word output here is a hallucination. Lower is better.</div>
           <div class="table-scroll">
             <table class="bench-table">
               <thead>
                 <tr>
                   <th>Model</th>
                   <th class="num">Langs</th>
-                  <th class="num" title="Invented words per minute on pure cafeteria and restaurant noise">Cafe Noise WPM</th>
-                  <th class="num" title="Invented words per minute on muffled square and station noise">Pocket Noise WPM</th>
-                  <th class="num" title="Invented words per minute on pure kitchen and living room noise">Home Noise WPM</th>
-                  <th class="num" title="Mean invented words per minute on English noise windows">English WPM</th>
-                  <th class="num" title="Mean invented words per minute averaged over the languages this model supports">Supported Mean WPM</th>
+                  <th class="num" title="Invented words per minute on pure cafeteria and restaurant noise">Cafe words/min</th>
+                  <th class="num" title="Invented words per minute on muffled square and station noise">Pocket words/min</th>
+                  <th class="num" title="Invented words per minute on pure kitchen and living room noise">Home words/min</th>
+                  <th class="num" title="Average invented words per minute on English noise clips">English words/min</th>
+                  <th class="num" title="Average invented words per minute across the languages this model supports">Supported Average</th>
                 </tr>
               </thead>
               <tbody>
@@ -1286,17 +1286,17 @@
 
       <div id="panel-parity" class="tab-panel" role="tabpanel" aria-labelledby="tab-parity" hidden>
         <div class="table-card">
-          <div class="table-caption">Verification that x86 host decoding matches ARM64 Android decoding on the Nubia NX809J over public cafe English track A with word timestamps enabled. Six models are bit-identical and 13 of 14 sit within 0.60 percentage points.</div>
+          <div class="table-caption">Check that our desktop PC test matches running the exact same model on the Android phone over public cafe English track A. Six models are bit-identical and 13 of 14 match within 0.60 percentage points.</div>
           <div class="table-scroll">
             <table class="bench-table">
               <thead>
                 <tr>
                   <th>Model</th>
-                  <th class="num">Phone WER</th>
-                  <th class="num">Host WER</th>
-                  <th class="num" title="Phone WER minus Host WER in percentage points">Delta</th>
-                  <th class="num">Phone Speaker Acc</th>
-                  <th class="num">Host Speaker Acc</th>
+                  <th class="num">Phone Error %</th>
+                  <th class="num">PC Error %</th>
+                  <th class="num" title="Phone Error % minus PC Error %">Difference</th>
+                  <th class="num">Phone Speaker %</th>
+                  <th class="num">PC Speaker %</th>
                 </tr>
               </thead>
               <tbody>
@@ -1304,7 +1304,7 @@
             <td class="model-cell"><a class="model-link" href="https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano" target="_blank" rel="noopener">CohereLabs/cohere-transcribe-2.0-nano</a></td>
             <td class="num">12.18%</td>
             <td class="num">12.18%</td>
-            <td class="num">+0.00 pp</td>
+            <td class="num">+0.00%</td>
             <td class="num">87.23%</td>
             <td class="num">87.23%</td>
           </tr>
@@ -1312,7 +1312,7 @@
             <td class="model-cell"><a class="model-link" href="https://huggingface.co/Reson8/Rumble-2-Flash" target="_blank" rel="noopener">Reson8/Rumble-2-Flash (CPU)</a></td>
             <td class="num">13.17%</td>
             <td class="num">13.17%</td>
-            <td class="num">+0.00 pp</td>
+            <td class="num">+0.00%</td>
             <td class="num">67.47%</td>
             <td class="num">67.66%</td>
           </tr>
@@ -1320,7 +1320,7 @@
             <td class="model-cell"><a class="model-link" href="https://huggingface.co/CohereLabs/cohere-transcribe-2.0" target="_blank" rel="noopener">CohereLabs/cohere-transcribe-2.0</a></td>
             <td class="num">8.78%</td>
             <td class="num">8.78%</td>
-            <td class="num">+0.00 pp</td>
+            <td class="num">+0.00%</td>
             <td class="num">89.22%</td>
             <td class="num">89.22%</td>
           </tr>
@@ -1328,7 +1328,7 @@
             <td class="model-cell"><a class="model-link" href="https://huggingface.co/Qwen/Qwen3-ASR-1.7B" target="_blank" rel="noopener">Qwen/Qwen3-ASR-1.7B</a></td>
             <td class="num">15.17%</td>
             <td class="num">15.17%</td>
-            <td class="num">+0.00 pp</td>
+            <td class="num">+0.00%</td>
             <td class="num">63.27%</td>
             <td class="num">63.27%</td>
           </tr>
@@ -1336,7 +1336,7 @@
             <td class="model-cell"><a class="model-link" href="https://huggingface.co/netease-youdao/Confucius4-R2T2" target="_blank" rel="noopener">netease-youdao/Confucius4-R2T2</a></td>
             <td class="num">11.18%</td>
             <td class="num">11.18%</td>
-            <td class="num">+0.00 pp</td>
+            <td class="num">+0.00%</td>
             <td class="num">67.66%</td>
             <td class="num">67.66%</td>
           </tr>
@@ -1344,7 +1344,7 @@
             <td class="model-cell"><a class="model-link" href="https://huggingface.co/rohansheth/tiro-qwen3-asr-1.7b-ffasr-v1" target="_blank" rel="noopener">rohansheth/tiro-qwen3-asr-1.7b-ffasr-v1</a></td>
             <td class="num">15.17%</td>
             <td class="num">15.17%</td>
-            <td class="num">+0.00 pp</td>
+            <td class="num">+0.00%</td>
             <td class="num">68.26%</td>
             <td class="num">67.66%</td>
           </tr>
@@ -1352,7 +1352,7 @@
             <td class="model-cell"><a class="model-link" href="https://huggingface.co/mortenfc/rumble-2-flash-farfield" target="_blank" rel="noopener">mortenfc/rumble-2-flash-farfield (CPU)</a></td>
             <td class="num">13.57%</td>
             <td class="num">13.37%</td>
-            <td class="num">+0.20 pp</td>
+            <td class="num">+0.20%</td>
             <td class="num">67.86%</td>
             <td class="num">67.47%</td>
           </tr>
@@ -1360,7 +1360,7 @@
             <td class="model-cell"><a class="model-link" href="https://huggingface.co/CohereLabs/cohere-transcribe-03-2026" target="_blank" rel="noopener">CohereLabs/cohere-transcribe-03-2026</a></td>
             <td class="num">15.17%</td>
             <td class="num">14.97%</td>
-            <td class="num">+0.20 pp</td>
+            <td class="num">+0.20%</td>
             <td class="num">83.23%</td>
             <td class="num">83.23%</td>
           </tr>
@@ -1368,7 +1368,7 @@
             <td class="model-cell"><a class="model-link" href="https://huggingface.co/Musci-research/Musci-ASR-qwen-1019-hf" target="_blank" rel="noopener">Musci-research/Musci-ASR-qwen-1019</a></td>
             <td class="num">14.37%</td>
             <td class="num">14.17%</td>
-            <td class="num">+0.20 pp</td>
+            <td class="num">+0.20%</td>
             <td class="num">64.07%</td>
             <td class="num">64.27%</td>
           </tr>
@@ -1376,7 +1376,7 @@
             <td class="model-cell"><a class="model-link" href="https://huggingface.co/ibm-granite/granite-speech-5.0-2b" target="_blank" rel="noopener">ibm-granite/granite-speech-5.0-2b</a></td>
             <td class="num">12.77%</td>
             <td class="num">12.57%</td>
-            <td class="num">+0.20 pp</td>
+            <td class="num">+0.20%</td>
             <td class="num">66.47%</td>
             <td class="num">66.27%</td>
           </tr>
@@ -1384,7 +1384,7 @@
             <td class="model-cell"><a class="model-link" href="https://huggingface.co/TheStageAI/thewhisper-large-v3-turbo" target="_blank" rel="noopener">TheStageAI/thewhisper-large-v3-turbo</a></td>
             <td class="num">18.76%</td>
             <td class="num">18.36%</td>
-            <td class="num">+0.40 pp</td>
+            <td class="num">+0.40%</td>
             <td class="num">64.47%</td>
             <td class="num">64.47%</td>
           </tr>
@@ -1392,7 +1392,7 @@
             <td class="model-cell"><a class="model-link" href="https://huggingface.co/ibm-granite/granite-speech-4.1-2b-nar" target="_blank" rel="noopener">ibm-granite/granite-speech-4.1-2b-nar</a></td>
             <td class="num">13.77%</td>
             <td class="num">14.17%</td>
-            <td class="num">-0.40 pp</td>
+            <td class="num">-0.40%</td>
             <td class="num">65.07%</td>
             <td class="num">64.67%</td>
           </tr>
@@ -1400,7 +1400,7 @@
             <td class="model-cell"><a class="model-link" href="https://huggingface.co/rohansheth/tiro-qwen3-asr-1.7b-v2" target="_blank" rel="noopener">rohansheth/tiro-qwen3-asr-1.7b-v2</a></td>
             <td class="num">9.98%</td>
             <td class="num">9.38%</td>
-            <td class="num">+0.60 pp</td>
+            <td class="num">+0.60%</td>
             <td class="num">69.26%</td>
             <td class="num">69.86%</td>
           </tr>
@@ -1408,7 +1408,7 @@
             <td class="model-cell"><a class="model-link" href="https://huggingface.co/zhifeixie/Mega-ASR" target="_blank" rel="noopener">zhifeixie/Mega-ASR</a></td>
             <td class="num">15.97%</td>
             <td class="num">14.97%</td>
-            <td class="num">+1.00 pp</td>
+            <td class="num">+1.00%</td>
             <td class="num">64.67%</td>
             <td class="num">64.67%</td>
           </tr>
@@ -1420,39 +1420,39 @@
 
       <div class="glossary-box" id="metrics">
         <h2>What the columns mean</h2>
-        <p class="glossary-intro">The first six scored columns after Total are 0 to 100 sub-scores whose weights add up to 100. The remaining columns show the raw measurements behind those scores.</p>
+        <p class="glossary-intro">Each model is graded from 0 to 100 in six categories. Those six scores are combined by weight into the 0 to 100 Total. The remaining columns show the raw numbers measured in each test.</p>
         <div class="glossary-grid">
           <div class="glossary-item">
             <div class="glossary-head"><strong>Total</strong><span class="dir-tag dir-up">Higher is better</span></div>
-            <p>Weighted sum of the six 0 to 100 sub-scores: Accuracy 35%, Speaker 20%, Speed 15%, No Halluc. 10%, Android 10%, and Memory 10%.</p>
+            <p>Overall score from 0 to 100 built from the six category weights: Accuracy 35%, Speaker 20%, Speed 15%, No Fake Words 10%, Android 10%, and Memory 10%.</p>
           </div>
           <div class="glossary-item">
-            <div class="glossary-head"><strong>Accuracy 35 &amp; Mean WER</strong><span class="dir-tag dir-down">Lower WER is better</span></div>
-            <p>Word Error Rate measures substitutions, deletions, and insertions, capped at 100% per clip. Each language scores 100 at 0% WER and 0 at 60% WER, then languages are averaged equally.</p>
+            <div class="glossary-head"><strong>Accuracy 35% &amp; Word Error %</strong><span class="dir-tag dir-down">Lower error is better</span></div>
+            <p>Word Error % counts wrong, missed, and extra words divided by the total spoken words, capped at 100% per clip. Each language scores 100 at 0% error and 0 at 60% error, then languages are averaged equally.</p>
           </div>
           <div class="glossary-item">
-            <div class="glossary-head"><strong>No Halluc. 10 &amp; Halluc. WPM</strong><span class="dir-tag dir-down">Lower WPM is better</span></div>
-            <p>Measures invented words during 30-second background noise windows that contain zero foreground speech. Scores 100 at 0 hallucinated words per minute and 0 at 60 wpm or above. Unsupported languages score 0 so silent failures earn no free points.</p>
+            <div class="glossary-head"><strong>No Fake Words 10% &amp; Fake words/min</strong><span class="dir-tag dir-down">Fewer fake words is better</span></div>
+            <p>Tests whether a model invents speech when listening to 30 seconds of pure background noise with nobody talking. Fake words/min is how many made-up words per minute the model outputs during those noise clips. Scores 100 at 0 words per minute and 0 at 60 words per minute or more. Languages a model cannot transcribe score 0 so silent failures earn no free points.</p>
           </div>
           <div class="glossary-item">
-            <div class="glossary-head"><strong>Speaker 20, Speaker Acc &amp; Timing Acc</strong><span class="dir-tag dir-up">Higher is better</span></div>
-            <p>Every model shares one blind ReDimNet2+ speaker diarizer. Speaker Acc is the share of all reference words both transcribed right and placed on the right speaker. Timing Acc looks only at correctly transcribed words so you can see how much native word timestamps help.</p>
+            <div class="glossary-head"><strong>Speaker 20%, Speaker % &amp; Word Timing %</strong><span class="dir-tag dir-up">Higher is better</span></div>
+            <p>Every model shares the same blind speaker separator. Speaker % is the share of all spoken words both transcribed right and tagged with the right speaker. Word Timing % checks only correctly transcribed words so you can see how much native word timestamps improve speaker labeling.</p>
           </div>
           <div class="glossary-item">
-            <div class="glossary-head"><strong>Speed 15 &amp; Phone RTF</strong><span class="dir-tag dir-down">Lower RTF is faster</span></div>
-            <p>Real-Time Factor is decode time divided by audio length on a Snapdragon 8 Elite NX809J phone from a cool 30.0 C start. An RTF of 0.15 means 6.7x faster than real time. Scores 100 at 0.05 and 0 at 1.0 on a log scale.</p>
+            <div class="glossary-head"><strong>Speed 15% &amp; Speed Ratio</strong><span class="dir-tag dir-down">Lower ratio is faster</span></div>
+            <p>Speed Ratio, also called Real-Time Factor, is how many seconds the phone takes to transcribe one second of audio from a cool 30.0 C start on a Snapdragon 8 Elite NX809J. A ratio of 0.15 means 6.7 times faster than real time, so a 10-minute recording finishes in 1.5 minutes. Scores 100 at 0.05 and 0 at 1.0 on a log scale.</p>
           </div>
           <div class="glossary-item">
-            <div class="glossary-head"><strong>Memory 10 &amp; Peak RAM</strong><span class="dir-tag dir-down">Lower RAM is better</span></div>
-            <p>Peak resident memory used on the phone during decoding with word timestamps turned on. Scores 100 at 1 GB or less and 0 at 8 GB or more on a log scale.</p>
+            <div class="glossary-head"><strong>Memory 10% &amp; Peak RAM</strong><span class="dir-tag dir-down">Lower RAM is better</span></div>
+            <p>Highest amount of phone RAM used while transcribing with word timestamps enabled. Scores 100 at 1 GB or less and 0 at 8 GB or more on a log scale.</p>
           </div>
           <div class="glossary-item">
-            <div class="glossary-head"><strong>Android 10</strong><span class="dir-tag dir-up">Higher is better</span></div>
-            <p>On-device runtime tier: 100 for public phone NPU, 70 for public phone CPU, 40 for custom benchmark ports, and 0 for GPU-only models. All 14 models here run on the same public CrispASR CPU runtime at Tier 2 for fair comparison.</p>
+            <div class="glossary-head"><strong>Android 10%</strong><span class="dir-tag dir-up">Higher is better</span></div>
+            <p>Measures how easily a model runs on an Android phone: 100 for public phone NPU, 70 for public phone CPU, 40 for a custom benchmark port, and 0 for server GPU only. All 14 models here run on the same public CrispASR phone CPU runtime at 70 for a fair comparison.</p>
           </div>
           <div class="glossary-item">
-            <div class="glossary-head"><strong>Quant, Langs &amp; Timed</strong><span class="dir-tag dir-up">Context</span></div>
-            <p>Quant shows weight precision, such as q8_0 for 8-bit or q4_k for 4-bit. Langs counts how many of the 4 languages achieve under 85% WER. Timed shows whether the model emits native word timestamps instead of spreading words across each 30-second window.</p>
+            <div class="glossary-head"><strong>Precision, Langs &amp; Word Times</strong><span class="dir-tag dir-up">Context</span></div>
+            <p>Precision shows model compression such as 8-bit q8_0 or 4-bit q4_k. Langs counts how many of the 4 languages reach under 85% word error. Word Times shows whether the model outputs timestamps for each word instead of spreading words evenly across each 30-second clip.</p>
           </div>
         </div>
       </div>
@@ -1464,11 +1464,11 @@
       <div class="section-head">
         <span class="eyebrow">Methodology</span>
         <h2>How the benchmark is built and scored</h2>
-        <p>Weights were locked before scoring, and every sub-score and raw hypothesis file is published so anyone can verify or reweight the results.</p>
+        <p>Weights were locked before scoring, and every category score and raw transcript file is published so anyone can verify or reweight the results.</p>
       </div>
       <div class="method-grid">
         <article class="method-card">
-          <h3>Composite score weights</h3>
+          <h3>Category score weights</h3>
           <div class="weight-bar" aria-hidden="true">
             <div style="width:35%;background:#0d9488"></div>
             <div style="width:20%;background:#2563eb"></div>
@@ -1478,17 +1478,17 @@
             <div style="width:10%;background:#475569"></div>
           </div>
           <ul>
-            <li>Accuracy 35: per-language capped WER from 0% to 60%</li>
-            <li>Speaker 20: share of correctly matched words mapped to the right ReDimNet2+ speaker</li>
-            <li>Speed 15: log-scale NX809J decode RTF from 0.05 to 1.0</li>
-            <li>No Halluc. 10: pure-noise hallucinations from 0 to 60 words per minute</li>
-            <li>Android 10: runtime tier, all 14 models currently evaluated at public phone CPU Tier 2 for parity</li>
-            <li>Memory 10: log-scale peak phone RSS from 1 GB to 8 GB</li>
+            <li>Accuracy 35%: per-language capped word error from 0% to 60%</li>
+            <li>Speaker 20%: share of correctly matched words mapped to the right ReDimNet2+ speaker</li>
+            <li>Speed 15%: log-scale phone decode speed ratio from 0.05 to 1.0</li>
+            <li>No Fake Words 10%: invented words in pure noise from 0 to 60 words per minute</li>
+            <li>Android 10%: on-device runtime tier, all 14 models currently tested on public phone CPU for parity</li>
+            <li>Memory 10%: log-scale peak phone RAM from 1 GB to 8 GB</li>
           </ul>
         </article>
         <article class="method-card">
           <h3>Simulated phone acoustics</h3>
-          <p>No physical phone microphone recorded the audio tracks. Every noisy condition is synthesized deterministically from public recordings that have zero overlap with our fine-tuning noise or room datasets:</p>
+          <p>No physical phone microphone recorded the audio tracks. Every noisy scene is synthesized deterministically from public recordings that have zero overlap with our fine-tuning noise or room datasets:</p>
           <ul>
             <li>Clean speech: Google FLEURS, revision 70bb2e84, CC BY 4.0</li>
             <li>Background noise: DEMAND cafeteria, restaurant, public square, station, kitchen, and living room scenes</li>
@@ -1499,9 +1499,9 @@
         <article class="method-card">
           <h3>Key findings and known limitations</h3>
           <ul>
-            <li>With thermal throttling eliminated, our fine-tuned Rumble and base Rumble tie at 66.8 on 4 languages while our fine-tune edges ahead on WER, speaker attribution, and pure-noise silence</li>
-            <li>On English alone, Cohere Transcribe 2.0 achieves the lowest WER at 12.9% and Cohere 2.0 Nano takes first overall at 74.7 despite heavy pure-noise hallucinations</li>
-            <li>English uses FLEURS test only with 6 disjoint voices, while Danish, Swedish, and Norwegian draw from test and dev with shared voices and 2 voices in Norwegian</li>
+            <li>With thermal throttling eliminated, our fine-tuned Rumble and base Rumble tie at 66.8 on 4 languages while our fine-tune edges ahead on word error, speaker labeling, and staying quiet in noise</li>
+            <li>On English alone, Cohere Transcribe 2.0 achieves the lowest word error at 12.9% and Cohere 2.0 Nano takes first overall at 74.7 despite heavy noise hallucinations</li>
+            <li>English uses FLEURS test only with 6 separate voices, while Danish, Swedish, and Norwegian draw from test and dev with shared voices and 2 voices in Norwegian</li>
             <li>Fixed 30-second non-overlapping decode windows cut 29% of clips mid-sentence identically across every model</li>
           </ul>
         </article>
