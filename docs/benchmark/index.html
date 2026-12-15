@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Open benchmark of 14 commercial on-device speech recognition models across noisy simulated phone-microphone acoustics in English, Danish, Swedish, and Norwegian.">
+<meta name="description" content="Open benchmark of 15 commercial on-device speech recognition models across noisy simulated phone-microphone acoustics in English, Danish, Swedish, and Norwegian.">
 <meta property="og:title" content="Phone-Microphone ASR Benchmark | Auto Record Moments">
-<meta property="og:description" content="14 commercial speech recognition models tested on noisy far-field phone acoustics, fake words in background noise, speaker attribution, speed, and RAM on a Snapdragon 8 Elite Android phone.">
+<meta property="og:description" content="15 commercial speech recognition models tested on noisy far-field phone acoustics, fake words in background noise, speaker attribution, speed, and RAM on a Snapdragon 8 Elite Android phone.">
 <meta property="og:image" content="https://autorecordmoments.com/assets/og-banner.png">
 <meta property="og:type" content="website">
 <title>Phone-Microphone ASR Benchmark | Auto Record Moments</title>
@@ -318,14 +318,14 @@
     <div class="container">
       <span class="eyebrow"><span class="eyebrow-dot"></span>Open benchmark, version 2, December 2026</span>
       <h1>Nordic and English Simulated Phone-Microphone ASR Benchmark</h1>
-      <p class="bench-lead">Most public speech benchmarks test clean studio audio or English on server GPUs. This open benchmark scores 14 commercial-licence models on noisy far-field phone acoustics, fake words in background noise, speaker labeling, and real Android phone speed and RAM.</p>
+      <p class="bench-lead">Most public speech benchmarks test clean studio audio or English on server GPUs. This open benchmark scores 15 commercial-licence models on noisy far-field phone acoustics, fake words in background noise, speaker labeling, and real Android phone speed and RAM.</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="https://huggingface.co/spaces/mortenfc/phone-asr-bench" target="_blank" rel="noopener">Interactive Space on Hugging Face</a>
         <a class="btn btn-secondary" href="https://huggingface.co/datasets/mortenfc/phone-asr-bench" target="_blank" rel="noopener">Dataset and scripts</a>
         <a class="btn btn-secondary" href="#metrics">What the columns mean</a>
       </div>
       <div class="stat-row">
-        <div class="stat-box"><strong>14 models</strong><span>Commercial licences only, tested identically on CrispASR</span></div>
+        <div class="stat-box"><strong>15 models</strong><span>Commercial licences only, tested identically on CrispASR</span></div>
         <div class="stat-box"><strong>4 languages</strong><span>English, Danish, Swedish, Norwegian, plus English-only view</span></div>
         <div class="stat-box"><strong>3 noisy scenes</strong><span>Simulated cafe, muffled pocket, and home room acoustics</span></div>
         <div class="stat-box"><strong>30.0 C gate</strong><span>Snapdragon 8 Elite NX809J, thermally unthrottled, word timing on</span></div>
@@ -345,7 +345,7 @@
 
       <div id="panel-4l" class="tab-panel" role="tabpanel" aria-labelledby="tab-4l">
         <div class="table-card">
-          <div class="table-caption">All 14 models scored across English, Danish, Swedish, and Norwegian. Hover any column header for a quick explanation, click to sort, or read the plain-English guide right below. Models covering fewer than 4 languages get credit only for the languages they support.</div>
+          <div class="table-caption">All 15 models scored across English, Danish, Swedish, and Norwegian. Hover any column header for a quick explanation, click to sort, or read the plain-English guide right below. Models covering fewer than 4 languages get credit only for the languages they support.</div>
           <div class="table-scroll">
             <table class="bench-table" data-sortable="true">
               <thead>
@@ -410,6 +410,25 @@
           </tr>
           <tr class="">
             <td class="num rank-top" data-val="3">3</td>
+            <td class="model-cell" data-val="mortenfc/cohere-transcribe-2-nordic"><a class="model-link" href="https://huggingface.co/mortenfc/cohere-transcribe-2-nordic" target="_blank" rel="noopener">mortenfc/cohere-transcribe-2-nordic</a></td>
+            <td data-val="q8_0"><span class="code-pill">q8_0</span></td>
+            <td class="num" data-val="4"><span class="pill pill-ok">4/4</span></td>
+            <td class="num score-total" data-val="62.05">62.0</td>
+            <td class="num" data-val="69.09">69.1</td>
+            <td class="num" data-val="80.23">80.2</td>
+            <td class="num" data-val="61.70">61.7</td>
+            <td class="num" data-val="30.69">30.7</td>
+            <td class="num" data-val="70.00">70.0</td>
+            <td class="num" data-val="25.02">25.0</td>
+            <td class="num" data-val="18.55">18.6%</td>
+            <td class="num" data-val="80.23">80.2%</td>
+            <td class="num" data-val="96.08">96.1%</td>
+            <td class="num" data-val="47.92">47.9</td>
+            <td class="num" data-val="0.1575">0.158</td>
+            <td class="num" data-val="4.7553">4.76 GB</td>
+          </tr>
+          <tr class="">
+            <td class="num " data-val="4">4</td>
             <td class="model-cell" data-val="TheStageAI/thewhisper-large-v3-turbo"><a class="model-link" href="https://huggingface.co/TheStageAI/thewhisper-large-v3-turbo" target="_blank" rel="noopener">TheStageAI/thewhisper-large-v3-turbo</a></td>
             <td data-val="q5_0"><span class="code-pill">q5_0</span></td>
             <td class="num" data-val="4"><span class="pill pill-ok">4/4</span></td>
@@ -428,7 +447,7 @@
             <td class="num" data-val="0.7661">0.77 GB</td>
           </tr>
           <tr class="">
-            <td class="num " data-val="4">4</td>
+            <td class="num " data-val="5">5</td>
             <td class="model-cell" data-val="netease-youdao/Confucius4-R2T2"><a class="model-link" href="https://huggingface.co/netease-youdao/Confucius4-R2T2" target="_blank" rel="noopener">netease-youdao/Confucius4-R2T2</a></td>
             <td data-val="q8_0"><span class="code-pill">q8_0</span></td>
             <td class="num" data-val="4"><span class="pill pill-ok">4/4</span></td>
@@ -447,7 +466,7 @@
             <td class="num" data-val="3.1656">3.17 GB</td>
           </tr>
           <tr class="">
-            <td class="num " data-val="5">5</td>
+            <td class="num " data-val="6">6</td>
             <td class="model-cell" data-val="Musci-research/Musci-ASR-qwen-1019"><a class="model-link" href="https://huggingface.co/Musci-research/Musci-ASR-qwen-1019-hf" target="_blank" rel="noopener">Musci-research/Musci-ASR-qwen-1019</a></td>
             <td data-val="q8_0"><span class="code-pill">q8_0</span></td>
             <td class="num" data-val="4"><span class="pill pill-ok">4/4</span></td>
@@ -466,7 +485,7 @@
             <td class="num" data-val="3.1864">3.19 GB</td>
           </tr>
           <tr class="">
-            <td class="num " data-val="6">6</td>
+            <td class="num " data-val="7">7</td>
             <td class="model-cell" data-val="Qwen/Qwen3-ASR-1.7B"><a class="model-link" href="https://huggingface.co/Qwen/Qwen3-ASR-1.7B" target="_blank" rel="noopener">Qwen/Qwen3-ASR-1.7B</a></td>
             <td data-val="q8_0"><span class="code-pill">q8_0</span></td>
             <td class="num" data-val="4"><span class="pill pill-ok">4/4</span></td>
@@ -485,7 +504,7 @@
             <td class="num" data-val="3.1931">3.19 GB</td>
           </tr>
           <tr class="">
-            <td class="num " data-val="7">7</td>
+            <td class="num " data-val="8">8</td>
             <td class="model-cell" data-val="rohansheth/tiro-qwen3-asr-1.7b-v2"><a class="model-link" href="https://huggingface.co/rohansheth/tiro-qwen3-asr-1.7b-v2" target="_blank" rel="noopener">rohansheth/tiro-qwen3-asr-1.7b-v2</a></td>
             <td data-val="q8_0"><span class="code-pill">q8_0</span></td>
             <td class="num" data-val="4"><span class="pill pill-ok">4/4</span></td>
@@ -504,7 +523,7 @@
             <td class="num" data-val="3.1945">3.19 GB</td>
           </tr>
           <tr class="">
-            <td class="num " data-val="8">8</td>
+            <td class="num " data-val="9">9</td>
             <td class="model-cell" data-val="zhifeixie/Mega-ASR"><a class="model-link" href="https://huggingface.co/zhifeixie/Mega-ASR" target="_blank" rel="noopener">zhifeixie/Mega-ASR</a></td>
             <td data-val="q4_k"><span class="code-pill">q4_k</span></td>
             <td class="num" data-val="4"><span class="pill pill-ok">4/4</span></td>
@@ -523,7 +542,7 @@
             <td class="num" data-val="2.1407">2.14 GB</td>
           </tr>
           <tr class="">
-            <td class="num " data-val="9">9</td>
+            <td class="num " data-val="10">10</td>
             <td class="model-cell" data-val="rohansheth/tiro-qwen3-asr-1.7b-ffasr-v1"><a class="model-link" href="https://huggingface.co/rohansheth/tiro-qwen3-asr-1.7b-ffasr-v1" target="_blank" rel="noopener">rohansheth/tiro-qwen3-asr-1.7b-ffasr-v1</a></td>
             <td data-val="q8_0"><span class="code-pill">q8_0</span></td>
             <td class="num" data-val="4"><span class="pill pill-ok">4/4</span></td>
@@ -542,7 +561,7 @@
             <td class="num" data-val="3.2171">3.22 GB</td>
           </tr>
           <tr class="row-partial">
-            <td class="num " data-val="10">10</td>
+            <td class="num " data-val="11">11</td>
             <td class="model-cell" data-val="CohereLabs/cohere-transcribe-2.0-nano"><a class="model-link" href="https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano" target="_blank" rel="noopener">CohereLabs/cohere-transcribe-2.0-nano</a></td>
             <td data-val="q8_0"><span class="code-pill">q8_0</span></td>
             <td class="num" data-val="1"><span class="pill pill-muted">1/4</span></td>
@@ -561,7 +580,7 @@
             <td class="num" data-val="1.0038">1.00 GB</td>
           </tr>
           <tr class="row-partial">
-            <td class="num " data-val="11">11</td>
+            <td class="num " data-val="12">12</td>
             <td class="model-cell" data-val="CohereLabs/cohere-transcribe-2.0"><a class="model-link" href="https://huggingface.co/CohereLabs/cohere-transcribe-2.0" target="_blank" rel="noopener">CohereLabs/cohere-transcribe-2.0</a></td>
             <td data-val="q8_0"><span class="code-pill">q8_0</span></td>
             <td class="num" data-val="1"><span class="pill pill-muted">1/4</span></td>
@@ -580,7 +599,7 @@
             <td class="num" data-val="4.3450">4.34 GB</td>
           </tr>
           <tr class="row-partial">
-            <td class="num " data-val="12">12</td>
+            <td class="num " data-val="13">13</td>
             <td class="model-cell" data-val="CohereLabs/cohere-transcribe-03-2026"><a class="model-link" href="https://huggingface.co/CohereLabs/cohere-transcribe-03-2026" target="_blank" rel="noopener">CohereLabs/cohere-transcribe-03-2026</a></td>
             <td data-val="q8_0"><span class="code-pill">q8_0</span></td>
             <td class="num" data-val="1"><span class="pill pill-muted">1/4</span></td>
@@ -599,7 +618,7 @@
             <td class="num" data-val="2.7887">2.79 GB</td>
           </tr>
           <tr class="row-partial">
-            <td class="num " data-val="13">13</td>
+            <td class="num " data-val="14">14</td>
             <td class="model-cell" data-val="ibm-granite/granite-speech-5.0-2b"><a class="model-link" href="https://huggingface.co/ibm-granite/granite-speech-5.0-2b" target="_blank" rel="noopener">ibm-granite/granite-speech-5.0-2b</a></td>
             <td data-val="q4_k"><span class="code-pill">q4_k</span></td>
             <td class="num" data-val="1"><span class="pill pill-muted">1/4</span></td>
@@ -618,7 +637,7 @@
             <td class="num" data-val="4.7991">4.80 GB</td>
           </tr>
           <tr class="row-partial">
-            <td class="num " data-val="14">14</td>
+            <td class="num " data-val="15">15</td>
             <td class="model-cell" data-val="ibm-granite/granite-speech-4.1-2b-nar"><a class="model-link" href="https://huggingface.co/ibm-granite/granite-speech-4.1-2b-nar" target="_blank" rel="noopener">ibm-granite/granite-speech-4.1-2b-nar</a></td>
             <td data-val="q4_k"><span class="code-pill">q4_k</span></td>
             <td class="num" data-val="1"><span class="pill pill-muted">1/4</span></td>
@@ -747,6 +766,25 @@
           </tr>
           <tr>
             <td class="num " data-val="5">5</td>
+            <td class="model-cell" data-val="mortenfc/cohere-transcribe-2-nordic"><a class="model-link" href="https://huggingface.co/mortenfc/cohere-transcribe-2-nordic" target="_blank" rel="noopener">mortenfc/cohere-transcribe-2-nordic</a></td>
+            <td data-val="q8_0"><span class="code-pill">q8_0</span></td>
+            <td class="num" data-val="1"><span class="pill pill-ok">Yes</span></td>
+            <td class="num score-total" data-val="70.56">70.6</td>
+            <td class="num" data-val="77.24">77.2</td>
+            <td class="num" data-val="84.70">84.7</td>
+            <td class="num" data-val="61.70">61.7</td>
+            <td class="num" data-val="78.33">78.3</td>
+            <td class="num" data-val="70.00">70.0</td>
+            <td class="num" data-val="25.02">25.0</td>
+            <td class="num" data-val="13.66">13.7%</td>
+            <td class="num" data-val="84.70">84.7%</td>
+            <td class="num" data-val="96.42">96.4%</td>
+            <td class="num" data-val="13.00">13.0</td>
+            <td class="num" data-val="0.1575">0.158</td>
+            <td class="num" data-val="4.7553">4.76 GB</td>
+          </tr>
+          <tr>
+            <td class="num " data-val="6">6</td>
             <td class="model-cell" data-val="netease-youdao/Confucius4-R2T2"><a class="model-link" href="https://huggingface.co/netease-youdao/Confucius4-R2T2" target="_blank" rel="noopener">netease-youdao/Confucius4-R2T2</a></td>
             <td data-val="q8_0"><span class="code-pill">q8_0</span></td>
             <td class="num" data-val="0"><span class="pill pill-muted">No</span></td>
@@ -765,7 +803,7 @@
             <td class="num" data-val="3.1656">3.17 GB</td>
           </tr>
           <tr>
-            <td class="num " data-val="6">6</td>
+            <td class="num " data-val="7">7</td>
             <td class="model-cell" data-val="CohereLabs/cohere-transcribe-03-2026"><a class="model-link" href="https://huggingface.co/CohereLabs/cohere-transcribe-03-2026" target="_blank" rel="noopener">CohereLabs/cohere-transcribe-03-2026</a></td>
             <td data-val="q8_0"><span class="code-pill">q8_0</span></td>
             <td class="num" data-val="1"><span class="pill pill-ok">Yes</span></td>
@@ -784,7 +822,7 @@
             <td class="num" data-val="2.7887">2.79 GB</td>
           </tr>
           <tr>
-            <td class="num " data-val="7">7</td>
+            <td class="num " data-val="8">8</td>
             <td class="model-cell" data-val="zhifeixie/Mega-ASR"><a class="model-link" href="https://huggingface.co/zhifeixie/Mega-ASR" target="_blank" rel="noopener">zhifeixie/Mega-ASR</a></td>
             <td data-val="q4_k"><span class="code-pill">q4_k</span></td>
             <td class="num" data-val="0"><span class="pill pill-muted">No</span></td>
@@ -803,7 +841,7 @@
             <td class="num" data-val="2.1407">2.14 GB</td>
           </tr>
           <tr>
-            <td class="num " data-val="8">8</td>
+            <td class="num " data-val="9">9</td>
             <td class="model-cell" data-val="rohansheth/tiro-qwen3-asr-1.7b-v2"><a class="model-link" href="https://huggingface.co/rohansheth/tiro-qwen3-asr-1.7b-v2" target="_blank" rel="noopener">rohansheth/tiro-qwen3-asr-1.7b-v2</a></td>
             <td data-val="q8_0"><span class="code-pill">q8_0</span></td>
             <td class="num" data-val="0"><span class="pill pill-muted">No</span></td>
@@ -822,7 +860,7 @@
             <td class="num" data-val="3.1945">3.19 GB</td>
           </tr>
           <tr>
-            <td class="num " data-val="9">9</td>
+            <td class="num " data-val="10">10</td>
             <td class="model-cell" data-val="TheStageAI/thewhisper-large-v3-turbo"><a class="model-link" href="https://huggingface.co/TheStageAI/thewhisper-large-v3-turbo" target="_blank" rel="noopener">TheStageAI/thewhisper-large-v3-turbo</a></td>
             <td data-val="q5_0"><span class="code-pill">q5_0</span></td>
             <td class="num" data-val="1"><span class="pill pill-ok">Yes</span></td>
@@ -841,7 +879,7 @@
             <td class="num" data-val="0.7661">0.77 GB</td>
           </tr>
           <tr>
-            <td class="num " data-val="10">10</td>
+            <td class="num " data-val="11">11</td>
             <td class="model-cell" data-val="Musci-research/Musci-ASR-qwen-1019"><a class="model-link" href="https://huggingface.co/Musci-research/Musci-ASR-qwen-1019-hf" target="_blank" rel="noopener">Musci-research/Musci-ASR-qwen-1019</a></td>
             <td data-val="q8_0"><span class="code-pill">q8_0</span></td>
             <td class="num" data-val="0"><span class="pill pill-muted">No</span></td>
@@ -860,7 +898,7 @@
             <td class="num" data-val="3.1864">3.19 GB</td>
           </tr>
           <tr>
-            <td class="num " data-val="11">11</td>
+            <td class="num " data-val="12">12</td>
             <td class="model-cell" data-val="Qwen/Qwen3-ASR-1.7B"><a class="model-link" href="https://huggingface.co/Qwen/Qwen3-ASR-1.7B" target="_blank" rel="noopener">Qwen/Qwen3-ASR-1.7B</a></td>
             <td data-val="q8_0"><span class="code-pill">q8_0</span></td>
             <td class="num" data-val="0"><span class="pill pill-muted">No</span></td>
@@ -879,7 +917,7 @@
             <td class="num" data-val="3.1931">3.19 GB</td>
           </tr>
           <tr>
-            <td class="num " data-val="12">12</td>
+            <td class="num " data-val="13">13</td>
             <td class="model-cell" data-val="ibm-granite/granite-speech-4.1-2b-nar"><a class="model-link" href="https://huggingface.co/ibm-granite/granite-speech-4.1-2b-nar" target="_blank" rel="noopener">ibm-granite/granite-speech-4.1-2b-nar</a></td>
             <td data-val="q4_k"><span class="code-pill">q4_k</span></td>
             <td class="num" data-val="0"><span class="pill pill-muted">No</span></td>
@@ -898,7 +936,7 @@
             <td class="num" data-val="4.3825">4.38 GB</td>
           </tr>
           <tr>
-            <td class="num " data-val="13">13</td>
+            <td class="num " data-val="14">14</td>
             <td class="model-cell" data-val="ibm-granite/granite-speech-5.0-2b"><a class="model-link" href="https://huggingface.co/ibm-granite/granite-speech-5.0-2b" target="_blank" rel="noopener">ibm-granite/granite-speech-5.0-2b</a></td>
             <td data-val="q4_k"><span class="code-pill">q4_k</span></td>
             <td class="num" data-val="0"><span class="pill pill-muted">No</span></td>
@@ -917,7 +955,7 @@
             <td class="num" data-val="4.7991">4.80 GB</td>
           </tr>
           <tr>
-            <td class="num " data-val="14">14</td>
+            <td class="num " data-val="15">15</td>
             <td class="model-cell" data-val="rohansheth/tiro-qwen3-asr-1.7b-ffasr-v1"><a class="model-link" href="https://huggingface.co/rohansheth/tiro-qwen3-asr-1.7b-ffasr-v1" target="_blank" rel="noopener">rohansheth/tiro-qwen3-asr-1.7b-ffasr-v1</a></td>
             <td data-val="q8_0"><span class="code-pill">q8_0</span></td>
             <td class="num" data-val="0"><span class="pill pill-muted">No</span></td>
@@ -984,6 +1022,18 @@
             <td class="num">20.1%</td>
             <td class="num">15.6%</td>
             <td class="num score-total">23.5%</td>
+          </tr>
+          <tr>
+            <td class="model-cell"><a class="model-link" href="https://huggingface.co/mortenfc/cohere-transcribe-2-nordic" target="_blank" rel="noopener">mortenfc/cohere-transcribe-2-nordic</a></td>
+            <td><span class="code-pill">q8_0</span></td>
+            <td class="num">13.7%</td>
+            <td class="num">18.9%</td>
+            <td class="num">26.7%</td>
+            <td class="num">14.8%</td>
+            <td class="num">27.4%</td>
+            <td class="num">14.8%</td>
+            <td class="num">13.3%</td>
+            <td class="num score-total">18.6%</td>
           </tr>
           <tr>
             <td class="model-cell"><a class="model-link" href="https://huggingface.co/TheStageAI/thewhisper-large-v3-turbo" target="_blank" rel="noopener">TheStageAI/thewhisper-large-v3-turbo</a></td>
@@ -1189,21 +1239,21 @@
             <td class="num score-total">8.2</td>
           </tr>
           <tr>
-            <td class="model-cell"><a class="model-link" href="https://huggingface.co/Musci-research/Musci-ASR-qwen-1019-hf" target="_blank" rel="noopener">Musci-research/Musci-ASR-qwen-1019</a></td>
-            <td class="num">4/4</td>
-            <td class="num">2.5</td>
-            <td class="num">27.5</td>
-            <td class="num">3.0</td>
-            <td class="num">10.7</td>
-            <td class="num score-total">11.0</td>
-          </tr>
-          <tr>
             <td class="model-cell"><a class="model-link" href="https://huggingface.co/ibm-granite/granite-speech-5.0-2b" target="_blank" rel="noopener">ibm-granite/granite-speech-5.0-2b</a></td>
             <td class="num">1/4</td>
             <td class="num">4.0</td>
             <td class="num">25.0</td>
             <td class="num">4.0</td>
             <td class="num">11.0</td>
+            <td class="num score-total">11.0</td>
+          </tr>
+          <tr>
+            <td class="model-cell"><a class="model-link" href="https://huggingface.co/Musci-research/Musci-ASR-qwen-1019-hf" target="_blank" rel="noopener">Musci-research/Musci-ASR-qwen-1019</a></td>
+            <td class="num">4/4</td>
+            <td class="num">2.5</td>
+            <td class="num">27.5</td>
+            <td class="num">3.0</td>
+            <td class="num">10.7</td>
             <td class="num score-total">11.0</td>
           </tr>
           <tr>
@@ -1261,6 +1311,15 @@
             <td class="num score-total">39.0</td>
           </tr>
           <tr>
+            <td class="model-cell"><a class="model-link" href="https://huggingface.co/mortenfc/cohere-transcribe-2-nordic" target="_blank" rel="noopener">mortenfc/cohere-transcribe-2-nordic</a></td>
+            <td class="num">4/4</td>
+            <td class="num">19.2</td>
+            <td class="num">69.0</td>
+            <td class="num">55.5</td>
+            <td class="num">13.0</td>
+            <td class="num score-total">47.9</td>
+          </tr>
+          <tr>
             <td class="model-cell"><a class="model-link" href="https://huggingface.co/Qwen/Qwen3-ASR-1.7B" target="_blank" rel="noopener">Qwen/Qwen3-ASR-1.7B</a></td>
             <td class="num">4/4</td>
             <td class="num">13.0</td>
@@ -1286,7 +1345,7 @@
 
       <div id="panel-parity" class="tab-panel" role="tabpanel" aria-labelledby="tab-parity" hidden>
         <div class="table-card">
-          <div class="table-caption">Check that our desktop PC test matches running the exact same model on the Android phone over public cafe English track A. Six models are bit-identical and 13 of 14 match within 0.60 percentage points.</div>
+          <div class="table-caption">Check that our desktop PC test matches running the exact same model on the Android phone over public cafe English track A. Seven models are bit-identical and 14 of 15 match within 0.60 percentage points.</div>
           <div class="table-scroll">
             <table class="bench-table">
               <thead>
@@ -1301,6 +1360,14 @@
               </thead>
               <tbody>
           <tr>
+            <td class="model-cell"><a class="model-link" href="https://huggingface.co/CohereLabs/cohere-transcribe-2.0" target="_blank" rel="noopener">CohereLabs/cohere-transcribe-2.0</a></td>
+            <td class="num">8.78%</td>
+            <td class="num">8.78%</td>
+            <td class="num">+0.00%</td>
+            <td class="num">89.22%</td>
+            <td class="num">89.22%</td>
+          </tr>
+          <tr>
             <td class="model-cell"><a class="model-link" href="https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano" target="_blank" rel="noopener">CohereLabs/cohere-transcribe-2.0-nano</a></td>
             <td class="num">12.18%</td>
             <td class="num">12.18%</td>
@@ -1309,20 +1376,20 @@
             <td class="num">87.23%</td>
           </tr>
           <tr>
-            <td class="model-cell"><a class="model-link" href="https://huggingface.co/Reson8/Rumble-2-Flash" target="_blank" rel="noopener">Reson8/Rumble-2-Flash (CPU)</a></td>
-            <td class="num">13.17%</td>
-            <td class="num">13.17%</td>
+            <td class="model-cell"><a class="model-link" href="https://huggingface.co/mortenfc/cohere-transcribe-2-nordic" target="_blank" rel="noopener">mortenfc/cohere-transcribe-2-nordic</a></td>
+            <td class="num">9.18%</td>
+            <td class="num">9.18%</td>
             <td class="num">+0.00%</td>
-            <td class="num">67.47%</td>
-            <td class="num">67.66%</td>
+            <td class="num">89.02%</td>
+            <td class="num">89.02%</td>
           </tr>
           <tr>
-            <td class="model-cell"><a class="model-link" href="https://huggingface.co/CohereLabs/cohere-transcribe-2.0" target="_blank" rel="noopener">CohereLabs/cohere-transcribe-2.0</a></td>
-            <td class="num">8.78%</td>
-            <td class="num">8.78%</td>
+            <td class="model-cell"><a class="model-link" href="https://huggingface.co/netease-youdao/Confucius4-R2T2" target="_blank" rel="noopener">netease-youdao/Confucius4-R2T2</a></td>
+            <td class="num">11.18%</td>
+            <td class="num">11.18%</td>
             <td class="num">+0.00%</td>
-            <td class="num">89.22%</td>
-            <td class="num">89.22%</td>
+            <td class="num">67.66%</td>
+            <td class="num">67.66%</td>
           </tr>
           <tr>
             <td class="model-cell"><a class="model-link" href="https://huggingface.co/Qwen/Qwen3-ASR-1.7B" target="_blank" rel="noopener">Qwen/Qwen3-ASR-1.7B</a></td>
@@ -1333,11 +1400,11 @@
             <td class="num">63.27%</td>
           </tr>
           <tr>
-            <td class="model-cell"><a class="model-link" href="https://huggingface.co/netease-youdao/Confucius4-R2T2" target="_blank" rel="noopener">netease-youdao/Confucius4-R2T2</a></td>
-            <td class="num">11.18%</td>
-            <td class="num">11.18%</td>
+            <td class="model-cell"><a class="model-link" href="https://huggingface.co/Reson8/Rumble-2-Flash" target="_blank" rel="noopener">Reson8/Rumble-2-Flash (CPU)</a></td>
+            <td class="num">13.17%</td>
+            <td class="num">13.17%</td>
             <td class="num">+0.00%</td>
-            <td class="num">67.66%</td>
+            <td class="num">67.47%</td>
             <td class="num">67.66%</td>
           </tr>
           <tr>
@@ -1349,28 +1416,12 @@
             <td class="num">67.66%</td>
           </tr>
           <tr>
-            <td class="model-cell"><a class="model-link" href="https://huggingface.co/mortenfc/rumble-2-flash-farfield" target="_blank" rel="noopener">mortenfc/rumble-2-flash-farfield (CPU)</a></td>
-            <td class="num">13.57%</td>
-            <td class="num">13.37%</td>
-            <td class="num">+0.20%</td>
-            <td class="num">67.86%</td>
-            <td class="num">67.47%</td>
-          </tr>
-          <tr>
             <td class="model-cell"><a class="model-link" href="https://huggingface.co/CohereLabs/cohere-transcribe-03-2026" target="_blank" rel="noopener">CohereLabs/cohere-transcribe-03-2026</a></td>
             <td class="num">15.17%</td>
             <td class="num">14.97%</td>
             <td class="num">+0.20%</td>
             <td class="num">83.23%</td>
             <td class="num">83.23%</td>
-          </tr>
-          <tr>
-            <td class="model-cell"><a class="model-link" href="https://huggingface.co/Musci-research/Musci-ASR-qwen-1019-hf" target="_blank" rel="noopener">Musci-research/Musci-ASR-qwen-1019</a></td>
-            <td class="num">14.37%</td>
-            <td class="num">14.17%</td>
-            <td class="num">+0.20%</td>
-            <td class="num">64.07%</td>
-            <td class="num">64.27%</td>
           </tr>
           <tr>
             <td class="model-cell"><a class="model-link" href="https://huggingface.co/ibm-granite/granite-speech-5.0-2b" target="_blank" rel="noopener">ibm-granite/granite-speech-5.0-2b</a></td>
@@ -1381,12 +1432,20 @@
             <td class="num">66.27%</td>
           </tr>
           <tr>
-            <td class="model-cell"><a class="model-link" href="https://huggingface.co/TheStageAI/thewhisper-large-v3-turbo" target="_blank" rel="noopener">TheStageAI/thewhisper-large-v3-turbo</a></td>
-            <td class="num">18.76%</td>
-            <td class="num">18.36%</td>
-            <td class="num">+0.40%</td>
-            <td class="num">64.47%</td>
-            <td class="num">64.47%</td>
+            <td class="model-cell"><a class="model-link" href="https://huggingface.co/mortenfc/rumble-2-flash-farfield" target="_blank" rel="noopener">mortenfc/rumble-2-flash-farfield (CPU)</a></td>
+            <td class="num">13.57%</td>
+            <td class="num">13.37%</td>
+            <td class="num">+0.20%</td>
+            <td class="num">67.86%</td>
+            <td class="num">67.47%</td>
+          </tr>
+          <tr>
+            <td class="model-cell"><a class="model-link" href="https://huggingface.co/Musci-research/Musci-ASR-qwen-1019-hf" target="_blank" rel="noopener">Musci-research/Musci-ASR-qwen-1019</a></td>
+            <td class="num">14.37%</td>
+            <td class="num">14.17%</td>
+            <td class="num">+0.20%</td>
+            <td class="num">64.07%</td>
+            <td class="num">64.27%</td>
           </tr>
           <tr>
             <td class="model-cell"><a class="model-link" href="https://huggingface.co/ibm-granite/granite-speech-4.1-2b-nar" target="_blank" rel="noopener">ibm-granite/granite-speech-4.1-2b-nar</a></td>
@@ -1395,6 +1454,14 @@
             <td class="num">-0.40%</td>
             <td class="num">65.07%</td>
             <td class="num">64.67%</td>
+          </tr>
+          <tr>
+            <td class="model-cell"><a class="model-link" href="https://huggingface.co/TheStageAI/thewhisper-large-v3-turbo" target="_blank" rel="noopener">TheStageAI/thewhisper-large-v3-turbo</a></td>
+            <td class="num">18.76%</td>
+            <td class="num">18.36%</td>
+            <td class="num">+0.40%</td>
+            <td class="num">64.47%</td>
+            <td class="num">64.47%</td>
           </tr>
           <tr>
             <td class="model-cell"><a class="model-link" href="https://huggingface.co/rohansheth/tiro-qwen3-asr-1.7b-v2" target="_blank" rel="noopener">rohansheth/tiro-qwen3-asr-1.7b-v2</a></td>
@@ -1448,7 +1515,7 @@
           </div>
           <div class="glossary-item">
             <div class="glossary-head"><strong>Android 10%</strong><span class="dir-tag dir-up">Higher is better</span></div>
-            <p>Measures how easily a model runs on an Android phone: 100 for public phone NPU, 70 for public phone CPU, 40 for a custom benchmark port, and 0 for server GPU only. All 14 models here run on the same public CrispASR phone CPU runtime at 70 for a fair comparison.</p>
+            <p>Measures how easily a model runs on an Android phone: 100 for public phone NPU, 70 for public phone CPU, 40 for a custom benchmark port, and 0 for server GPU only. All 15 models here run on the same public CrispASR phone CPU runtime at 70 for a fair comparison.</p>
           </div>
           <div class="glossary-item">
             <div class="glossary-head"><strong>Precision, Langs &amp; Word Times</strong><span class="dir-tag dir-up">Context</span></div>
@@ -1482,7 +1549,7 @@
             <li>Speaker 20%: share of correctly matched words mapped to the right ReDimNet2+ speaker</li>
             <li>Speed 15%: log-scale phone decode speed ratio from 0.05 to 1.0</li>
             <li>No Fake Words 10%: invented words in pure noise from 0 to 60 words per minute</li>
-            <li>Android 10%: on-device runtime tier, all 14 models currently tested on public phone CPU for parity</li>
+            <li>Android 10%: on-device runtime tier, all 15 models currently tested on public phone CPU for parity</li>
             <li>Memory 10%: log-scale peak phone RAM from 1 GB to 8 GB</li>
           </ul>
         </article>
@@ -1499,6 +1566,7 @@
         <article class="method-card">
           <h3>Key findings and known limitations</h3>
           <ul>
+            <li>Our Cohere Transcribe 2 Nordic model sets the lowest 4-language word error at 18.6% (13.7% EN, 18.9% DA, 26.7% SV, 14.8% NB) and highest speaker labeling at 80.2% (96.1% word timing) at 6.3x real time on phone CPU, placing third overall at 62.0 behind our 1.45 GB Rumble models (66.8) due to 4.76 GB peak RAM and Nordic pure-noise hallucinations</li>
             <li>With thermal throttling eliminated, our fine-tuned Rumble and base Rumble tie at 66.8 on 4 languages while our fine-tune edges ahead on word error, speaker labeling, and staying quiet in noise</li>
             <li>On English alone, Cohere Transcribe 2.0 achieves the lowest word error at 12.9% and Cohere 2.0 Nano takes first overall at 74.7 despite heavy noise hallucinations</li>
             <li>English uses FLEURS test only with 6 separate voices, while Danish, Swedish, and Norwegian draw from test and dev with shared voices and 2 voices in Norwegian</li>
