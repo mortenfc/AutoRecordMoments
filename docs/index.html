@@ -3,17 +3,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Auto Record Moments keeps a rolling audio buffer on your Android phone so you can save recent moments, auto-save by speaker, and transcribe on your device.">
+<meta name="theme-color" content="#eef1f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Auto Record Moments keeps a rolling audio buffer on your Android phone so you can save recent moments, auto-save by speaker, and transcribe and summarize privately on your device.">
+<link rel="canonical" href="https://autorecordmoments.com/">
+<meta property="og:url" content="https://autorecordmoments.com/">
 <meta property="og:title" content="Auto Record Moments, Catch the moment even after it happened">
-<meta property="og:description" content="Rolling audio buffer, speaker-triggered saving, and on-device AI transcription and summaries for Android.">
+<meta property="og:description" content="Rolling audio buffer, speaker-triggered saving, and on-device AI transcription, summaries, and translation for Android.">
 <meta property="og:image" content="https://autorecordmoments.com/assets/og-banner.png">
 <meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Auto Record Moments, Catch the moment even after it happened">
+<meta name="twitter:description" content="Rolling audio buffer, speaker-triggered saving, and on-device AI transcription, summaries, and translation for Android.">
+<meta name="twitter:image" content="https://autorecordmoments.com/assets/og-banner.png">
 <title>Auto Record Moments | Rolling Audio Recorder for Android</title>
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+<script>(function(){try{var t=localStorage.getItem("arm_site_theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
+<div class="scroll-progress" aria-hidden="true"></div>
 <a class="skip-link" href="#content">Skip to content</a>
 
 <header class="site-header">
@@ -29,177 +42,521 @@
       <a href="privacy.html">Privacy</a>
       <a href="terms.html">Terms</a>
       <a href="account-deletion.html">Delete account</a>
-      <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.mfc.recentaudiobuffer" rel="noopener">Get the app</a>
     </nav>
+    <div class="header-actions">
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch color theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        <span class="theme-toggle-label">Auto</span>
+      </button>
+      <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.mfc.recentaudiobuffer" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.4c-.37.39-.6.99-.6 1.77v15.66c0 .78.23 1.38.6 1.77l.1.09 8.77-8.77v-.21L3.7 2.31l-.1.09zm11.79 12.1-2.92-2.93v-.21l2.92-2.92.07.04 3.46 1.97c.99.56.99 1.48 0 2.04l-3.46 1.97-.07.04zm.07-3.04-2.99-2.99L4.7 16.24c.31.33.83.37 1.41.04l9.35-5.32zm0-2.92L6.11 3.22c-.58-.33-1.1-.29-1.41.04l7.77 7.77 2.99-2.99z"/></svg>
+        <span>Get the app</span>
+      </a>
+      <button type="button" class="nav-menu-btn" data-menu-toggle aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
   </div>
+  <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
+    <div class="mobile-drawer-links">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="guide.html">User guide</a>
+      <a href="benchmark/">Benchmark</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="account-deletion.html">Delete account</a>
+    </div>
+    <div class="mobile-drawer-footer">
+      <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.mfc.recentaudiobuffer" target="_blank" rel="noopener">Get Auto Record Moments on Google Play</a>
+    </div>
+  </nav>
 </header>
 
 <main id="content">
   <section class="hero">
+    <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
     <div class="container">
       <div class="hero-grid">
         <div>
           <span class="eyebrow"><span class="eyebrow-dot"></span>Android app, on-device first</span>
-          <h1>Catch the moment.<br>Even after it happened.</h1>
-          <p class="hero-lead">Auto Record Moments keeps a rolling audio buffer on your Android phone. Start recording ahead of time, then save the conversation, idea, or sound you only realized mattered afterwards.</p>
+          <h1>Catch the moment.<br><span class="hero-accent">Even after it happened.</span></h1>
+          <p class="hero-lead">Auto Record Moments keeps a rolling audio buffer in your Android phone's memory. Start recording beforehand, then save the conversation, idea, or sound you only realized mattered afterwards, complete with private on-device transcripts, summaries, and translation.</p>
           <div class="btn-row">
-            <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.mfc.recentaudiobuffer" rel="noopener">
+            <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.mfc.recentaudiobuffer" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.4c-.37.39-.6.99-.6 1.77v15.66c0 .78.23 1.38.6 1.77l.1.09 8.77-8.77v-.21L3.7 2.31l-.1.09zm11.79 12.1-2.92-2.93v-.21l2.92-2.92.07.04 3.46 1.97c.99.56.99 1.48 0 2.04l-3.46 1.97-.07.04zm.07-3.04-2.99-2.99L4.7 16.24c.31.33.83.37 1.41.04l9.35-5.32zm0-2.92L6.11 3.22c-.58-.33-1.1-.29-1.41.04l7.77 7.77 2.99-2.99z"/></svg>
               Get it on Google Play
             </a>
-            <a class="btn btn-secondary" href="guide.html">Explore user guide</a>
+            <a class="btn btn-secondary" href="benchmark/">See ASR benchmark</a>
+            <a class="btn btn-ghost" href="guide.html">User guide</a>
           </div>
           <ul class="trust-strip">
             <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
               Works offline
             </li>
             <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
               No account needed
             </li>
             <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-              Privacy first
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              NPU accelerated
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              End-to-end encrypted sync
             </li>
           </ul>
         </div>
         <div class="hero-visual">
+          <div class="hero-halo" aria-hidden="true"></div>
           <div class="phone-frame phone-main">
-            <img src="screenshots/2026-10-22/01-home.png" width="1080" height="1920" alt="Auto Record Moments home screen with rolling recording controls">
+            <picture>
+              <source srcset="screenshots/2026-12-15/01-home.webp" type="image/webp">
+              <img src="screenshots/2026-12-15/01-home.png" width="1080" height="1920" alt="Auto Record Moments Audio Studio home screen with rolling buffer controls">
+            </picture>
           </div>
           <div class="phone-frame phone-secondary">
-            <img src="screenshots/2026-10-22/07-recording-notification.png" width="1080" height="1920" alt="Lock-screen notification showing rolling buffer duration and quick Save action">
+            <picture>
+              <source srcset="screenshots/2026-12-15/03-transcript-summary.webp" type="image/webp">
+              <img src="screenshots/2026-12-15/03-transcript-summary.png" width="1080" height="1920" alt="Transcript viewer with AI summary, Auto-name, speaker labels, and on-device Translate">
+            </picture>
+          </div>
+          <div class="hero-telemetry-chip">
+            <span class="telemetry-badge">NPU</span>
+            <div>
+              <strong>Ranked 1st of 15 models</strong>
+              <span>Cohere 2.0 Nordic, 18.5% error</span>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="simulator">
     <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">How it works</span>
-        <h2>Always ready, without filling your phone</h2>
-        <p>Start the buffer before a meeting, conversation, or day out. Keep only what you want.</p>
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Live interactive demo</span>
+        <h2>Feel how a rolling buffer works</h2>
+        <p>Audio streams continuously through memory and oldest audio fades away on its own. Nothing fills your storage until you tap Save or an enrolled voice triggers auto-save.</p>
       </div>
-      <div class="steps-grid">
-        <div class="step-card">
-          <span class="step-num">1</span>
-          <h3>Keep a rolling buffer</h3>
-          <p>Start recording in the background. New audio overwrites old audio in memory, so nothing piles up in storage until you save it.</p>
+
+      <div class="studio-deck" id="buffer-deck" data-reveal>
+        <div class="deck-header">
+          <div class="deck-title-group">
+            <span class="deck-rec-pill" id="deck-rec-pill">ROLLING IN RAM</span>
+            <h3>10-Minute Ring Buffer Console</h3>
+          </div>
+          <div class="deck-readouts">
+            <div class="deck-meter">BUFFER<strong id="deck-buffer-time">10:00</strong></div>
+            <div class="deck-meter">STORAGE<strong>0 MB unsaved</strong></div>
+            <div class="deck-meter">SAVED CLIPS<strong id="deck-saved-count">0</strong></div>
+          </div>
         </div>
-        <div class="step-card">
-          <span class="step-num">2</span>
-          <h3>Save manually or by voice</h3>
-          <p>Tap Save in the app or from the ongoing notification, or enroll familiar voices so their conversations save automatically.</p>
+
+        <div class="deck-stage">
+          <canvas id="buffer-canvas" class="deck-canvas" aria-label="Interactive rolling audio buffer waveform visualization"></canvas>
+          <div class="deck-axis">
+            <span>-10:00 overwritten automatically</span>
+            <span>-05:00</span>
+            <span class="axis-now">Save window, LIVE NOW</span>
+          </div>
         </div>
-        <div class="step-card">
-          <span class="step-num">3</span>
-          <h3>Read transcripts and summaries</h3>
-          <p>Turn saved recordings into speaker-labeled transcripts and AI summaries on your phone, or pick optional cloud models when you want extra accuracy.</p>
+
+        <div class="deck-controls">
+          <div class="deck-btn-group">
+            <button type="button" class="deck-btn" id="deck-btn-moment">Drop a moment</button>
+            <button type="button" class="deck-btn is-primary" id="deck-btn-save">Save recent buffer</button>
+            <button type="button" class="deck-btn" id="deck-btn-speaker" aria-pressed="false">Auto-save by speaker</button>
+            <button type="button" class="deck-btn" id="deck-btn-clear">Empty buffer</button>
+          </div>
+          <span class="mono" style="font-size:0.78rem;color:var(--ink-muted);">Try tapping Save right after dropping a moment</span>
+        </div>
+
+        <div class="deck-output" id="deck-output" aria-live="polite">
+          <div>
+            <div class="deck-clip-meta">
+              <span class="deck-clip-tag" id="deck-clip-tag">Ready to save</span>
+              <span id="deck-clip-model">Cohere 2.0 Nordic, NPU</span>
+            </div>
+            <h4 id="deck-clip-title">Tap Save recent buffer to capture what just happened</h4>
+            <p id="deck-clip-summary">The last minutes in memory are written to your chosen folder, transcribed with speaker labels, named after their subject, and summarized privately on your phone.</p>
+          </div>
+          <div class="deck-clip-stat" id="deck-clip-stat">Waiting in RAM</div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section section-alt">
+  <section class="section section-alt" id="features">
     <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Features</span>
-        <h2>More than a record button</h2>
-        <p>Start with a quick preset, or tune every detail of recording quality, voice triggers, and transcription.</p>
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Built for real life</span>
+        <h2>A pocket audio studio, powered by local AI</h2>
+        <p>Start with a single preset or fine-tune audio quality, buffer duration, voice triggers, and hardware acceleration while seeing estimated battery impact up front.</p>
       </div>
-      <div class="feature-grid">
-        <article class="feature-card">
+
+      <div class="bento-grid">
+        <article class="bento-card bento-span-7 is-featured" data-reveal>
           <div class="feature-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
           </div>
-          <h3>Save the recent past</h3>
-          <p>Choose a buffer length in minutes or hours, then save what just happened from the app or the lock-screen notification.</p>
+          <h3>Save the recent past without cluttering storage</h3>
+          <p>Choose a buffer length in minutes or hours. Save what just happened straight from the app or from the lock-screen notification shade, keeping full room atmosphere or trimming away silence and non-speech automatically.</p>
+          <div class="chip-strip">
+            <span class="micro-chip accent">RAM Ring Buffer</span>
+            <span class="micro-chip">Lock-screen Save</span>
+            <span class="micro-chip">Speech-Only Trim</span>
+            <span class="micro-chip">Battery Estimates</span>
+          </div>
         </article>
-        <article class="feature-card">
-          <div class="feature-icon violet">
+
+        <article class="bento-card bento-span-5" data-reveal>
+          <div class="feature-icon signal">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8a6 6 0 0 1 0 8"/><path d="M22 5a10 10 0 0 1 0 14"/></svg>
           </div>
-          <h3>Auto-save by speaker</h3>
-          <p>Enroll a voice on your device and let the app automatically save conversations when that person speaks.</p>
+          <h3>Hands-free auto-save by speaker</h3>
+          <p>Enroll familiar voices privately on your device with ReDimNet2+ and NVIDIA Nemotron-3-Diarization. Conversations save automatically when those people speak, even in noisy rooms.</p>
+          <div class="chip-strip">
+            <span class="micro-chip signal">ReDimNet2+</span>
+            <span class="micro-chip">Nemotron Diarization</span>
+          </div>
         </article>
-        <article class="feature-card">
+
+        <article class="bento-card bento-span-6" data-reveal>
           <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+          </div>
+          <h3>18-language on-device NPU transcription</h3>
+          <p>Defaults to our open-source Cohere Transcribe 2.0 Nordic model across 18 languages including English, Danish, Swedish, Norwegian, and Finnish on supported AI chips, with Cohere 2.0 Nano and Custom Rumble-2-Flash for CPU-only phones and additional languages.</p>
+          <div class="chip-strip">
+            <span class="micro-chip accent">Cohere 2.0 Nordic</span>
+            <span class="micro-chip">Snapdragon NPU</span>
+            <span class="micro-chip">Exynos</span>
+            <span class="micro-chip">Dimensity</span>
+            <span class="micro-chip">Tensor</span>
+          </div>
+        </article>
+
+        <article class="bento-card bento-span-6" data-reveal>
+          <div class="feature-icon signal">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
           </div>
-          <h3>On-device transcripts and summaries</h3>
-          <p>Transcribe with speaker labels and generate concise summaries offline. Available models and NPU, GPU, or CPU acceleration depend on your phone.</p>
-        </article>
-        <article class="feature-card">
-          <div class="feature-icon violet">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
+          <h3>Gemma 4 summaries, Auto-name, and translation</h3>
+          <p>Summarize transcripts into crisp key points, automatically name recordings after their main subject, and translate entire transcripts into other languages directly on your phone with Gemma 4.</p>
+          <div class="chip-strip">
+            <span class="micro-chip signal">Gemma 4 Local</span>
+            <span class="micro-chip">Auto-name</span>
+            <span class="micro-chip">Offline Translate</span>
           </div>
-          <h3>Full atmosphere or speech only</h3>
-          <p>Preserve every pause and background sound, or automatically trim away silence and non-speech for smaller files.</p>
         </article>
-        <article class="feature-card">
+
+        <article class="bento-card bento-span-6" data-reveal>
           <div class="feature-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
           </div>
-          <h3>Made to fit your day</h3>
-          <p>Pick Small Moments, Typical Use, Extended Buffer, or Music and detail, with live estimates for memory, file size, and battery impact plus 15 app themes.</p>
+          <h3>End-to-end encrypted sync and share links</h3>
+          <p>Sync settings and voice profiles across devices encrypted before upload, and share any transcript with a 30-day end-to-end encrypted link whose decryption key stays inside the link fragment and never reaches our servers.</p>
+          <div class="chip-strip">
+            <span class="micro-chip">AES-256-GCM</span>
+            <span class="micro-chip">Encrypted Links</span>
+            <span class="micro-chip">Date Folders</span>
+          </div>
         </article>
-        <article class="feature-card">
-          <div class="feature-icon violet">
+
+        <article class="bento-card bento-span-6" data-reveal>
+          <div class="feature-icon signal">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
           </div>
-          <h3>Optional cloud AI</h3>
-          <p>Stay 100% local, use cloud fallback only when you approve an upload, or choose Always Cloud with pay-as-you-go Google Play credit packs.</p>
+          <h3>Optional cloud AI and multi-device layouts</h3>
+          <p>Stay 100% local, use cloud fallback only when you approve an upload, or choose Always Cloud with pay-as-you-go Google Play credit packs featuring MAI-Transcribe-2.5, Scribe v3, and Gemini 3.5. Supports 49 app languages plus phone, tablet, and Android desktop layouts.</p>
+          <div class="chip-strip">
+            <span class="micro-chip">49 Languages</span>
+            <span class="micro-chip">Tablet &amp; Desktop</span>
+            <span class="micro-chip">No Subscriptions</span>
+          </div>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="benchmark-highlight">
     <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Screenshots</span>
-        <h2>See the app in action</h2>
-        <p>Tap any screenshot to view it full size. Available models and options depend on your phone and app version.</p>
+      <div class="bench-showcase">
+        <div data-reveal>
+          <span class="eyebrow"><span class="eyebrow-dot"></span>Open benchmark, 15 models</span>
+          <h2 style="margin:14px 0 12px;font-size:clamp(1.75rem,3.3vw,2.45rem);line-height:1.12;letter-spacing:-0.028em;">Engineered and proven on noisy phone audio</h2>
+          <p style="color:var(--ink-secondary);margin:0;">We built and published an open benchmark testing 15 commercial speech models across simulated cafe chatter, muffled pockets, and home rooms on a real Snapdragon 8 Elite phone. Our open-source models hold the top two spots on the 4-language leaderboard.</p>
+          <div class="kpi-mini-grid">
+            <div class="kpi-mini">
+              <strong>18.5%</strong>
+              <span>Lowest 4-language word error</span>
+            </div>
+            <div class="kpi-mini">
+              <strong>80.0%</strong>
+              <span>Speaker attribution, 96% timing</span>
+            </div>
+            <div class="kpi-mini">
+              <strong>0.0 / min</strong>
+              <span>Fake words in Nordic pure noise</span>
+            </div>
+            <div class="kpi-mini">
+              <strong>6.3x</strong>
+              <span>Faster than real time on phone CPU</span>
+            </div>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="benchmark/">Explore full leaderboard</a>
+            <a class="btn btn-secondary" href="https://huggingface.co/spaces/mortenfc/phone-asr-bench" target="_blank" rel="noopener">Interactive HF Space</a>
+          </div>
+        </div>
+
+        <div class="bench-bars-card" data-reveal>
+          <div class="bench-bars-head">
+            <strong>4-Language Overall Score out of 100</strong>
+            <span class="micro-chip signal">EN, DA, SV, NB</span>
+          </div>
+          <div class="bench-bar-list">
+            <div class="bench-bar-row">
+              <div class="bench-bar-meta">
+                <span class="bench-bar-name"><span class="rank-pill gold">1</span>Cohere Transcribe 2.0 Nordic</span>
+                <span class="bench-bar-score">68.4</span>
+              </div>
+              <div class="bench-bar-track"><div class="bench-bar-fill is-top" style="width:91%;"></div></div>
+              <div class="bench-bar-sub"><span>18.5% error</span><span>80.0% speaker</span><span>3.2 fake words/min</span></div>
+            </div>
+
+            <div class="bench-bar-row">
+              <div class="bench-bar-meta">
+                <span class="bench-bar-name"><span class="rank-pill">2</span>Custom Rumble-2-Flash Farfield</span>
+                <span class="bench-bar-score">66.8</span>
+              </div>
+              <div class="bench-bar-track"><div class="bench-bar-fill is-second" style="width:88%;"></div></div>
+              <div class="bench-bar-sub"><span>23.1% error</span><span>62.4% speaker</span><span>1.45 GB RAM</span></div>
+            </div>
+
+            <div class="bench-bar-row">
+              <div class="bench-bar-meta">
+                <span class="bench-bar-name"><span class="rank-pill">3</span>Reson8 Rumble-2-Flash</span>
+                <span class="bench-bar-score">66.8</span>
+              </div>
+              <div class="bench-bar-track"><div class="bench-bar-fill is-second" style="width:87.8%;"></div></div>
+              <div class="bench-bar-sub"><span>23.5% error</span><span>62.0% speaker</span><span>1.44 GB RAM</span></div>
+            </div>
+
+            <div class="bench-bar-row">
+              <div class="bench-bar-meta">
+                <span class="bench-bar-name"><span class="rank-pill">4</span>Whisper Large v3 Turbo</span>
+                <span class="bench-bar-score">50.5</span>
+              </div>
+              <div class="bench-bar-track"><div class="bench-bar-fill" style="width:67%;"></div></div>
+              <div class="bench-bar-sub"><span>35.0% error</span><span>51.2% speaker</span><span>17.8 fake words/min</span></div>
+            </div>
+
+            <div class="bench-bar-row">
+              <div class="bench-bar-meta">
+                <span class="bench-bar-name"><span class="rank-pill">7</span>Qwen3-ASR-1.7B</span>
+                <span class="bench-bar-score">45.8</span>
+              </div>
+              <div class="bench-bar-track"><div class="bench-bar-fill" style="width:61%;"></div></div>
+              <div class="bench-bar-sub"><span>36.3% error</span><span>51.6% speaker</span><span>50.5 fake words/min</span></div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="gallery-grid">
-        <figure class="shot-card">
-          <a href="screenshots/2026-10-22/01-home.png">
-            <img loading="lazy" src="screenshots/2026-10-22/01-home.png" width="1080" height="1920" alt="Rolling recording and quick actions">
-          </a>
-          <figcaption>Rolling recording and quick actions</figcaption>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="themes">
+    <div class="container">
+      <div class="theme-lab">
+        <div data-reveal>
+          <span class="eyebrow">15 themes, light and dark</span>
+          <h2 style="margin:14px 0 12px;font-size:clamp(1.75rem,3.3vw,2.4rem);line-height:1.12;letter-spacing:-0.028em;">Make the studio look like yours</h2>
+          <p style="color:var(--ink-secondary);margin:0;">Audio Studio ships as the default look with matte cool slate and warm brown controls. Tap a preset below to preview how colors, typography, and control geometry transform across all 15 built-in app themes.</p>
+
+          <div class="theme-swatches" role="group" aria-label="Interactive app theme previews">
+            <button type="button" class="theme-swatch-btn is-active" data-theme-preset="studio" aria-pressed="true">
+              <span class="swatch-dots"><i style="background:#16191d"></i><i style="background:#824b00"></i><i style="background:#e3d5b8"></i></span>
+              <strong>Audio Studio</strong>
+              <span>Default console</span>
+            </button>
+            <button type="button" class="theme-swatch-btn" data-theme-preset="teal" aria-pressed="false">
+              <span class="swatch-dots"><i style="background:#0e1d20"></i><i style="background:#0d9488"></i><i style="background:#5eead4"></i></span>
+              <strong>Classic Teal</strong>
+              <span>Soft teal glow</span>
+            </button>
+            <button type="button" class="theme-swatch-btn" data-theme-preset="neon" aria-pressed="false">
+              <span class="swatch-dots"><i style="background:#09071a"></i><i style="background:#00f0ff"></i><i style="background:#7c3aed"></i></span>
+              <strong>Neon Pulse</strong>
+              <span>Chamfered synth</span>
+            </button>
+            <button type="button" class="theme-swatch-btn" data-theme-preset="paper" aria-pressed="false">
+              <span class="swatch-dots"><i style="background:#261c14"></i><i style="background:#6b7f3e"></i><i style="background:#e6ccab"></i></span>
+              <strong>Warm Paper</strong>
+              <span>Editorial serif</span>
+            </button>
+            <button type="button" class="theme-swatch-btn" data-theme-preset="phosphor" aria-pressed="false">
+              <span class="swatch-dots"><i style="background:#071409"></i><i style="background:#28b849"></i><i style="background:#6bff8b"></i></span>
+              <strong>Retro Phosphor</strong>
+              <span>Tape deck mono</span>
+            </button>
+            <button type="button" class="theme-swatch-btn" data-theme-preset="botanical" aria-pressed="false">
+              <span class="swatch-dots"><i style="background:#111f16"></i><i style="background:#3f7d52"></i><i style="background:#a7dfb8"></i></span>
+              <strong>Botanical</strong>
+              <span>Organic sage</span>
+            </button>
+          </div>
+          <p style="font-size:0.88rem;color:var(--ink-muted);margin:0;">Every theme supports both light and dark mode, custom icon packs, and synced preferences across your devices.</p>
+        </div>
+
+        <div class="theme-preview-stage" data-reveal>
+          <div class="mini-app-device" id="mini-app-device">
+            <div class="mini-app-top">
+              <span class="mini-app-title" id="preview-theme-name">Audio Studio</span>
+              <span class="mini-app-badge" id="preview-theme-badge">NPU READY</span>
+            </div>
+            <div class="mini-app-rec">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+              <span>Record</span>
+            </div>
+            <div class="mini-app-bar">
+              <div class="mini-app-tile">Save Buffer</div>
+              <div class="mini-app-tile">Recordings</div>
+              <div class="mini-app-tile">Empty RAM</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="screenshots">
+    <div class="container">
+      <div class="gallery-toolbar" data-reveal>
+        <div class="section-head" style="margin-bottom:0;">
+          <span class="eyebrow">Updated December 2026</span>
+          <h2>See version 5.8 in action</h2>
+          <p>Tap any screenshot to open full screen with keyboard navigation. Captured directly from the Audio Studio build.</p>
+        </div>
+        <div class="segmented-control" role="tablist" aria-label="Screenshot device category">
+          <button type="button" class="seg-btn" role="tab" aria-selected="true" data-gallery-target="phone">Phone</button>
+          <button type="button" class="seg-btn" role="tab" aria-selected="false" data-gallery-target="desktop">Tablet &amp; Desktop</button>
+        </div>
+      </div>
+
+      <div class="gallery-grid" data-gallery-panel="phone">
+        <figure class="shot-card" data-reveal>
+          <button type="button" class="shot-trigger" data-lightbox-src="screenshots/2026-12-15/01-home.png" data-lightbox-caption="Audio Studio home screen with rolling buffer controls" data-lightbox-alt="Home screen with rolling audio buffer controls">
+            <picture>
+              <source srcset="screenshots/2026-12-15/01-home.webp" type="image/webp">
+              <img loading="lazy" src="screenshots/2026-12-15/01-home.png" width="1080" height="1920" alt="Home screen with rolling audio buffer controls">
+            </picture>
+          </button>
+          <figcaption>Rolling buffer home screen</figcaption>
         </figure>
-        <figure class="shot-card">
-          <a href="screenshots/2026-10-22/07-recording-notification.png">
-            <img loading="lazy" src="screenshots/2026-10-22/07-recording-notification.png" width="1080" height="1920" alt="Save right from the notification">
-          </a>
+        <figure class="shot-card" data-reveal>
+          <button type="button" class="shot-trigger" data-lightbox-src="screenshots/2026-12-15/02-recordings.png" data-lightbox-caption="Date-grouped recordings list with instant search and transcript badges" data-lightbox-alt="Recordings list organized into date folders">
+            <picture>
+              <source srcset="screenshots/2026-12-15/02-recordings.webp" type="image/webp">
+              <img loading="lazy" src="screenshots/2026-12-15/02-recordings.png" width="1080" height="1920" alt="Recordings list organized into date folders">
+            </picture>
+          </button>
+          <figcaption>Date folders and search</figcaption>
+        </figure>
+        <figure class="shot-card" data-reveal>
+          <button type="button" class="shot-trigger" data-lightbox-src="screenshots/2026-12-15/03-transcript-summary.png" data-lightbox-caption="Transcript viewer with player, AI summary, Auto-name, Translate, and encrypted link sharing" data-lightbox-alt="Transcript viewer with AI summary and speaker labels">
+            <picture>
+              <source srcset="screenshots/2026-12-15/03-transcript-summary.webp" type="image/webp">
+              <img loading="lazy" src="screenshots/2026-12-15/03-transcript-summary.png" width="1080" height="1920" alt="Transcript viewer with AI summary and speaker labels">
+            </picture>
+          </button>
+          <figcaption>Transcripts, summary, Translate</figcaption>
+        </figure>
+        <figure class="shot-card" data-reveal>
+          <button type="button" class="shot-trigger" data-lightbox-src="screenshots/2026-12-15/04-on-device-transcription.png" data-lightbox-caption="On-device transcription settings with NPU acceleration and automatic subject naming" data-lightbox-alt="On-device transcription settings">
+            <picture>
+              <source srcset="screenshots/2026-12-15/04-on-device-transcription.webp" type="image/webp">
+              <img loading="lazy" src="screenshots/2026-12-15/04-on-device-transcription.png" width="1080" height="1920" alt="On-device transcription settings">
+            </picture>
+          </button>
+          <figcaption>On-device NPU AI settings</figcaption>
+        </figure>
+        <figure class="shot-card" data-reveal>
+          <button type="button" class="shot-trigger" data-lightbox-src="screenshots/2026-12-15/05-settings.png" data-lightbox-caption="Audio presets with live battery impact estimate and buffer length controls" data-lightbox-alt="Settings with audio presets and battery estimates">
+            <picture>
+              <source srcset="screenshots/2026-12-15/05-settings.webp" type="image/webp">
+              <img loading="lazy" src="screenshots/2026-12-15/05-settings.png" width="1080" height="1920" alt="Settings with audio presets and battery estimates">
+            </picture>
+          </button>
+          <figcaption>Presets and battery estimates</figcaption>
+        </figure>
+        <figure class="shot-card" data-reveal>
+          <button type="button" class="shot-trigger" data-lightbox-src="screenshots/2026-12-15/06-auto-save.png" data-lightbox-caption="Speaker auto-save controls for full audio or speech only plus voice sensitivity" data-lightbox-alt="Auto-save voice detection options">
+            <picture>
+              <source srcset="screenshots/2026-12-15/06-auto-save.webp" type="image/webp">
+              <img loading="lazy" src="screenshots/2026-12-15/06-auto-save.png" width="1080" height="1920" alt="Auto-save voice detection options">
+            </picture>
+          </button>
+          <figcaption>Speaker auto-save tuning</figcaption>
+        </figure>
+        <figure class="shot-card" data-reveal>
+          <button type="button" class="shot-trigger" data-lightbox-src="screenshots/2026-12-15/07-themes.png" data-lightbox-caption="Dark mode theme picker showcasing Audio Studio and 14 other built-in themes" data-lightbox-alt="Theme picker in dark mode">
+            <picture>
+              <source srcset="screenshots/2026-12-15/07-themes.webp" type="image/webp">
+              <img loading="lazy" src="screenshots/2026-12-15/07-themes.png" width="1080" height="1920" alt="Theme picker in dark mode">
+            </picture>
+          </button>
+          <figcaption>15 themes in dark and light</figcaption>
+        </figure>
+        <figure class="shot-card" data-reveal>
+          <button type="button" class="shot-trigger" data-lightbox-src="screenshots/2026-12-15/08-recording-notification.png" data-lightbox-caption="Live notification shade controls showing rolling buffer time with Pause and Save actions" data-lightbox-alt="Live recording notification">
+            <picture>
+              <source srcset="screenshots/2026-12-15/08-recording-notification.webp" type="image/webp">
+              <img loading="lazy" src="screenshots/2026-12-15/08-recording-notification.png" width="1080" height="1920" alt="Live recording notification">
+            </picture>
+          </button>
           <figcaption>Save from the notification</figcaption>
         </figure>
+      </div>
+
+      <div class="gallery-grid is-desktop" data-gallery-panel="desktop" hidden>
         <figure class="shot-card">
-          <a href="screenshots/2026-10-22/02-settings.png">
-            <img loading="lazy" src="screenshots/2026-10-22/02-settings.png" width="1080" height="1920" alt="Recording and battery impact estimates">
-          </a>
-          <figcaption>Settings and battery estimates</figcaption>
+          <button type="button" class="shot-trigger" data-lightbox-src="screenshots/2026-12-15/desktop/01-home.png" data-lightbox-caption="Android desktop and tablet home workspace with rolling buffer controls" data-lightbox-alt="Desktop home workspace">
+            <picture>
+              <source srcset="screenshots/2026-12-15/desktop/01-home.webp" type="image/webp">
+              <img loading="lazy" src="screenshots/2026-12-15/desktop/01-home.png" width="1920" height="1080" alt="Desktop home workspace">
+            </picture>
+          </button>
+          <figcaption>Tablet and desktop home</figcaption>
         </figure>
         <figure class="shot-card">
-          <a href="screenshots/2026-10-22/03-audio-presets.png">
-            <img loading="lazy" src="screenshots/2026-10-22/03-audio-presets.png" width="1080" height="1920" alt="Quick audio presets">
-          </a>
-          <figcaption>Quick audio presets</figcaption>
+          <button type="button" class="shot-trigger" data-lightbox-src="screenshots/2026-12-15/desktop/02-recordings.png" data-lightbox-caption="Wide-screen recordings browser with search and date folders" data-lightbox-alt="Desktop recordings browser">
+            <picture>
+              <source srcset="screenshots/2026-12-15/desktop/02-recordings.webp" type="image/webp">
+              <img loading="lazy" src="screenshots/2026-12-15/desktop/02-recordings.png" width="1920" height="1080" alt="Desktop recordings browser">
+            </picture>
+          </button>
+          <figcaption>Wide-screen recordings library</figcaption>
         </figure>
         <figure class="shot-card">
-          <a href="screenshots/2026-10-22/04-auto-save.png">
-            <img loading="lazy" src="screenshots/2026-10-22/04-auto-save.png" width="1080" height="1920" alt="Speaker auto-save and silence controls">
-          </a>
-          <figcaption>Speaker auto-save controls</figcaption>
+          <button type="button" class="shot-trigger" data-lightbox-src="screenshots/2026-12-15/desktop/03-transcript-summary.png" data-lightbox-caption="Wide-screen transcript viewer with audio player, AI summary, Translate, and share" data-lightbox-alt="Desktop transcript and summary viewer">
+            <picture>
+              <source srcset="screenshots/2026-12-15/desktop/03-transcript-summary.webp" type="image/webp">
+              <img loading="lazy" src="screenshots/2026-12-15/desktop/03-transcript-summary.png" width="1920" height="1080" alt="Desktop transcript and summary viewer">
+            </picture>
+          </button>
+          <figcaption>Full-width transcript studio</figcaption>
         </figure>
         <figure class="shot-card">
-          <a href="screenshots/2026-10-22/06-on-device-transcription.png">
-            <img loading="lazy" src="screenshots/2026-10-22/06-on-device-transcription.png" width="1080" height="1920" alt="On-device transcription settings">
-          </a>
-          <figcaption>On-device AI transcription</figcaption>
+          <button type="button" class="shot-trigger" data-lightbox-src="screenshots/2026-12-15/desktop/04-settings.png" data-lightbox-caption="Two-column tablet and desktop settings for audio presets, buffer, and AI" data-lightbox-alt="Desktop two-column settings">
+            <picture>
+              <source srcset="screenshots/2026-12-15/desktop/04-settings.webp" type="image/webp">
+              <img loading="lazy" src="screenshots/2026-12-15/desktop/04-settings.png" width="1920" height="1080" alt="Desktop two-column settings">
+            </picture>
+          </button>
+          <figcaption>Two-column studio settings</figcaption>
         </figure>
       </div>
     </div>
@@ -207,11 +564,11 @@
 
   <section class="section section-alt">
     <div class="container">
-      <div class="spotlight">
+      <div class="spotlight" data-reveal>
         <div>
           <span class="eyebrow">Privacy by design</span>
           <h2>Your microphone, your phone</h2>
-          <p>Core recording, speaker matching, and on-device transcription run locally. Nothing is uploaded to the cloud unless you turn on cloud transcription or sign in to sync settings and speaker profiles. Synced settings and speaker profiles are encrypted on your phone before upload.</p>
+          <p>Core recording, speaker matching, transcription, summarization, and translation run locally. Nothing is uploaded to the cloud unless you turn on cloud transcription or sign in to sync settings and speaker profiles. Synced settings, speaker profiles, and shared transcript links are encrypted on your phone before upload.</p>
           <div class="btn-row">
             <a class="btn btn-primary" href="privacy.html">Read the privacy policy</a>
             <a class="btn btn-secondary" href="terms.html">Terms of service</a>
@@ -219,20 +576,20 @@
         </div>
         <ul class="spotlight-points">
           <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-            <span>The rolling buffer lives only in device memory and overwrites itself.</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <span>The rolling buffer lives only in device memory and overwrites itself continuously.</span>
           </li>
           <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-            <span>Saved recordings stay in the folder you pick on your phone.</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <span>Saved recordings stay in the folder you pick on your phone and are never synced to our servers.</span>
           </li>
           <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-            <span>Synced settings and speaker profiles are encrypted on your phone, and account sync never uploads your recording library.</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <span>Synced settings, voice profiles, and shared transcript links use client-side end-to-end encryption.</span>
           </li>
           <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-            <span>Uploaded cloud audio is deleted once transcription finishes.</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <span>Optional cloud transcription deletes uploaded audio as soon as processing finishes.</span>
           </li>
         </ul>
       </div>
@@ -242,15 +599,15 @@
   <section class="section" id="account-deletion">
     <div class="container">
       <div class="support-grid">
-        <div class="info-card">
+        <div class="info-card" data-reveal>
           <h2>Account deletion</h2>
           <p>Open Settings in the app, scroll to <strong>Privacy</strong> near the bottom, and select <strong>Delete Account Permanently</strong>. You can also request deletion by email without opening the app.</p>
           <p>Saved recordings in your phone's folder are never deleted when you delete your account.</p>
           <p><a href="account-deletion.html">Full deletion instructions and details</a></p>
         </div>
-        <div class="info-card">
+        <div class="info-card" data-reveal>
           <h2>Need help?</h2>
-          <p>Questions about setup, battery settings, transcription, or billing? Check the user guide or send an email.</p>
+          <p>Questions about setup, battery settings, on-device models, or billing? Check the user guide or send an email.</p>
           <p><a href="guide.html">Open the user guide</a></p>
           <p>Email <a href="mailto:morten@autorecordmoments.com">morten@autorecordmoments.com</a></p>
         </div>
@@ -259,10 +616,29 @@
   </section>
 </main>
 
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Screenshot preview">
+  <button type="button" class="lightbox-btn lightbox-close" id="lightbox-close" aria-label="Close preview">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+  <button type="button" class="lightbox-btn lightbox-prev" id="lightbox-prev" aria-label="Previous screenshot">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+  </button>
+  <div class="lightbox-inner">
+    <img id="lightbox-img" class="lightbox-img" src="" alt="">
+    <div class="lightbox-bar">
+      <span id="lightbox-caption" class="lightbox-caption"></span>
+      <span id="lightbox-count" class="lightbox-count"></span>
+    </div>
+  </div>
+  <button type="button" class="lightbox-btn lightbox-next" id="lightbox-next" aria-label="Next screenshot">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+  </button>
+</div>
+
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-brand">
-      <img src="assets/icon-192.png" width="28" height="28" alt="">
+      <img src="assets/icon-192.png" width="32" height="32" alt="">
       <div>
         <strong>Auto Record Moments</strong>
         <span>Made in Sweden by Morten Fjord Christensen</span>
@@ -279,5 +655,6 @@
     </div>
   </div>
 </footer>
+<script src="site.js" defer></script>
 </body>
 </html>

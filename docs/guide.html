@@ -3,17 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Set up rolling recording, speaker auto-save, audio quality, and transcription in Auto Record Moments.">
+<meta name="theme-color" content="#eef1f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Set up rolling recording, speaker auto-save, audio quality, on-device AI transcription, Gemma 4 summaries, translation, and encrypted sharing in Auto Record Moments.">
+<link rel="canonical" href="https://autorecordmoments.com/guide.html">
+<meta property="og:url" content="https://autorecordmoments.com/guide.html">
 <meta property="og:title" content="User Guide, Auto Record Moments">
-<meta property="og:description" content="How to configure the rolling buffer, speaker auto-save, on-device AI transcription, and cloud credits.">
+<meta property="og:description" content="How to configure the rolling buffer, speaker auto-save, on-device AI transcription, translation, encrypted share links, and cloud credits.">
 <meta property="og:image" content="https://autorecordmoments.com/assets/og-banner.png">
 <meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <title>User Guide | Auto Record Moments</title>
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+<script>(function(){try{var t=localStorage.getItem("arm_site_theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
+<div class="scroll-progress" aria-hidden="true"></div>
 <a class="skip-link" href="#content">Skip to content</a>
 
 <header class="site-header">
@@ -25,12 +35,38 @@
     <nav class="site-nav" aria-label="Main navigation">
       <a href="index.html">Home</a>
       <a href="guide.html" aria-current="page">User guide</a>
+      <a href="benchmark/">Benchmark</a>
       <a href="privacy.html">Privacy</a>
       <a href="terms.html">Terms</a>
       <a href="account-deletion.html">Delete account</a>
-      <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.mfc.recentaudiobuffer" rel="noopener">Get the app</a>
     </nav>
+    <div class="header-actions">
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch color theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        <span class="theme-toggle-label">Auto</span>
+      </button>
+      <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.mfc.recentaudiobuffer" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.4c-.37.39-.6.99-.6 1.77v15.66c0 .78.23 1.38.6 1.77l.1.09 8.77-8.77v-.21L3.7 2.31l-.1.09zm11.79 12.1-2.92-2.93v-.21l2.92-2.92.07.04 3.46 1.97c.99.56.99 1.48 0 2.04l-3.46 1.97-.07.04zm.07-3.04-2.99-2.99L4.7 16.24c.31.33.83.37 1.41.04l9.35-5.32zm0-2.92L6.11 3.22c-.58-.33-1.1-.29-1.41.04l7.77 7.77 2.99-2.99z"/></svg>
+        <span>Get the app</span>
+      </a>
+      <button type="button" class="nav-menu-btn" data-menu-toggle aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
   </div>
+  <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
+    <div class="mobile-drawer-links">
+      <a href="index.html">Home</a>
+      <a href="guide.html" aria-current="page">User guide</a>
+      <a href="benchmark/">Benchmark</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="account-deletion.html">Delete account</a>
+    </div>
+    <div class="mobile-drawer-footer">
+      <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.mfc.recentaudiobuffer" target="_blank" rel="noopener">Get Auto Record Moments on Google Play</a>
+    </div>
+  </nav>
 </header>
 
 <main id="content">
@@ -38,13 +74,14 @@
     <div class="prose-container">
       <span class="eyebrow"><span class="eyebrow-dot"></span>User guide</span>
       <h1>Make it work your way</h1>
-      <p class="page-subtitle">Start with a quick preset, or dial in buffer length, speaker auto-save, themes, and local or cloud AI.</p>
+      <p class="page-subtitle">Start with a quick preset, or dial in buffer length, speaker auto-save, 15 light and dark themes, on-device AI transcription, Gemma 4 summaries, and encrypted sharing.</p>
       <p class="meta-line">Describes the current Android app. Available options and local models vary with your app version and phone.</p>
       <nav class="jump-bar" aria-label="Guide sections">
         <a href="#basics">Getting started</a>
         <a href="#audio">Audio and buffer</a>
         <a href="#speakers">Auto-save by speaker</a>
-        <a href="#transcription">Transcription</a>
+        <a href="#transcription">Transcription and AI</a>
+        <a href="#sharing">Library and sharing</a>
         <a href="#credits">Cloud credits</a>
         <a href="#faq">Common questions</a>
       </nav>
@@ -57,9 +94,9 @@
       <section class="doc-section" id="basics">
         <h2>Start with the basics</h2>
         <ol>
-          <li>Open Settings and pick an audio preset and buffer duration, or start with Typical Use. You can also pick from 15 app themes at the top of Settings.</li>
+          <li>Open Settings and pick an audio preset and buffer duration, or start with Typical Use. Open Appearance Settings at the top to switch between Audio Studio and 14 other light and dark themes.</li>
           <li>Tap <strong>Start recording</strong>, allow microphone and notification access, and confirm the first-start guidance. The microphone only starts after you confirm.</li>
-          <li>New audio replaces the oldest audio in the rolling buffer. Tap <strong>Save</strong> in the app or notification whenever something matters.</li>
+          <li>New audio replaces the oldest audio in the rolling buffer. Tap <strong>Save</strong> in the app or directly in the notification shade whenever something matters.</li>
           <li>Choose a folder when you first save. If you turn on automatic saving, pick its folder before starting recording.</li>
         </ol>
         <div class="callout">
@@ -70,7 +107,7 @@
       <section class="doc-section" id="audio">
         <h2>Audio quality and buffer</h2>
         <ul>
-          <li><strong>Presets.</strong> Small Moments, Typical Use, Extended Buffer, and Music and detail give you fast starting points.</li>
+          <li><strong>Presets.</strong> Small Moments, Typical Use, Extended Buffer, and Music and detail give you fast starting points with live battery impact estimates.</li>
           <li><strong>Buffer duration.</strong> Choose hours, minutes, and seconds to control how far back you can save. Longer buffers use more memory.</li>
           <li><strong>Sample rate and bit depth.</strong> Balance audio detail against memory and file size. Settings shows memory and battery estimates as helpful guidance, not guarantees.</li>
           <li><strong>Speech-only saves.</strong> Optionally trim pauses, music, and background noise and save detected speech at 16 kHz. This starts off for Typical Use so original sound is preserved, while speech-focused presets may enable it.</li>
@@ -79,26 +116,35 @@
 
       <section class="doc-section" id="speakers">
         <h2>Auto-save by speaker</h2>
-        <p>Enroll a voice and turn on speaker-triggered saving. Live voice matching runs locally on your phone.</p>
+        <p>Enroll a voice and turn on speaker-triggered saving. Live voice matching runs locally on your phone using ReDimNet2+ and NVIDIA Nemotron-3-Diarization.</p>
         <ul>
           <li><strong>Saved audio.</strong> Keep full conversations with pauses and background sound, or save speech only.</li>
           <li><strong>Save when.</strong> Wait for the selected speaker to go quiet, or wait for everyone to go quiet.</li>
           <li><strong>Quiet time.</strong> Choose how long silence must last before saving. Shorter waits save sooner, while longer waits keep slow conversations in one file.</li>
           <li><strong>Join short conversations.</strong> Set a minimum conversation length and how long to wait for more speech. Set the joining duration to zero to turn joining off.</li>
-          <li><strong>Recognition sensitivity.</strong> Adjust how long someone must speak and how many matches are needed. Very sensitive settings can also trigger on similar voices or TV audio.</li>
+          <li><strong>Recognition sensitivity.</strong> Adjust how closely speech must match an enrolled voice and how many seconds of talking are required before a save starts. Very sensitive settings can also trigger on similar voices or TV audio.</li>
         </ul>
       </section>
 
       <section class="doc-section" id="transcription">
-        <h2>Transcription and summaries</h2>
+        <h2>Transcription, summaries, and translation</h2>
         <p>Choose how Auto Record Moments turns recordings into text:</p>
         <ul>
-          <li><strong>Only On-Device.</strong> Processes locally on your phone once the required models are downloaded.</li>
+          <li><strong>Only On-Device.</strong> Processes locally on your phone once the required models are downloaded. On supported NPU chips, speech recognition defaults to our open-source Cohere Transcribe 2.0 Nordic across 18 languages, adding Danish, Swedish, Norwegian, and Finnish to the 14 native languages. CPU-only phones use Cohere Transcribe 2.0 Nano for 14 major languages and Custom Rumble-2-Flash for other languages.</li>
           <li><strong>Fallback Cloud.</strong> Tries local processing first and asks for your approval before uploading if it needs cloud help.</li>
-          <li><strong>Always Cloud.</strong> Uploads recordings directly using your chosen cloud model without asking each time. Speaker scans may also upload audio.</li>
+          <li><strong>Always Cloud.</strong> Uploads recordings directly using your chosen cloud model without asking each time, including Microsoft MAI-Transcribe-2.5, ElevenLabs Scribe v3, and Google Gemini 3.5 Transcribe.</li>
         </ul>
-        <p>You can pick a specific language or automatic language detection, enable speaker separation, and generate on-device AI summaries of transcripts on supported phones. You can also turn on automatic transcription after saving.</p>
+        <p>On supported phones, Gemma 4 powers private on-device AI summaries, automatic subject naming with Auto-name, and full on-device transcript translation into other languages. You can also turn on automatic transcription after saving and inspect our public phone-microphone model test results on the <a href="benchmark/">ASR benchmark page</a>.</p>
         <p>On-device processing never spends cloud credits. Cloud transcription uses credits. Available local models and CPU, GPU, or NPU acceleration depend on your device.</p>
+      </section>
+
+      <section class="doc-section" id="sharing">
+        <h2>Recordings library and encrypted sharing</h2>
+        <ul>
+          <li><strong>Date folders and search.</strong> Browse saved recordings grouped neatly by year, month, week, and day, with instant search, transcript status badges, and quick play, transcribe, and Open in Files actions.</li>
+          <li><strong>End-to-end encrypted transcript links.</strong> Tap Share in the transcript viewer to create an encrypted link valid for 30 days. Your transcript is encrypted on your phone before upload, and the decryption key stays inside the link fragment so our servers cannot read it.</li>
+          <li><strong>Phone, tablet, and desktop layouts.</strong> Auto Record Moments adapts to split-screen tablets and Android desktop windows, and supports 49 app languages.</li>
+        </ul>
       </section>
 
       <section class="doc-section" id="credits">
@@ -146,7 +192,7 @@
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-brand">
-      <img src="assets/icon-192.png" width="28" height="28" alt="">
+      <img src="assets/icon-192.png" width="32" height="32" alt="">
       <div>
         <strong>Auto Record Moments</strong>
         <span>Made in Sweden by Morten Fjord Christensen</span>
@@ -155,6 +201,7 @@
     <div class="footer-links">
       <a href="index.html">Home</a>
       <a href="guide.html">User guide</a>
+      <a href="benchmark/">Benchmark</a>
       <a href="privacy.html">Privacy policy</a>
       <a href="terms.html">Terms of service</a>
       <a href="account-deletion.html">Account deletion</a>
@@ -162,5 +209,6 @@
     </div>
   </div>
 </footer>
+<script src="site.js" defer></script>
 </body>
 </html>

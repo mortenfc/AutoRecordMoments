@@ -3,56 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eef1f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Open an end-to-end encrypted transcript shared from Auto Record Moments.">
 <meta property="og:title" content="Shared transcript | Auto Record Moments">
 <meta property="og:description" content="Open this end-to-end encrypted transcript in Auto Record Moments for Android.">
 <meta property="og:image" content="https://autorecordmoments.com/assets/og-banner.png">
 <meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <title>Shared transcript | Auto Record Moments</title>
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+<script>(function(){try{var t=localStorage.getItem("arm_site_theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <link rel="stylesheet" href="../site.css">
-<style>
-  .share-wrap {
-    max-width: 600px;
-    margin: 48px auto;
-    padding: 0 20px;
-  }
-  .share-card {
-    background: var(--surface, #ffffff);
-    border: 1px solid var(--border, rgba(15, 23, 42, 0.12));
-    border-radius: 18px;
-    padding: 32px 28px;
-    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
-  }
-  .share-card h1 {
-    font-size: 1.75rem;
-    margin: 12px 0 12px;
-  }
-  .share-card p {
-    line-height: 1.6;
-    margin: 0 0 16px;
-  }
-  .share-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 24px;
-  }
-  .share-note {
-    font-size: 0.9rem;
-    opacity: 0.8;
-    margin-top: 20px;
-  }
-  .share-error {
-    display: none;
-    color: #b91c1c;
-    font-weight: 600;
-  }
-</style>
 </head>
 <body>
+<a class="skip-link" href="#content">Skip to content</a>
+
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="../index.html">
@@ -61,15 +32,49 @@
     </a>
     <nav class="site-nav" aria-label="Main navigation">
       <a href="../index.html">Home</a>
+      <a href="../guide.html">User guide</a>
+      <a href="../benchmark/">Benchmark</a>
       <a href="../privacy.html">Privacy</a>
-      <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.mfc.recentaudiobuffer" rel="noopener">Get the app</a>
+      <a href="../terms.html">Terms</a>
+      <a href="../account-deletion.html">Delete account</a>
     </nav>
+    <div class="header-actions">
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch color theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        <span class="theme-toggle-label">Auto</span>
+      </button>
+      <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.mfc.recentaudiobuffer" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.4c-.37.39-.6.99-.6 1.77v15.66c0 .78.23 1.38.6 1.77l.1.09 8.77-8.77v-.21L3.7 2.31l-.1.09zm11.79 12.1-2.92-2.93v-.21l2.92-2.92.07.04 3.46 1.97c.99.56.99 1.48 0 2.04l-3.46 1.97-.07.04zm.07-3.04-2.99-2.99L4.7 16.24c.31.33.83.37 1.41.04l9.35-5.32zm0-2.92L6.11 3.22c-.58-.33-1.1-.29-1.41.04l7.77 7.77 2.99-2.99z"/></svg>
+        <span>Get the app</span>
+      </a>
+      <button type="button" class="nav-menu-btn" data-menu-toggle aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
   </div>
+  <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
+    <div class="mobile-drawer-links">
+      <a href="../index.html">Home</a>
+      <a href="../guide.html">User guide</a>
+      <a href="../benchmark/">Benchmark</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+      <a href="../account-deletion.html">Delete account</a>
+    </div>
+    <div class="mobile-drawer-footer">
+      <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.mfc.recentaudiobuffer" target="_blank" rel="noopener">Get Auto Record Moments on Google Play</a>
+    </div>
+  </nav>
 </header>
 
 <main id="content" class="share-wrap">
   <article class="share-card">
-    <span class="eyebrow"><span class="eyebrow-dot"></span>End-to-end encrypted</span>
+    <div class="share-shield" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+    </div>
+    <div>
+      <span class="eyebrow"><span class="eyebrow-dot"></span>End-to-end encrypted</span>
+    </div>
     <h1>Someone shared a transcript with you</h1>
     <p id="share-body">
       Install or open Auto Record Moments on your Android phone to view this transcript.
@@ -92,6 +97,28 @@
   </article>
 </main>
 
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="../assets/icon-192.png" width="32" height="32" alt="">
+      <div>
+        <strong>Auto Record Moments</strong>
+        <span>Made in Sweden by Morten Fjord Christensen</span>
+      </div>
+    </div>
+    <div class="footer-links">
+      <a href="../index.html">Home</a>
+      <a href="../guide.html">User guide</a>
+      <a href="../benchmark/">Benchmark</a>
+      <a href="../privacy.html">Privacy policy</a>
+      <a href="../terms.html">Terms of service</a>
+      <a href="../account-deletion.html">Account deletion</a>
+      <a href="mailto:morten@autorecordmoments.com">Email support</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../site.js" defer></script>
 <script>
 (function () {
   var PACKAGE_NAME = "com.mfc.recentaudiobuffer";

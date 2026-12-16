@@ -3,361 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eef1f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
 <meta name="description" content="Open benchmark of 15 commercial on-device speech recognition models across noisy simulated phone-microphone acoustics in English, Danish, Swedish, and Norwegian.">
+<link rel="canonical" href="https://autorecordmoments.com/benchmark/">
+<meta property="og:url" content="https://autorecordmoments.com/benchmark/">
 <meta property="og:title" content="Phone-Microphone ASR Benchmark | Auto Record Moments">
 <meta property="og:description" content="15 commercial speech recognition models tested on noisy far-field phone acoustics, fake words in background noise, speaker attribution, speed, and RAM on a Snapdragon 8 Elite Android phone.">
 <meta property="og:image" content="https://autorecordmoments.com/assets/og-banner.png">
 <meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <title>Phone-Microphone ASR Benchmark | Auto Record Moments</title>
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+<script>(function(){try{var t=localStorage.getItem("arm_site_theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <link rel="stylesheet" href="../site.css">
-<style>
-.bench-hero {
-  padding: 56px 0 36px;
-  border-bottom: 1px solid var(--surface-border);
-  background: radial-gradient(circle at 12% 10%, rgba(13, 148, 136, 0.08), transparent 45%),
-              radial-gradient(circle at 88% 0%, rgba(109, 40, 217, 0.08), transparent 42%);
-}
-.bench-hero h1 {
-  font-size: clamp(2rem, 4vw, 2.85rem);
-  line-height: 1.14;
-  letter-spacing: -0.025em;
-  margin: 14px 0 16px;
-}
-.bench-lead {
-  max-width: 780px;
-  color: var(--ink-secondary);
-  font-size: 1.08rem;
-  margin: 0 0 24px;
-}
-.stat-row {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-  gap: 14px;
-  margin-top: 28px;
-}
-.stat-box {
-  background: var(--bg-elevated);
-  border: 1px solid var(--surface-border);
-  border-radius: var(--radius-md);
-  padding: 16px 18px;
-  box-shadow: var(--shadow-sm);
-}
-.stat-box strong {
-  display: block;
-  font-size: 1.45rem;
-  line-height: 1.2;
-  color: var(--ink);
-}
-.stat-box span {
-  font-size: 0.9rem;
-  color: var(--ink-muted);
-}
-.tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0 0 18px;
-}
-.tab-btn {
-  appearance: none;
-  border: 1px solid var(--surface-border-strong);
-  background: var(--bg-elevated);
-  color: var(--ink-secondary);
-  font: inherit;
-  font-size: 0.95rem;
-  font-weight: 600;
-  padding: 9px 16px;
-  border-radius: var(--radius-pill);
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-.tab-btn:hover {
-  border-color: var(--brand-teal);
-  color: var(--ink);
-}
-.tab-btn[aria-selected="true"] {
-  background: var(--ink);
-  color: #ffffff;
-  border-color: var(--ink);
-}
-.tab-panel[hidden] {
-  display: none;
-}
-.table-card {
-  background: var(--bg-elevated);
-  border: 1px solid var(--surface-border);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
-  overflow: hidden;
-}
-.table-scroll {
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-}
-.bench-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.89rem;
-  line-height: 1.4;
-  white-space: nowrap;
-}
-.bench-table thead th {
-  position: sticky;
-  top: 0;
-  background: var(--bg-subtle);
-  color: var(--ink-secondary);
-  font-weight: 700;
-  font-size: 0.77rem;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  padding: 12px 10px;
-  text-align: left;
-  border-bottom: 1px solid var(--surface-border-strong);
-}
-.bench-table thead th[title] {
-  text-decoration: underline dotted rgba(85, 102, 122, 0.55);
-  text-underline-offset: 4px;
-}
-.bench-table thead th.sortable {
-  cursor: pointer;
-  user-select: none;
-}
-.bench-table thead th.sortable:hover {
-  color: var(--ink);
-}
-.bench-table thead th.num,
-.bench-table td.num {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-.bench-table tbody td {
-  padding: 11px 10px;
-  border-bottom: 1px solid var(--surface-border);
-  color: var(--ink);
-}
-.bench-table tbody tr:last-child td {
-  border-bottom: none;
-}
-.bench-table tbody tr:hover {
-  background: rgba(13, 148, 136, 0.04);
-}
-.bench-table tbody tr.row-partial {
-  background: rgba(15, 23, 42, 0.02);
-}
-.model-cell {
-  font-weight: 600;
-}
-.model-link {
-  color: var(--ink);
-  text-decoration: none;
-}
-.model-link:hover {
-  color: var(--brand-teal-strong);
-  text-decoration: underline;
-}
-.metric-cell {
-  line-height: 1.28;
-}
-.metric-raw {
-  display: block;
-  font-weight: 700;
-  color: var(--ink);
-  font-size: 0.9rem;
-}
-.metric-pts {
-  display: block;
-  font-size: 0.77rem;
-  color: var(--brand-teal-strong);
-  font-weight: 600;
-  margin-top: 2px;
-}
-.metric-pts.pts-zero {
-  color: var(--ink-muted);
-  font-weight: 500;
-}
-.score-total {
-  font-weight: 800;
-  color: var(--brand-teal-strong);
-}
-.rank-top {
-  font-weight: 800;
-  color: var(--brand-violet-strong);
-}
-.code-pill {
-  display: inline-block;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.78rem;
-  padding: 2px 7px;
-  border-radius: 6px;
-  background: var(--bg-subtle);
-  color: var(--ink-secondary);
-  border: 1px solid var(--surface-border);
-}
-.pill {
-  display: inline-block;
-  font-size: 0.78rem;
-  font-weight: 700;
-  padding: 2px 8px;
-  border-radius: var(--radius-pill);
-}
-.pill-ok {
-  background: var(--bg-tint-teal);
-  color: var(--brand-teal-strong);
-  border: 1px solid rgba(13, 148, 136, 0.25);
-}
-.pill-muted {
-  background: var(--bg-subtle);
-  color: var(--ink-muted);
-  border: 1px solid var(--surface-border);
-}
-.table-caption {
-  padding: 14px 18px;
-  font-size: 0.9rem;
-  color: var(--ink-secondary);
-  border-bottom: 1px solid var(--surface-border);
-  background: var(--bg-elevated);
-}
-.glossary-box {
-  margin-top: 24px;
-  background: var(--bg-elevated);
-  border: 1px solid var(--surface-border);
-  border-radius: var(--radius-md);
-  padding: 22px 24px;
-  box-shadow: var(--shadow-sm);
-}
-.glossary-box h2 {
-  margin: 0 0 6px;
-  font-size: 1.2rem;
-}
-.glossary-intro {
-  margin: 0 0 18px;
-  font-size: 0.94rem;
-  color: var(--ink-secondary);
-}
-.glossary-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 14px 20px;
-}
-.glossary-item {
-  padding: 12px 14px;
-  border-radius: var(--radius-sm);
-  background: var(--bg);
-  border: 1px solid var(--surface-border);
-}
-.glossary-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 5px;
-}
-.glossary-head strong {
-  font-size: 0.94rem;
-  color: var(--ink);
-}
-.dir-tag {
-  font-size: 0.74rem;
-  font-weight: 700;
-  padding: 1px 7px;
-  border-radius: var(--radius-pill);
-  white-space: nowrap;
-}
-.dir-up {
-  background: var(--bg-tint-teal);
-  color: var(--brand-teal-strong);
-}
-.dir-down {
-  background: var(--bg-tint-violet);
-  color: var(--brand-violet-strong);
-}
-.glossary-item p {
-  margin: 0;
-  font-size: 0.88rem;
-  line-height: 1.5;
-  color: var(--ink-secondary);
-}
-.method-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-  gap: 18px;
-}
-.method-card {
-  background: var(--bg-elevated);
-  border: 1px solid var(--surface-border);
-  border-radius: var(--radius-md);
-  padding: 22px 24px;
-  box-shadow: var(--shadow-sm);
-}
-.method-card h3 {
-  margin: 0 0 10px;
-  font-size: 1.08rem;
-}
-.method-card p, .method-card li {
-  font-size: 0.94rem;
-  color: var(--ink-secondary);
-}
-.method-card ul {
-  margin: 8px 0 0;
-  padding-left: 18px;
-}
-.weight-bar {
-  display: flex;
-  height: 12px;
-  border-radius: var(--radius-pill);
-  overflow: hidden;
-  margin: 14px 0 12px;
-  border: 1px solid var(--surface-border);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --bg: #0b1120;
-    --bg-elevated: #111827;
-    --bg-subtle: #1e293b;
-    --bg-tint-teal: rgba(45, 212, 191, 0.14);
-    --bg-tint-violet: rgba(167, 139, 250, 0.16);
-    --bg-tint-amber: rgba(251, 191, 36, 0.14);
-    --surface-border: #1f2937;
-    --surface-border-strong: #334155;
-    --ink: #f1f5f9;
-    --ink-secondary: #cbd5e1;
-    --ink-muted: #94a3b8;
-    --brand-teal: #2dd4bf;
-    --brand-teal-strong: #5eead4;
-    --brand-teal-soft: rgba(45, 212, 191, 0.16);
-    --brand-violet: #a78bfa;
-    --brand-violet-strong: #c4b5fd;
-    --brand-violet-soft: rgba(167, 139, 250, 0.16);
-    --link: #5eead4;
-    --link-hover: #99f6e4;
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35), 0 4px 12px rgba(0, 0, 0, 0.25);
-    --shadow-md: 0 6px 24px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.3);
-  }
-  .site-header {
-    background: rgba(11, 17, 32, 0.86);
-  }
-  .tab-btn[aria-selected="true"] {
-    background: #2dd4bf;
-    color: #0b1120;
-    border-color: #2dd4bf;
-  }
-  .bench-table tbody tr:hover {
-    background: rgba(45, 212, 191, 0.08);
-  }
-  .bench-table tbody tr.row-partial {
-    background: rgba(148, 163, 184, 0.05);
-  }
-  .bench-table thead th[title] {
-    text-decoration-color: rgba(148, 163, 184, 0.5);
-  }
-}
-</style>
 </head>
 <body>
+<div class="scroll-progress" aria-hidden="true"></div>
 <a class="skip-link" href="#content">Skip to content</a>
 
 <header class="site-header">
@@ -372,9 +38,35 @@
       <a href="index.html" aria-current="page">Benchmark</a>
       <a href="../privacy.html">Privacy</a>
       <a href="../terms.html">Terms</a>
-      <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.mfc.recentaudiobuffer" rel="noopener">Get the app</a>
+      <a href="../account-deletion.html">Delete account</a>
     </nav>
+    <div class="header-actions">
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch color theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        <span class="theme-toggle-label">Auto</span>
+      </button>
+      <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.mfc.recentaudiobuffer" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.4c-.37.39-.6.99-.6 1.77v15.66c0 .78.23 1.38.6 1.77l.1.09 8.77-8.77v-.21L3.7 2.31l-.1.09zm11.79 12.1-2.92-2.93v-.21l2.92-2.92.07.04 3.46 1.97c.99.56.99 1.48 0 2.04l-3.46 1.97-.07.04zm.07-3.04-2.99-2.99L4.7 16.24c.31.33.83.37 1.41.04l9.35-5.32zm0-2.92L6.11 3.22c-.58-.33-1.1-.29-1.41.04l7.77 7.77 2.99-2.99z"/></svg>
+        <span>Get the app</span>
+      </a>
+      <button type="button" class="nav-menu-btn" data-menu-toggle aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
   </div>
+  <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
+    <div class="mobile-drawer-links">
+      <a href="../index.html">Home</a>
+      <a href="../guide.html">User guide</a>
+      <a href="index.html" aria-current="page">Benchmark</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+      <a href="../account-deletion.html">Delete account</a>
+    </div>
+    <div class="mobile-drawer-footer">
+      <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.mfc.recentaudiobuffer" target="_blank" rel="noopener">Get Auto Record Moments on Google Play</a>
+    </div>
+  </nav>
 </header>
 
 <main id="content">
@@ -386,7 +78,7 @@
       <div class="btn-row">
         <a class="btn btn-primary" href="https://huggingface.co/spaces/mortenfc/phone-asr-bench" target="_blank" rel="noopener">Interactive Space on Hugging Face</a>
         <a class="btn btn-secondary" href="https://huggingface.co/datasets/mortenfc/phone-asr-bench" target="_blank" rel="noopener">Dataset and scripts</a>
-        <a class="btn btn-secondary" href="#metrics">What the columns mean</a>
+        <a class="btn btn-ghost" href="#metrics">What the columns mean</a>
       </div>
       <div class="stat-row">
         <div class="stat-box"><strong>15 models</strong><span>Commercial licences only, tested identically on CrispASR</span></div>
@@ -399,12 +91,75 @@
 
   <section class="section">
     <div class="container">
-      <div class="tabs" role="tablist" aria-label="Benchmark views">
-        <button class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-4l" id="tab-4l">4-Language Leaderboard</button>
-        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-en" id="tab-en">English-Only Leaderboard</button>
-        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-lang" id="tab-lang">Per-Language and Scene Error %</button>
-        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-noise" id="tab-noise">Fake Words in Noise</button>
-        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-parity" id="tab-parity">Phone vs PC Parity</button>
+      <div class="podium-grid" id="bench-podium" aria-label="Top ranked models">
+        <article class="podium-card is-first">
+          <div class="podium-top">
+            <span class="rank-pill gold">1st Place</span>
+            <span class="podium-score">68.4</span>
+          </div>
+          <div class="podium-model"><a href="https://huggingface.co/mortenfc/cohere-transcribe-2-nordic" target="_blank" rel="noopener">mortenfc/cohere-transcribe-2-nordic</a></div>
+          <div class="podium-metrics">
+            <span class="micro-chip accent">18.5% error</span>
+            <span class="micro-chip signal">80.0% speaker</span>
+            <span class="micro-chip">0.0/min Nordic noise</span>
+            <span class="micro-chip">6.3x real time</span>
+          </div>
+        </article>
+        <article class="podium-card">
+          <div class="podium-top">
+            <span class="rank-pill">2nd Place</span>
+            <span class="podium-score">66.8</span>
+          </div>
+          <div class="podium-model"><a href="https://huggingface.co/mortenfc/rumble-2-flash-farfield" target="_blank" rel="noopener">mortenfc/rumble-2-flash-farfield</a></div>
+          <div class="podium-metrics">
+            <span class="micro-chip">23.1% error</span>
+            <span class="micro-chip">62.4% speaker</span>
+            <span class="micro-chip signal">1.45 GB RAM</span>
+            <span class="micro-chip">5.8x real time</span>
+          </div>
+        </article>
+        <article class="podium-card">
+          <div class="podium-top">
+            <span class="rank-pill">3rd Place</span>
+            <span class="podium-score">66.8</span>
+          </div>
+          <div class="podium-model"><a href="https://huggingface.co/Reson8/Rumble-2-Flash" target="_blank" rel="noopener">Reson8/Rumble-2-Flash</a></div>
+          <div class="podium-metrics">
+            <span class="micro-chip">23.5% error</span>
+            <span class="micro-chip">62.0% speaker</span>
+            <span class="micro-chip signal">1.44 GB RAM</span>
+            <span class="micro-chip">6.3x real time</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="chart-card" id="bench-chart-card">
+        <div class="chart-head">
+          <h2 id="chart-title">Weighted Score Breakdown out of 100</h2>
+          <div class="chart-legend" aria-label="Score category colors">
+            <span class="legend-item"><span class="legend-dot" style="background:#824b00"></span>Accuracy /35</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#3b7a57"></span>Speaker /20</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#64748b"></span>Speed /15</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#b45309"></span>No Fake Words /10</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#2f6f8f"></span>Android /10</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#4a5662"></span>Memory /10</span>
+          </div>
+        </div>
+        <div class="stacked-chart" id="stacked-chart"></div>
+      </div>
+
+      <div class="bench-controls">
+        <div class="tabs" role="tablist" aria-label="Benchmark views">
+          <button type="button" class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-4l" id="tab-4l">4-Language Leaderboard</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-en" id="tab-en">English-Only Leaderboard</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-lang" id="tab-lang">Per-Language and Scene Error %</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-noise" id="tab-noise">Fake Words in Noise</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-parity" id="tab-parity">Phone vs PC Parity</button>
+        </div>
+        <div class="bench-filter-row">
+          <input type="search" id="bench-search" class="bench-search" placeholder="Filter models..." aria-label="Filter benchmark models by name">
+          <button type="button" id="filter-4l-only" class="filter-pill" aria-pressed="false">4/4 languages only</button>
+        </div>
       </div>
 
       <div id="panel-4l" class="tab-panel" role="tabpanel" aria-labelledby="tab-4l">
@@ -414,18 +169,18 @@
             <table class="bench-table" data-sortable="true">
               <thead>
                 <tr>
-                  <th class="num sortable" data-col="0" title="Overall rank by Total score">Rank</th>
-                  <th class="sortable" data-col="1" title="Model name linking to its Hugging Face repository">Model</th>
-                  <th class="sortable" data-col="2" title="Model compression precision, such as 8-bit q8_0 or 4-bit q4_k">Precision</th>
-                  <th class="num sortable" data-col="3" title="How many of the 4 benchmark languages the model transcribes with under 85% word error">Langs</th>
-                  <th class="num sortable" data-col="4" title="0 to 100 total: direct sum of the six weighted category point contributions. Higher is better">Total</th>
-                  <th class="num sortable" data-col="5" title="Top: mean Word Error % across all 4 languages (lower is better). Bottom: weighted points added to Total (out of 35)">Accuracy /35</th>
-                  <th class="num sortable" data-col="6" title="Top: Speaker % (spoken words transcribed right and matched to the right speaker). Bottom: weighted points added to Total (out of 20)">Speaker /20</th>
-                  <th class="num sortable" data-col="7" title="Among words transcribed right, percentage labeled with the right speaker. Shows how much native word timestamps help. Higher is better">Word Timing %</th>
-                  <th class="num sortable" data-col="8" title="Top: phone Speed Ratio on NX809J (lower is faster; 0.15 = 6.7x real time). Bottom: weighted points added to Total (out of 15)">Speed /15</th>
-                  <th class="num sortable" data-col="9" title="Top: fake words per minute on 30-second pure background noise (lower is better). Bottom: weighted points added to Total (out of 10)">No Fake Words /10</th>
-                  <th class="num sortable" data-col="10" title="Top: on-device runtime tier (public phone CPU). Bottom: weighted points added to Total (out of 10)">Android /10</th>
-                  <th class="num sortable" data-col="11" title="Top: Peak phone RAM with word timestamps enabled (lower is better). Bottom: weighted points added to Total (out of 10)">Memory /10</th>
+                  <th class="num sortable" data-col="0" title="Overall rank by Total score" data-default-dir="asc" aria-sort="ascending">Rank</th>
+                  <th class="sortable" data-col="1" title="Model name linking to its Hugging Face repository" data-default-dir="asc">Model</th>
+                  <th class="sortable" data-col="2" title="Model compression precision, such as 8-bit q8_0 or 4-bit q4_k" data-default-dir="asc">Precision</th>
+                  <th class="num sortable" data-col="3" title="How many of the 4 benchmark languages the model transcribes with under 85% word error" data-default-dir="desc">Langs</th>
+                  <th class="num sortable" data-col="4" title="0 to 100 total: direct sum of the six weighted category point contributions. Higher is better" data-default-dir="desc">Total</th>
+                  <th class="num sortable" data-col="5" title="Top: mean Word Error % across all 4 languages (lower is better). Bottom: weighted points added to Total (out of 35)" data-default-dir="desc">Accuracy /35</th>
+                  <th class="num sortable" data-col="6" title="Top: Speaker % (spoken words transcribed right and matched to the right speaker). Bottom: weighted points added to Total (out of 20)" data-default-dir="desc">Speaker /20</th>
+                  <th class="num sortable" data-col="7" title="Among words transcribed right, percentage labeled with the right speaker. Shows how much native word timestamps help. Higher is better" data-default-dir="desc">Word Timing %</th>
+                  <th class="num sortable" data-col="8" title="Top: phone Speed Ratio on NX809J (lower is faster; 0.15 = 6.7x real time). Bottom: weighted points added to Total (out of 15)" data-default-dir="desc">Speed /15</th>
+                  <th class="num sortable" data-col="9" title="Top: fake words per minute on 30-second pure background noise (lower is better). Bottom: weighted points added to Total (out of 10)" data-default-dir="desc">No Fake Words /10</th>
+                  <th class="num sortable" data-col="10" title="Top: on-device runtime tier (public phone CPU). Bottom: weighted points added to Total (out of 10)" data-default-dir="desc">Android /10</th>
+                  <th class="num sortable" data-col="11" title="Top: Peak phone RAM with word timestamps enabled (lower is better). Bottom: weighted points added to Total (out of 10)" data-default-dir="desc">Memory /10</th>
                 </tr>
               </thead>
               <tbody>
@@ -435,13 +190,13 @@
             <td data-val="q8_0"><span class="code-pill">q8_0</span></td>
             <td class="num" data-val="4"><span class="pill pill-ok">4/4</span></td>
             <td class="num score-total" data-val="68.41">68.4</td>
-            <td class="num metric-cell" data-val="24.20" title="18.5% Word Error · +24.2 / 35 pts (69.1 / 100)"><span class="metric-raw">18.5%</span><span class="metric-pts">+24.2 pts</span></td>
-            <td class="num metric-cell" data-val="15.99" title="80.0% Speaker Acc · +16.0 / 20 pts (80.0 / 100)"><span class="metric-raw">80.0%</span><span class="metric-pts">+16.0 pts</span></td>
+            <td class="num metric-cell" data-val="24.20" title="18.5% Word Error, +24.2 / 35 pts (69.1 / 100)"><span class="metric-raw">18.5%</span><span class="metric-pts">+24.2 pts</span></td>
+            <td class="num metric-cell" data-val="15.99" title="80.0% Speaker Acc, +16.0 / 20 pts (80.0 / 100)"><span class="metric-raw">80.0%</span><span class="metric-pts">+16.0 pts</span></td>
             <td class="num" data-val="95.96">96.0%</td>
-            <td class="num metric-cell" data-val="9.26" title="6.3x real time · +9.3 / 15 pts (61.7 / 100)"><span class="metric-raw">0.158</span><span class="metric-pts">+9.3 pts</span></td>
-            <td class="num metric-cell" data-val="9.46" title="3.2 fake words/min · +9.5 / 10 pts (94.6 / 100)"><span class="metric-raw">3.2/min</span><span class="metric-pts">+9.5 pts</span></td>
-            <td class="num metric-cell" data-val="7.00" title="Public phone CPU runtime · +7.0 / 10 pts (70.0 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+7.0 pts</span></td>
-            <td class="num metric-cell" data-val="2.50" title="4.76 GB peak RAM · +2.5 / 10 pts (25.0 / 100)"><span class="metric-raw">4.76 GB</span><span class="metric-pts">+2.5 pts</span></td>
+            <td class="num metric-cell" data-val="9.26" title="6.3x real time, +9.3 / 15 pts (61.7 / 100)"><span class="metric-raw">0.158</span><span class="metric-pts">+9.3 pts</span></td>
+            <td class="num metric-cell" data-val="9.46" title="3.2 fake words/min, +9.5 / 10 pts (94.6 / 100)"><span class="metric-raw">3.2/min</span><span class="metric-pts">+9.5 pts</span></td>
+            <td class="num metric-cell" data-val="7.00" title="Public phone CPU runtime, +7.0 / 10 pts (70.0 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+7.0 pts</span></td>
+            <td class="num metric-cell" data-val="2.50" title="4.76 GB peak RAM, +2.5 / 10 pts (25.0 / 100)"><span class="metric-raw">4.76 GB</span><span class="metric-pts">+2.5 pts</span></td>
           </tr>
           <tr class="">
             <td class="num rank-top" data-val="2">2</td>
@@ -449,13 +204,13 @@
             <td data-val="q8_0"><span class="code-pill">q8_0</span></td>
             <td class="num" data-val="4"><span class="pill pill-ok">4/4</span></td>
             <td class="num score-total" data-val="66.83">66.8</td>
-            <td class="num metric-cell" data-val="21.50" title="23.1% Word Error · +21.5 / 35 pts (61.4 / 100)"><span class="metric-raw">23.1%</span><span class="metric-pts">+21.5 pts</span></td>
-            <td class="num metric-cell" data-val="12.47" title="62.4% Speaker Acc · +12.5 / 20 pts (62.4 / 100)"><span class="metric-raw">62.4%</span><span class="metric-pts">+12.5 pts</span></td>
+            <td class="num metric-cell" data-val="21.50" title="23.1% Word Error, +21.5 / 35 pts (61.4 / 100)"><span class="metric-raw">23.1%</span><span class="metric-pts">+21.5 pts</span></td>
+            <td class="num metric-cell" data-val="12.47" title="62.4% Speaker Acc, +12.5 / 20 pts (62.4 / 100)"><span class="metric-raw">62.4%</span><span class="metric-pts">+12.5 pts</span></td>
             <td class="num" data-val="77.97">78.0%</td>
-            <td class="num metric-cell" data-val="8.77" title="5.8x real time · +8.8 / 15 pts (58.5 / 100)"><span class="metric-raw">0.174</span><span class="metric-pts">+8.8 pts</span></td>
-            <td class="num metric-cell" data-val="8.89" title="6.7 fake words/min · +8.9 / 10 pts (88.9 / 100)"><span class="metric-raw">6.7/min</span><span class="metric-pts">+8.9 pts</span></td>
-            <td class="num metric-cell" data-val="7.00" title="Public phone CPU runtime · +7.0 / 10 pts (70.0 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+7.0 pts</span></td>
-            <td class="num metric-cell" data-val="8.20" title="1.45 GB peak RAM · +8.2 / 10 pts (82.0 / 100)"><span class="metric-raw">1.45 GB</span><span class="metric-pts">+8.2 pts</span></td>
+            <td class="num metric-cell" data-val="8.77" title="5.8x real time, +8.8 / 15 pts (58.5 / 100)"><span class="metric-raw">0.174</span><span class="metric-pts">+8.8 pts</span></td>
+            <td class="num metric-cell" data-val="8.89" title="6.7 fake words/min, +8.9 / 10 pts (88.9 / 100)"><span class="metric-raw">6.7/min</span><span class="metric-pts">+8.9 pts</span></td>
+            <td class="num metric-cell" data-val="7.00" title="Public phone CPU runtime, +7.0 / 10 pts (70.0 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+7.0 pts</span></td>
+            <td class="num metric-cell" data-val="8.20" title="1.45 GB peak RAM, +8.2 / 10 pts (82.0 / 100)"><span class="metric-raw">1.45 GB</span><span class="metric-pts">+8.2 pts</span></td>
           </tr>
           <tr class="">
             <td class="num rank-top" data-val="3">3</td>
@@ -463,13 +218,13 @@
             <td data-val="q8_0"><span class="code-pill">q8_0</span></td>
             <td class="num" data-val="4"><span class="pill pill-ok">4/4</span></td>
             <td class="num score-total" data-val="66.79">66.8</td>
-            <td class="num metric-cell" data-val="21.29" title="23.5% Word Error · +21.3 / 35 pts (60.8 / 100)"><span class="metric-raw">23.5%</span><span class="metric-pts">+21.3 pts</span></td>
-            <td class="num metric-cell" data-val="12.41" title="62.0% Speaker Acc · +12.4 / 20 pts (62.0 / 100)"><span class="metric-raw">62.0%</span><span class="metric-pts">+12.4 pts</span></td>
+            <td class="num metric-cell" data-val="21.29" title="23.5% Word Error, +21.3 / 35 pts (60.8 / 100)"><span class="metric-raw">23.5%</span><span class="metric-pts">+21.3 pts</span></td>
+            <td class="num metric-cell" data-val="12.41" title="62.0% Speaker Acc, +12.4 / 20 pts (62.0 / 100)"><span class="metric-raw">62.0%</span><span class="metric-pts">+12.4 pts</span></td>
             <td class="num" data-val="77.90">77.9%</td>
-            <td class="num metric-cell" data-val="9.20" title="6.3x real time · +9.2 / 15 pts (61.3 / 100)"><span class="metric-raw">0.159</span><span class="metric-pts">+9.2 pts</span></td>
-            <td class="num metric-cell" data-val="8.62" title="8.2 fake words/min · +8.6 / 10 pts (86.2 / 100)"><span class="metric-raw">8.2/min</span><span class="metric-pts">+8.6 pts</span></td>
-            <td class="num metric-cell" data-val="7.00" title="Public phone CPU runtime · +7.0 / 10 pts (70.0 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+7.0 pts</span></td>
-            <td class="num metric-cell" data-val="8.26" title="1.44 GB peak RAM · +8.3 / 10 pts (82.6 / 100)"><span class="metric-raw">1.44 GB</span><span class="metric-pts">+8.3 pts</span></td>
+            <td class="num metric-cell" data-val="9.20" title="6.3x real time, +9.2 / 15 pts (61.3 / 100)"><span class="metric-raw">0.159</span><span class="metric-pts">+9.2 pts</span></td>
+            <td class="num metric-cell" data-val="8.62" title="8.2 fake words/min, +8.6 / 10 pts (86.2 / 100)"><span class="metric-raw">8.2/min</span><span class="metric-pts">+8.6 pts</span></td>
+            <td class="num metric-cell" data-val="7.00" title="Public phone CPU runtime, +7.0 / 10 pts (70.0 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+7.0 pts</span></td>
+            <td class="num metric-cell" data-val="8.26" title="1.44 GB peak RAM, +8.3 / 10 pts (82.6 / 100)"><span class="metric-raw">1.44 GB</span><span class="metric-pts">+8.3 pts</span></td>
           </tr>
           <tr class="">
             <td class="num " data-val="4">4</td>
@@ -477,13 +232,13 @@
             <td data-val="q5_0"><span class="code-pill">q5_0</span></td>
             <td class="num" data-val="4"><span class="pill pill-ok">4/4</span></td>
             <td class="num score-total" data-val="50.46">50.5</td>
-            <td class="num metric-cell" data-val="15.26" title="35.0% Word Error · +15.3 / 35 pts (43.6 / 100)"><span class="metric-raw">35.0%</span><span class="metric-pts">+15.3 pts</span></td>
-            <td class="num metric-cell" data-val="10.25" title="51.2% Speaker Acc · +10.2 / 20 pts (51.2 / 100)"><span class="metric-raw">51.2%</span><span class="metric-pts">+10.2 pts</span></td>
+            <td class="num metric-cell" data-val="15.26" title="35.0% Word Error, +15.3 / 35 pts (43.6 / 100)"><span class="metric-raw">35.0%</span><span class="metric-pts">+15.3 pts</span></td>
+            <td class="num metric-cell" data-val="10.25" title="51.2% Speaker Acc, +10.2 / 20 pts (51.2 / 100)"><span class="metric-raw">51.2%</span><span class="metric-pts">+10.2 pts</span></td>
             <td class="num" data-val="76.39">76.4%</td>
-            <td class="num metric-cell" data-val="0.93" title="1.2x real time · +0.9 / 15 pts (6.2 / 100)"><span class="metric-raw">0.830</span><span class="metric-pts">+0.9 pts</span></td>
-            <td class="num metric-cell" data-val="7.03" title="17.8 fake words/min · +7.0 / 10 pts (70.3 / 100)"><span class="metric-raw">17.8/min</span><span class="metric-pts">+7.0 pts</span></td>
-            <td class="num metric-cell" data-val="7.00" title="Public phone CPU runtime · +7.0 / 10 pts (70.0 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+7.0 pts</span></td>
-            <td class="num metric-cell" data-val="10.00" title="0.77 GB peak RAM · +10.0 / 10 pts (100.0 / 100)"><span class="metric-raw">0.77 GB</span><span class="metric-pts">+10.0 pts</span></td>
+            <td class="num metric-cell" data-val="0.93" title="1.2x real time, +0.9 / 15 pts (6.2 / 100)"><span class="metric-raw">0.830</span><span class="metric-pts">+0.9 pts</span></td>
+            <td class="num metric-cell" data-val="7.03" title="17.8 fake words/min, +7.0 / 10 pts (70.3 / 100)"><span class="metric-raw">17.8/min</span><span class="metric-pts">+7.0 pts</span></td>
+            <td class="num metric-cell" data-val="7.00" title="Public phone CPU runtime, +7.0 / 10 pts (70.0 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+7.0 pts</span></td>
+            <td class="num metric-cell" data-val="10.00" title="0.77 GB peak RAM, +10.0 / 10 pts (100.0 / 100)"><span class="metric-raw">0.77 GB</span><span class="metric-pts">+10.0 pts</span></td>
           </tr>
           <tr class="">
             <td class="num " data-val="5">5</td>
@@ -491,13 +246,13 @@
             <td data-val="q8_0"><span class="code-pill">q8_0</span></td>
             <td class="num" data-val="4"><span class="pill pill-ok">4/4</span></td>
             <td class="num score-total" data-val="48.52">48.5</td>
-            <td class="num metric-cell" data-val="13.64" title="36.6% Word Error · +13.6 / 35 pts (39.0 / 100)"><span class="metric-raw">36.6%</span><span class="metric-pts">+13.6 pts</span></td>
-            <td class="num metric-cell" data-val="10.40" title="52.0% Speaker Acc · +10.4 / 20 pts (52.0 / 100)"><span class="metric-raw">52.0%</span><span class="metric-pts">+10.4 pts</span></td>
+            <td class="num metric-cell" data-val="13.64" title="36.6% Word Error, +13.6 / 35 pts (39.0 / 100)"><span class="metric-raw">36.6%</span><span class="metric-pts">+13.6 pts</span></td>
+            <td class="num metric-cell" data-val="10.40" title="52.0% Speaker Acc, +10.4 / 20 pts (52.0 / 100)"><span class="metric-raw">52.0%</span><span class="metric-pts">+10.4 pts</span></td>
             <td class="num" data-val="77.79">77.8%</td>
-            <td class="num metric-cell" data-val="3.87" title="2.2x real time · +3.9 / 15 pts (25.8 / 100)"><span class="metric-raw">0.462</span><span class="metric-pts">+3.9 pts</span></td>
-            <td class="num metric-cell" data-val="9.15" title="5.1 fake words/min · +9.2 / 10 pts (91.5 / 100)"><span class="metric-raw">5.1/min</span><span class="metric-pts">+9.2 pts</span></td>
-            <td class="num metric-cell" data-val="7.00" title="Public phone CPU runtime · +7.0 / 10 pts (70.0 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+7.0 pts</span></td>
-            <td class="num metric-cell" data-val="4.46" title="3.17 GB peak RAM · +4.5 / 10 pts (44.6 / 100)"><span class="metric-raw">3.17 GB</span><span class="metric-pts">+4.5 pts</span></td>
+            <td class="num metric-cell" data-val="3.87" title="2.2x real time, +3.9 / 15 pts (25.8 / 100)"><span class="metric-raw">0.462</span><span class="metric-pts">+3.9 pts</span></td>
+            <td class="num metric-cell" data-val="9.15" title="5.1 fake words/min, +9.2 / 10 pts (91.5 / 100)"><span class="metric-raw">5.1/min</span><span class="metric-pts">+9.2 pts</span></td>
+            <td class="num metric-cell" data-val="7.00" title="Public phone CPU runtime, +7.0 / 10 pts (70.0 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+7.0 pts</span></td>
+            <td class="num metric-cell" data-val="4.46" title="3.17 GB peak RAM, +4.5 / 10 pts (44.6 / 100)"><span class="metric-raw">3.17 GB</span><span class="metric-pts">+4.5 pts</span></td>
           </tr>
           <tr class="">
             <td class="num " data-val="6">6</td>
@@ -505,13 +260,13 @@
             <td data-val="q8_0"><span class="code-pill">q8_0</span></td>
             <td class="num" data-val="4"><span class="pill pill-ok">4/4</span></td>
             <td class="num score-total" data-val="47.17">47.2</td>
-            <td class="num metric-cell" data-val="13.68" title="36.5% Word Error · +13.7 / 35 pts (39.1 / 100)"><span class="metric-raw">36.5%</span><span class="metric-pts">+13.7 pts</span></td>
-            <td class="num metric-cell" data-val="10.04" title="50.2% Speaker Acc · +10.0 / 20 pts (50.2 / 100)"><span class="metric-raw">50.2%</span><span class="metric-pts">+10.0 pts</span></td>
+            <td class="num metric-cell" data-val="13.68" title="36.5% Word Error, +13.7 / 35 pts (39.1 / 100)"><span class="metric-raw">36.5%</span><span class="metric-pts">+13.7 pts</span></td>
+            <td class="num metric-cell" data-val="10.04" title="50.2% Speaker Acc, +10.0 / 20 pts (50.2 / 100)"><span class="metric-raw">50.2%</span><span class="metric-pts">+10.0 pts</span></td>
             <td class="num" data-val="75.74">75.7%</td>
-            <td class="num metric-cell" data-val="3.86" title="2.2x real time · +3.9 / 15 pts (25.7 / 100)"><span class="metric-raw">0.463</span><span class="metric-pts">+3.9 pts</span></td>
-            <td class="num metric-cell" data-val="8.17" title="11.0 fake words/min · +8.2 / 10 pts (81.7 / 100)"><span class="metric-raw">11.0/min</span><span class="metric-pts">+8.2 pts</span></td>
-            <td class="num metric-cell" data-val="7.00" title="Public phone CPU runtime · +7.0 / 10 pts (70.0 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+7.0 pts</span></td>
-            <td class="num metric-cell" data-val="4.43" title="3.19 GB peak RAM · +4.4 / 10 pts (44.3 / 100)"><span class="metric-raw">3.19 GB</span><span class="metric-pts">+4.4 pts</span></td>
+            <td class="num metric-cell" data-val="3.86" title="2.2x real time, +3.9 / 15 pts (25.7 / 100)"><span class="metric-raw">0.463</span><span class="metric-pts">+3.9 pts</span></td>
+            <td class="num metric-cell" data-val="8.17" title="11.0 fake words/min, +8.2 / 10 pts (81.7 / 100)"><span class="metric-raw">11.0/min</span><span class="metric-pts">+8.2 pts</span></td>
+            <td class="num metric-cell" data-val="7.00" title="Public phone CPU runtime, +7.0 / 10 pts (70.0 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+7.0 pts</span></td>
+            <td class="num metric-cell" data-val="4.43" title="3.19 GB peak RAM, +4.4 / 10 pts (44.3 / 100)"><span class="metric-raw">3.19 GB</span><span class="metric-pts">+4.4 pts</span></td>
           </tr>
           <tr class="">
             <td class="num " data-val="7">7</td>
@@ -519,13 +274,13 @@
             <td data-val="q8_0"><span class="code-pill">q8_0</span></td>
             <td class="num" data-val="4"><span class="pill pill-ok">4/4</span></td>
             <td class="num score-total" data-val="45.78">45.8</td>
-            <td class="num metric-cell" data-val="13.80" title="36.3% Word Error · +13.8 / 35 pts (39.4 / 100)"><span class="metric-raw">36.3%</span><span class="metric-pts">+13.8 pts</span></td>
-            <td class="num metric-cell" data-val="10.33" title="51.6% Speaker Acc · +10.3 / 20 pts (51.6 / 100)"><span class="metric-raw">51.6%</span><span class="metric-pts">+10.3 pts</span></td>
+            <td class="num metric-cell" data-val="13.80" title="36.3% Word Error, +13.8 / 35 pts (39.4 / 100)"><span class="metric-raw">36.3%</span><span class="metric-pts">+13.8 pts</span></td>
+            <td class="num metric-cell" data-val="10.33" title="51.6% Speaker Acc, +10.3 / 20 pts (51.6 / 100)"><span class="metric-raw">51.6%</span><span class="metric-pts">+10.3 pts</span></td>
             <td class="num" data-val="77.30">77.3%</td>
-            <td class="num metric-cell" data-val="4.17" title="2.3x real time · +4.2 / 15 pts (27.8 / 100)"><span class="metric-raw">0.435</span><span class="metric-pts">+4.2 pts</span></td>
-            <td class="num metric-cell" data-val="6.07" title="50.5 fake words/min · +6.1 / 10 pts (60.7 / 100)"><span class="metric-raw">50.5/min</span><span class="metric-pts">+6.1 pts</span></td>
-            <td class="num metric-cell" data-val="7.00" title="Public phone CPU runtime · +7.0 / 10 pts (70.0 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+7.0 pts</span></td>
-            <td class="num metric-cell" data-val="4.42" title="3.19 GB peak RAM · +4.4 / 10 pts (44.2 / 100)"><span class="metric-raw">3.19 GB</span><span class="metric-pts">+4.4 pts</span></td>
+            <td class="num metric-cell" data-val="4.17" title="2.3x real time, +4.2 / 15 pts (27.8 / 100)"><span class="metric-raw">0.435</span><span class="metric-pts">+4.2 pts</span></td>
+            <td class="num metric-cell" data-val="6.07" title="50.5 fake words/min, +6.1 / 10 pts (60.7 / 100)"><span class="metric-raw">50.5/min</span><span class="metric-pts">+6.1 pts</span></td>
+            <td class="num metric-cell" data-val="7.00" title="Public phone CPU runtime, +7.0 / 10 pts (70.0 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+7.0 pts</span></td>
+            <td class="num metric-cell" data-val="4.42" title="3.19 GB peak RAM, +4.4 / 10 pts (44.2 / 100)"><span class="metric-raw">3.19 GB</span><span class="metric-pts">+4.4 pts</span></td>
           </tr>
           <tr class="">
             <td class="num " data-val="8">8</td>
@@ -533,13 +288,13 @@
             <td data-val="q8_0"><span class="code-pill">q8_0</span></td>
             <td class="num" data-val="4"><span class="pill pill-ok">4/4</span></td>
             <td class="num score-total" data-val="45.57">45.6</td>
-            <td class="num metric-cell" data-val="13.96" title="36.1% Word Error · +14.0 / 35 pts (39.9 / 100)"><span class="metric-raw">36.1%</span><span class="metric-pts">+14.0 pts</span></td>
-            <td class="num metric-cell" data-val="10.57" title="52.8% Speaker Acc · +10.6 / 20 pts (52.8 / 100)"><span class="metric-raw">52.8%</span><span class="metric-pts">+10.6 pts</span></td>
+            <td class="num metric-cell" data-val="13.96" title="36.1% Word Error, +14.0 / 35 pts (39.9 / 100)"><span class="metric-raw">36.1%</span><span class="metric-pts">+14.0 pts</span></td>
+            <td class="num metric-cell" data-val="10.57" title="52.8% Speaker Acc, +10.6 / 20 pts (52.8 / 100)"><span class="metric-raw">52.8%</span><span class="metric-pts">+10.6 pts</span></td>
             <td class="num" data-val="77.94">77.9%</td>
-            <td class="num metric-cell" data-val="3.91" title="2.2x real time · +3.9 / 15 pts (26.1 / 100)"><span class="metric-raw">0.458</span><span class="metric-pts">+3.9 pts</span></td>
-            <td class="num metric-cell" data-val="5.72" title="25.7 fake words/min · +5.7 / 10 pts (57.2 / 100)"><span class="metric-raw">25.7/min</span><span class="metric-pts">+5.7 pts</span></td>
-            <td class="num metric-cell" data-val="7.00" title="Public phone CPU runtime · +7.0 / 10 pts (70.0 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+7.0 pts</span></td>
-            <td class="num metric-cell" data-val="4.42" title="3.19 GB peak RAM · +4.4 / 10 pts (44.1 / 100)"><span class="metric-raw">3.19 GB</span><span class="metric-pts">+4.4 pts</span></td>
+            <td class="num metric-cell" data-val="3.91" title="2.2x real time, +3.9 / 15 pts (26.1 / 100)"><span class="metric-raw">0.458</span><span class="metric-pts">+3.9 pts</span></td>
+            <td class="num metric-cell" data-val="5.72" title="25.7 fake words/min, +5.7 / 10 pts (57.2 / 100)"><span class="metric-raw">25.7/min</span><span class="metric-pts">+5.7 pts</span></td>
+            <td class="num metric-cell" data-val="7.00" title="Public phone CPU runtime, +7.0 / 10 pts (70.0 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+7.0 pts</span></td>
+            <td class="num metric-cell" data-val="4.42" title="3.19 GB peak RAM, +4.4 / 10 pts (44.1 / 100)"><span class="metric-raw">3.19 GB</span><span class="metric-pts">+4.4 pts</span></td>
           </tr>
           <tr class="">
             <td class="num " data-val="9">9</td>
@@ -547,13 +302,13 @@
             <td data-val="q4_k"><span class="code-pill">q4_k</span></td>
             <td class="num" data-val="4"><span class="pill pill-ok">4/4</span></td>
             <td class="num score-total" data-val="42.65">42.6</td>
-            <td class="num metric-cell" data-val="8.47" title="45.5% Word Error · +8.5 / 35 pts (24.2 / 100)"><span class="metric-raw">45.5%</span><span class="metric-pts">+8.5 pts</span></td>
-            <td class="num metric-cell" data-val="9.00" title="45.0% Speaker Acc · +9.0 / 20 pts (45.0 / 100)"><span class="metric-raw">45.0%</span><span class="metric-pts">+9.0 pts</span></td>
+            <td class="num metric-cell" data-val="8.47" title="45.5% Word Error, +8.5 / 35 pts (24.2 / 100)"><span class="metric-raw">45.5%</span><span class="metric-pts">+8.5 pts</span></td>
+            <td class="num metric-cell" data-val="9.00" title="45.0% Speaker Acc, +9.0 / 20 pts (45.0 / 100)"><span class="metric-raw">45.0%</span><span class="metric-pts">+9.0 pts</span></td>
             <td class="num" data-val="77.08">77.1%</td>
-            <td class="num metric-cell" data-val="4.71" title="2.6x real time · +4.7 / 15 pts (31.4 / 100)"><span class="metric-raw">0.390</span><span class="metric-pts">+4.7 pts</span></td>
-            <td class="num metric-cell" data-val="7.12" title="17.2 fake words/min · +7.1 / 10 pts (71.2 / 100)"><span class="metric-raw">17.2/min</span><span class="metric-pts">+7.1 pts</span></td>
-            <td class="num metric-cell" data-val="7.00" title="Public phone CPU runtime · +7.0 / 10 pts (70.0 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+7.0 pts</span></td>
-            <td class="num metric-cell" data-val="6.34" title="2.14 GB peak RAM · +6.3 / 10 pts (63.4 / 100)"><span class="metric-raw">2.14 GB</span><span class="metric-pts">+6.3 pts</span></td>
+            <td class="num metric-cell" data-val="4.71" title="2.6x real time, +4.7 / 15 pts (31.4 / 100)"><span class="metric-raw">0.390</span><span class="metric-pts">+4.7 pts</span></td>
+            <td class="num metric-cell" data-val="7.12" title="17.2 fake words/min, +7.1 / 10 pts (71.2 / 100)"><span class="metric-raw">17.2/min</span><span class="metric-pts">+7.1 pts</span></td>
+            <td class="num metric-cell" data-val="7.00" title="Public phone CPU runtime, +7.0 / 10 pts (70.0 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+7.0 pts</span></td>
+            <td class="num metric-cell" data-val="6.34" title="2.14 GB peak RAM, +6.3 / 10 pts (63.4 / 100)"><span class="metric-raw">2.14 GB</span><span class="metric-pts">+6.3 pts</span></td>
           </tr>
           <tr class="">
             <td class="num " data-val="10">10</td>
@@ -561,13 +316,13 @@
             <td data-val="q8_0"><span class="code-pill">q8_0</span></td>
             <td class="num" data-val="4"><span class="pill pill-ok">4/4</span></td>
             <td class="num score-total" data-val="39.25">39.2</td>
-            <td class="num metric-cell" data-val="10.17" title="42.6% Word Error · +10.2 / 35 pts (29.1 / 100)"><span class="metric-raw">42.6%</span><span class="metric-pts">+10.2 pts</span></td>
-            <td class="num metric-cell" data-val="9.85" title="49.2% Speaker Acc · +9.8 / 20 pts (49.2 / 100)"><span class="metric-raw">49.2%</span><span class="metric-pts">+9.8 pts</span></td>
+            <td class="num metric-cell" data-val="10.17" title="42.6% Word Error, +10.2 / 35 pts (29.1 / 100)"><span class="metric-raw">42.6%</span><span class="metric-pts">+10.2 pts</span></td>
+            <td class="num metric-cell" data-val="9.85" title="49.2% Speaker Acc, +9.8 / 20 pts (49.2 / 100)"><span class="metric-raw">49.2%</span><span class="metric-pts">+9.8 pts</span></td>
             <td class="num" data-val="78.54">78.5%</td>
-            <td class="num metric-cell" data-val="4.02" title="2.2x real time · +4.0 / 15 pts (26.8 / 100)"><span class="metric-raw">0.448</span><span class="metric-pts">+4.0 pts</span></td>
-            <td class="num metric-cell" data-val="3.83" title="38.8 fake words/min · +3.8 / 10 pts (38.3 / 100)"><span class="metric-raw">38.8/min</span><span class="metric-pts">+3.8 pts</span></td>
-            <td class="num metric-cell" data-val="7.00" title="Public phone CPU runtime · +7.0 / 10 pts (70.0 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+7.0 pts</span></td>
-            <td class="num metric-cell" data-val="4.38" title="3.22 GB peak RAM · +4.4 / 10 pts (43.8 / 100)"><span class="metric-raw">3.22 GB</span><span class="metric-pts">+4.4 pts</span></td>
+            <td class="num metric-cell" data-val="4.02" title="2.2x real time, +4.0 / 15 pts (26.8 / 100)"><span class="metric-raw">0.448</span><span class="metric-pts">+4.0 pts</span></td>
+            <td class="num metric-cell" data-val="3.83" title="38.8 fake words/min, +3.8 / 10 pts (38.3 / 100)"><span class="metric-raw">38.8/min</span><span class="metric-pts">+3.8 pts</span></td>
+            <td class="num metric-cell" data-val="7.00" title="Public phone CPU runtime, +7.0 / 10 pts (70.0 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+7.0 pts</span></td>
+            <td class="num metric-cell" data-val="4.38" title="3.22 GB peak RAM, +4.4 / 10 pts (43.8 / 100)"><span class="metric-raw">3.22 GB</span><span class="metric-pts">+4.4 pts</span></td>
           </tr>
           <tr class="row-partial">
             <td class="num " data-val="11">11</td>
@@ -575,13 +330,13 @@
             <td data-val="q8_0"><span class="code-pill">q8_0</span></td>
             <td class="num" data-val="1"><span class="pill pill-muted">1/4</span></td>
             <td class="num score-total" data-val="18.67">18.7</td>
-            <td class="num metric-cell" data-val="6.50" title="78.9% Word Error · +6.5 / 35 pts (18.6 / 100)"><span class="metric-raw">78.9%</span><span class="metric-pts">+6.5 pts</span></td>
-            <td class="num metric-cell" data-val="4.18" title="20.9% Speaker Acc · +4.2 / 20 pts (20.9 / 100)"><span class="metric-raw">20.9%</span><span class="metric-pts">+4.2 pts</span></td>
+            <td class="num metric-cell" data-val="6.50" title="78.9% Word Error, +6.5 / 35 pts (18.6 / 100)"><span class="metric-raw">78.9%</span><span class="metric-pts">+6.5 pts</span></td>
+            <td class="num metric-cell" data-val="4.18" title="20.9% Speaker Acc, +4.2 / 20 pts (20.9 / 100)"><span class="metric-raw">20.9%</span><span class="metric-pts">+4.2 pts</span></td>
             <td class="num" data-val="95.22">95.2%</td>
-            <td class="num metric-cell" data-val="3.75" title="24.2x real time · +3.8 / 15 pts (25.0 / 100)"><span class="metric-raw">0.041</span><span class="metric-pts">+3.8 pts</span></td>
-            <td class="num metric-cell" data-val="0.00" title="222.3 fake words/min · +0.0 / 10 pts (0.0 / 100)"><span class="metric-raw">222.3/min</span><span class="metric-pts pts-zero">+0.0 pts</span></td>
-            <td class="num metric-cell" data-val="1.75" title="Public phone CPU runtime · +1.8 / 10 pts (17.5 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+1.8 pts</span></td>
-            <td class="num metric-cell" data-val="2.50" title="1.00 GB peak RAM · +2.5 / 10 pts (24.9 / 100)"><span class="metric-raw">1.00 GB</span><span class="metric-pts">+2.5 pts</span></td>
+            <td class="num metric-cell" data-val="3.75" title="24.2x real time, +3.8 / 15 pts (25.0 / 100)"><span class="metric-raw">0.041</span><span class="metric-pts">+3.8 pts</span></td>
+            <td class="num metric-cell" data-val="0.00" title="222.3 fake words/min, +0.0 / 10 pts (0.0 / 100)"><span class="metric-raw">222.3/min</span><span class="metric-pts pts-zero">+0.0 pts</span></td>
+            <td class="num metric-cell" data-val="1.75" title="Public phone CPU runtime, +1.8 / 10 pts (17.5 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+1.8 pts</span></td>
+            <td class="num metric-cell" data-val="2.50" title="1.00 GB peak RAM, +2.5 / 10 pts (24.9 / 100)"><span class="metric-raw">1.00 GB</span><span class="metric-pts">+2.5 pts</span></td>
           </tr>
           <tr class="row-partial">
             <td class="num " data-val="12">12</td>
@@ -589,13 +344,13 @@
             <td data-val="q8_0"><span class="code-pill">q8_0</span></td>
             <td class="num" data-val="1"><span class="pill pill-muted">1/4</span></td>
             <td class="num score-total" data-val="18.04">18.0</td>
-            <td class="num metric-cell" data-val="6.87" title="78.2% Word Error · +6.9 / 35 pts (19.6 / 100)"><span class="metric-raw">78.2%</span><span class="metric-pts">+6.9 pts</span></td>
-            <td class="num metric-cell" data-val="4.25" title="21.2% Speaker Acc · +4.2 / 20 pts (21.2 / 100)"><span class="metric-raw">21.2%</span><span class="metric-pts">+4.2 pts</span></td>
+            <td class="num metric-cell" data-val="6.87" title="78.2% Word Error, +6.9 / 35 pts (19.6 / 100)"><span class="metric-raw">78.2%</span><span class="metric-pts">+6.9 pts</span></td>
+            <td class="num metric-cell" data-val="4.25" title="21.2% Speaker Acc, +4.2 / 20 pts (21.2 / 100)"><span class="metric-raw">21.2%</span><span class="metric-pts">+4.2 pts</span></td>
             <td class="num" data-val="94.94">94.9%</td>
-            <td class="num metric-cell" data-val="2.47" title="7.2x real time · +2.5 / 15 pts (16.5 / 100)"><span class="metric-raw">0.139</span><span class="metric-pts">+2.5 pts</span></td>
-            <td class="num metric-cell" data-val="1.97" title="12.7 fake words/min · +2.0 / 10 pts (19.7 / 100)"><span class="metric-raw">12.7/min</span><span class="metric-pts">+2.0 pts</span></td>
-            <td class="num metric-cell" data-val="1.75" title="Public phone CPU runtime · +1.8 / 10 pts (17.5 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+1.8 pts</span></td>
-            <td class="num metric-cell" data-val="0.73" title="4.34 GB peak RAM · +0.7 / 10 pts (7.3 / 100)"><span class="metric-raw">4.34 GB</span><span class="metric-pts">+0.7 pts</span></td>
+            <td class="num metric-cell" data-val="2.47" title="7.2x real time, +2.5 / 15 pts (16.5 / 100)"><span class="metric-raw">0.139</span><span class="metric-pts">+2.5 pts</span></td>
+            <td class="num metric-cell" data-val="1.97" title="12.7 fake words/min, +2.0 / 10 pts (19.7 / 100)"><span class="metric-raw">12.7/min</span><span class="metric-pts">+2.0 pts</span></td>
+            <td class="num metric-cell" data-val="1.75" title="Public phone CPU runtime, +1.8 / 10 pts (17.5 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+1.8 pts</span></td>
+            <td class="num metric-cell" data-val="0.73" title="4.34 GB peak RAM, +0.7 / 10 pts (7.3 / 100)"><span class="metric-raw">4.34 GB</span><span class="metric-pts">+0.7 pts</span></td>
           </tr>
           <tr class="row-partial">
             <td class="num " data-val="13">13</td>
@@ -603,13 +358,13 @@
             <td data-val="q8_0"><span class="code-pill">q8_0</span></td>
             <td class="num" data-val="1"><span class="pill pill-muted">1/4</span></td>
             <td class="num score-total" data-val="15.48">15.5</td>
-            <td class="num metric-cell" data-val="6.05" title="78.3% Word Error · +6.1 / 35 pts (17.3 / 100)"><span class="metric-raw">78.3%</span><span class="metric-pts">+6.1 pts</span></td>
-            <td class="num metric-cell" data-val="4.17" title="20.9% Speaker Acc · +4.2 / 20 pts (20.9 / 100)"><span class="metric-raw">20.9%</span><span class="metric-pts">+4.2 pts</span></td>
+            <td class="num metric-cell" data-val="6.05" title="78.3% Word Error, +6.1 / 35 pts (17.3 / 100)"><span class="metric-raw">78.3%</span><span class="metric-pts">+6.1 pts</span></td>
+            <td class="num metric-cell" data-val="4.17" title="20.9% Speaker Acc, +4.2 / 20 pts (20.9 / 100)"><span class="metric-raw">20.9%</span><span class="metric-pts">+4.2 pts</span></td>
             <td class="num" data-val="94.57">94.6%</td>
-            <td class="num metric-cell" data-val="1.37" title="3.0x real time · +1.4 / 15 pts (9.1 / 100)"><span class="metric-raw">0.335</span><span class="metric-pts">+1.4 pts</span></td>
-            <td class="num metric-cell" data-val="0.88" title="39.0 fake words/min · +0.9 / 10 pts (8.8 / 100)"><span class="metric-raw">39.0/min</span><span class="metric-pts">+0.9 pts</span></td>
-            <td class="num metric-cell" data-val="1.75" title="Public phone CPU runtime · +1.8 / 10 pts (17.5 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+1.8 pts</span></td>
-            <td class="num metric-cell" data-val="1.27" title="2.79 GB peak RAM · +1.3 / 10 pts (12.7 / 100)"><span class="metric-raw">2.79 GB</span><span class="metric-pts">+1.3 pts</span></td>
+            <td class="num metric-cell" data-val="1.37" title="3.0x real time, +1.4 / 15 pts (9.1 / 100)"><span class="metric-raw">0.335</span><span class="metric-pts">+1.4 pts</span></td>
+            <td class="num metric-cell" data-val="0.88" title="39.0 fake words/min, +0.9 / 10 pts (8.8 / 100)"><span class="metric-raw">39.0/min</span><span class="metric-pts">+0.9 pts</span></td>
+            <td class="num metric-cell" data-val="1.75" title="Public phone CPU runtime, +1.8 / 10 pts (17.5 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+1.8 pts</span></td>
+            <td class="num metric-cell" data-val="1.27" title="2.79 GB peak RAM, +1.3 / 10 pts (12.7 / 100)"><span class="metric-raw">2.79 GB</span><span class="metric-pts">+1.3 pts</span></td>
           </tr>
           <tr class="row-partial">
             <td class="num " data-val="14">14</td>
@@ -617,13 +372,13 @@
             <td data-val="q4_k"><span class="code-pill">q4_k</span></td>
             <td class="num" data-val="1"><span class="pill pill-muted">1/4</span></td>
             <td class="num score-total" data-val="14.52">14.5</td>
-            <td class="num metric-cell" data-val="6.43" title="77.3% Word Error · +6.4 / 35 pts (18.4 / 100)"><span class="metric-raw">77.3%</span><span class="metric-pts">+6.4 pts</span></td>
-            <td class="num metric-cell" data-val="3.68" title="18.4% Speaker Acc · +3.7 / 20 pts (18.4 / 100)"><span class="metric-raw">18.4%</span><span class="metric-pts">+3.7 pts</span></td>
+            <td class="num metric-cell" data-val="6.43" title="77.3% Word Error, +6.4 / 35 pts (18.4 / 100)"><span class="metric-raw">77.3%</span><span class="metric-pts">+6.4 pts</span></td>
+            <td class="num metric-cell" data-val="3.68" title="18.4% Speaker Acc, +3.7 / 20 pts (18.4 / 100)"><span class="metric-raw">18.4%</span><span class="metric-pts">+3.7 pts</span></td>
             <td class="num" data-val="77.79">77.8%</td>
-            <td class="num metric-cell" data-val="0.00" title="0.9x real time · +0.0 / 15 pts (0.0 / 100)"><span class="metric-raw">1.067</span><span class="metric-pts pts-zero">+0.0 pts</span></td>
-            <td class="num metric-cell" data-val="2.04" title="11.0 fake words/min · +2.0 / 10 pts (20.4 / 100)"><span class="metric-raw">11.0/min</span><span class="metric-pts">+2.0 pts</span></td>
-            <td class="num metric-cell" data-val="1.75" title="Public phone CPU runtime · +1.8 / 10 pts (17.5 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+1.8 pts</span></td>
-            <td class="num metric-cell" data-val="0.61" title="4.80 GB peak RAM · +0.6 / 10 pts (6.1 / 100)"><span class="metric-raw">4.80 GB</span><span class="metric-pts">+0.6 pts</span></td>
+            <td class="num metric-cell" data-val="0.00" title="0.9x real time, +0.0 / 15 pts (0.0 / 100)"><span class="metric-raw">1.067</span><span class="metric-pts pts-zero">+0.0 pts</span></td>
+            <td class="num metric-cell" data-val="2.04" title="11.0 fake words/min, +2.0 / 10 pts (20.4 / 100)"><span class="metric-raw">11.0/min</span><span class="metric-pts">+2.0 pts</span></td>
+            <td class="num metric-cell" data-val="1.75" title="Public phone CPU runtime, +1.8 / 10 pts (17.5 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+1.8 pts</span></td>
+            <td class="num metric-cell" data-val="0.61" title="4.80 GB peak RAM, +0.6 / 10 pts (6.1 / 100)"><span class="metric-raw">4.80 GB</span><span class="metric-pts">+0.6 pts</span></td>
           </tr>
           <tr class="row-partial">
             <td class="num " data-val="15">15</td>
@@ -631,13 +386,13 @@
             <td data-val="q4_k"><span class="code-pill">q4_k</span></td>
             <td class="num" data-val="1"><span class="pill pill-muted">1/4</span></td>
             <td class="num score-total" data-val="14.50">14.5</td>
-            <td class="num metric-cell" data-val="6.36" title="78.7% Word Error · +6.4 / 35 pts (18.2 / 100)"><span class="metric-raw">78.7%</span><span class="metric-pts">+6.4 pts</span></td>
-            <td class="num metric-cell" data-val="3.33" title="16.7% Speaker Acc · +3.3 / 20 pts (16.7 / 100)"><span class="metric-raw">16.7%</span><span class="metric-pts">+3.3 pts</span></td>
+            <td class="num metric-cell" data-val="6.36" title="78.7% Word Error, +6.4 / 35 pts (18.2 / 100)"><span class="metric-raw">78.7%</span><span class="metric-pts">+6.4 pts</span></td>
+            <td class="num metric-cell" data-val="3.33" title="16.7% Speaker Acc, +3.3 / 20 pts (16.7 / 100)"><span class="metric-raw">16.7%</span><span class="metric-pts">+3.3 pts</span></td>
             <td class="num" data-val="77.45">77.5%</td>
-            <td class="num metric-cell" data-val="0.00" title="0.9x real time · +0.0 / 15 pts (0.0 / 100)"><span class="metric-raw">1.073</span><span class="metric-pts pts-zero">+0.0 pts</span></td>
-            <td class="num metric-cell" data-val="2.33" title="4.0 fake words/min · +2.3 / 10 pts (23.3 / 100)"><span class="metric-raw">4.0/min</span><span class="metric-pts">+2.3 pts</span></td>
-            <td class="num metric-cell" data-val="1.75" title="Public phone CPU runtime · +1.8 / 10 pts (17.5 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+1.8 pts</span></td>
-            <td class="num metric-cell" data-val="0.72" title="4.38 GB peak RAM · +0.7 / 10 pts (7.2 / 100)"><span class="metric-raw">4.38 GB</span><span class="metric-pts">+0.7 pts</span></td>
+            <td class="num metric-cell" data-val="0.00" title="0.9x real time, +0.0 / 15 pts (0.0 / 100)"><span class="metric-raw">1.073</span><span class="metric-pts pts-zero">+0.0 pts</span></td>
+            <td class="num metric-cell" data-val="2.33" title="4.0 fake words/min, +2.3 / 10 pts (23.3 / 100)"><span class="metric-raw">4.0/min</span><span class="metric-pts">+2.3 pts</span></td>
+            <td class="num metric-cell" data-val="1.75" title="Public phone CPU runtime, +1.8 / 10 pts (17.5 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+1.8 pts</span></td>
+            <td class="num metric-cell" data-val="0.72" title="4.38 GB peak RAM, +0.7 / 10 pts (7.2 / 100)"><span class="metric-raw">4.38 GB</span><span class="metric-pts">+0.7 pts</span></td>
           </tr>
               </tbody>
             </table>
@@ -652,18 +407,18 @@
             <table class="bench-table" data-sortable="true">
               <thead>
                 <tr>
-                  <th class="num sortable" data-col="0" title="Overall rank on English by Total score">Rank</th>
-                  <th class="sortable" data-col="1" title="Model name linking to its Hugging Face repository">Model</th>
-                  <th class="sortable" data-col="2" title="Model compression precision, such as 8-bit q8_0 or 4-bit q4_k">Precision</th>
-                  <th class="num sortable" data-col="3" title="Whether the model outputs native word timestamps instead of spreading words evenly across each 30-second window">Word Times</th>
-                  <th class="num sortable" data-col="4" title="0 to 100 total on English: direct sum of the six weighted category point contributions. Higher is better">Total</th>
-                  <th class="num sortable" data-col="5" title="Top: English Word Error % (lower is better). Bottom: weighted points added to English Total (out of 35)">Accuracy /35</th>
-                  <th class="num sortable" data-col="6" title="Top: English Speaker %. Bottom: weighted points added to English Total (out of 20)">Speaker /20</th>
-                  <th class="num sortable" data-col="7" title="Among English words transcribed right, percentage labeled with the right speaker. Higher is better">Word Timing %</th>
-                  <th class="num sortable" data-col="8" title="Top: phone Speed Ratio on NX809J (lower is faster). Bottom: weighted points added to English Total (out of 15)">Speed /15</th>
-                  <th class="num sortable" data-col="9" title="Top: fake words per minute on English pure noise (lower is better). Bottom: weighted points added to English Total (out of 10)">No Fake Words /10</th>
-                  <th class="num sortable" data-col="10" title="Top: on-device runtime tier (public phone CPU). Bottom: weighted points added to English Total (out of 10)">Android /10</th>
-                  <th class="num sortable" data-col="11" title="Top: Peak phone RAM with word timestamps enabled (lower is better). Bottom: weighted points added to English Total (out of 10)">Memory /10</th>
+                  <th class="num sortable" data-col="0" title="Overall rank on English by Total score" data-default-dir="asc" aria-sort="ascending">Rank</th>
+                  <th class="sortable" data-col="1" title="Model name linking to its Hugging Face repository" data-default-dir="asc">Model</th>
+                  <th class="sortable" data-col="2" title="Model compression precision, such as 8-bit q8_0 or 4-bit q4_k" data-default-dir="asc">Precision</th>
+                  <th class="num sortable" data-col="3" title="Whether the model outputs native word timestamps instead of spreading words evenly across each 30-second window" data-default-dir="desc">Word Times</th>
+                  <th class="num sortable" data-col="4" title="0 to 100 total on English: direct sum of the six weighted category point contributions. Higher is better" data-default-dir="desc">Total</th>
+                  <th class="num sortable" data-col="5" title="Top: English Word Error % (lower is better). Bottom: weighted points added to English Total (out of 35)" data-default-dir="desc">Accuracy /35</th>
+                  <th class="num sortable" data-col="6" title="Top: English Speaker %. Bottom: weighted points added to English Total (out of 20)" data-default-dir="desc">Speaker /20</th>
+                  <th class="num sortable" data-col="7" title="Among English words transcribed right, percentage labeled with the right speaker. Higher is better" data-default-dir="desc">Word Timing %</th>
+                  <th class="num sortable" data-col="8" title="Top: phone Speed Ratio on NX809J (lower is faster). Bottom: weighted points added to English Total (out of 15)" data-default-dir="desc">Speed /15</th>
+                  <th class="num sortable" data-col="9" title="Top: fake words per minute on English pure noise (lower is better). Bottom: weighted points added to English Total (out of 10)" data-default-dir="desc">No Fake Words /10</th>
+                  <th class="num sortable" data-col="10" title="Top: on-device runtime tier (public phone CPU). Bottom: weighted points added to English Total (out of 10)" data-default-dir="desc">Android /10</th>
+                  <th class="num sortable" data-col="11" title="Top: Peak phone RAM with word timestamps enabled (lower is better). Bottom: weighted points added to English Total (out of 10)" data-default-dir="desc">Memory /10</th>
                 </tr>
               </thead>
               <tbody>
@@ -673,13 +428,13 @@
             <td data-val="q8_0"><span class="code-pill">q8_0</span></td>
             <td class="num" data-val="1"><span class="pill pill-ok">Yes</span></td>
             <td class="num score-total" data-val="74.69">74.7</td>
-            <td class="num metric-cell" data-val="25.99" title="15.4% English Error · +26.0 / 35 pts (74.3 / 100)"><span class="metric-raw">15.4%</span><span class="metric-pts">+26.0 pts</span></td>
-            <td class="num metric-cell" data-val="16.72" title="83.6% Speaker Acc · +16.7 / 20 pts (83.6 / 100)"><span class="metric-raw">83.6%</span><span class="metric-pts">+16.7 pts</span></td>
+            <td class="num metric-cell" data-val="25.99" title="15.4% English Error, +26.0 / 35 pts (74.3 / 100)"><span class="metric-raw">15.4%</span><span class="metric-pts">+26.0 pts</span></td>
+            <td class="num metric-cell" data-val="16.72" title="83.6% Speaker Acc, +16.7 / 20 pts (83.6 / 100)"><span class="metric-raw">83.6%</span><span class="metric-pts">+16.7 pts</span></td>
             <td class="num" data-val="95.22">95.2%</td>
-            <td class="num metric-cell" data-val="15.00" title="24.2x real time · +15.0 / 15 pts (100.0 / 100)"><span class="metric-raw">0.041</span><span class="metric-pts">+15.0 pts</span></td>
-            <td class="num metric-cell" data-val="0.00" title="222.3 fake words/min · +0.0 / 10 pts (0.0 / 100)"><span class="metric-raw">222.3/min</span><span class="metric-pts pts-zero">+0.0 pts</span></td>
-            <td class="num metric-cell" data-val="7.00" title="Public phone CPU runtime · +7.0 / 10 pts (70.0 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+7.0 pts</span></td>
-            <td class="num metric-cell" data-val="9.98" title="1.00 GB peak RAM · +10.0 / 10 pts (99.8 / 100)"><span class="metric-raw">1.00 GB</span><span class="metric-pts">+10.0 pts</span></td>
+            <td class="num metric-cell" data-val="15.00" title="24.2x real time, +15.0 / 15 pts (100.0 / 100)"><span class="metric-raw">0.041</span><span class="metric-pts">+15.0 pts</span></td>
+            <td class="num metric-cell" data-val="0.00" title="222.3 fake words/min, +0.0 / 10 pts (0.0 / 100)"><span class="metric-raw">222.3/min</span><span class="metric-pts pts-zero">+0.0 pts</span></td>
+            <td class="num metric-cell" data-val="7.00" title="Public phone CPU runtime, +7.0 / 10 pts (70.0 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+7.0 pts</span></td>
+            <td class="num metric-cell" data-val="9.98" title="1.00 GB peak RAM, +10.0 / 10 pts (99.8 / 100)"><span class="metric-raw">1.00 GB</span><span class="metric-pts">+10.0 pts</span></td>
           </tr>
           <tr>
             <td class="num rank-top" data-val="2">2</td>
@@ -687,13 +442,13 @@
             <td data-val="q8_0"><span class="code-pill">q8_0</span></td>
             <td class="num" data-val="0"><span class="pill pill-muted">No</span></td>
             <td class="num score-total" data-val="72.33">72.3</td>
-            <td class="num metric-cell" data-val="25.06" title="17.0% English Error · +25.1 / 35 pts (71.6 / 100)"><span class="metric-raw">17.0%</span><span class="metric-pts">+25.1 pts</span></td>
-            <td class="num metric-cell" data-val="13.30" title="66.5% Speaker Acc · +13.3 / 20 pts (66.5 / 100)"><span class="metric-raw">66.5%</span><span class="metric-pts">+13.3 pts</span></td>
+            <td class="num metric-cell" data-val="25.06" title="17.0% English Error, +25.1 / 35 pts (71.6 / 100)"><span class="metric-raw">17.0%</span><span class="metric-pts">+25.1 pts</span></td>
+            <td class="num metric-cell" data-val="13.30" title="66.5% Speaker Acc, +13.3 / 20 pts (66.5 / 100)"><span class="metric-raw">66.5%</span><span class="metric-pts">+13.3 pts</span></td>
             <td class="num" data-val="77.42">77.4%</td>
-            <td class="num metric-cell" data-val="8.77" title="5.8x real time · +8.8 / 15 pts (58.5 / 100)"><span class="metric-raw">0.174</span><span class="metric-pts">+8.8 pts</span></td>
-            <td class="num metric-cell" data-val="10.00" title="0.0 fake words/min · +10.0 / 10 pts (100.0 / 100)"><span class="metric-raw">0.0/min</span><span class="metric-pts">+10.0 pts</span></td>
-            <td class="num metric-cell" data-val="7.00" title="Public phone CPU runtime · +7.0 / 10 pts (70.0 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+7.0 pts</span></td>
-            <td class="num metric-cell" data-val="8.20" title="1.45 GB peak RAM · +8.2 / 10 pts (82.0 / 100)"><span class="metric-raw">1.45 GB</span><span class="metric-pts">+8.2 pts</span></td>
+            <td class="num metric-cell" data-val="8.77" title="5.8x real time, +8.8 / 15 pts (58.5 / 100)"><span class="metric-raw">0.174</span><span class="metric-pts">+8.8 pts</span></td>
+            <td class="num metric-cell" data-val="10.00" title="0.0 fake words/min, +10.0 / 10 pts (100.0 / 100)"><span class="metric-raw">0.0/min</span><span class="metric-pts">+10.0 pts</span></td>
+            <td class="num metric-cell" data-val="7.00" title="Public phone CPU runtime, +7.0 / 10 pts (70.0 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+7.0 pts</span></td>
+            <td class="num metric-cell" data-val="8.20" title="1.45 GB peak RAM, +8.2 / 10 pts (82.0 / 100)"><span class="metric-raw">1.45 GB</span><span class="metric-pts">+8.2 pts</span></td>
           </tr>
           <tr>
             <td class="num rank-top" data-val="3">3</td>
@@ -701,13 +456,13 @@
             <td data-val="q8_0"><span class="code-pill">q8_0</span></td>
             <td class="num" data-val="1"><span class="pill pill-ok">Yes</span></td>
             <td class="num score-total" data-val="72.17">72.2</td>
-            <td class="num metric-cell" data-val="27.47" title="12.9% English Error · +27.5 / 35 pts (78.5 / 100)"><span class="metric-raw">12.9%</span><span class="metric-pts">+27.5 pts</span></td>
-            <td class="num metric-cell" data-val="17.00" title="85.0% Speaker Acc · +17.0 / 20 pts (85.0 / 100)"><span class="metric-raw">85.0%</span><span class="metric-pts">+17.0 pts</span></td>
+            <td class="num metric-cell" data-val="27.47" title="12.9% English Error, +27.5 / 35 pts (78.5 / 100)"><span class="metric-raw">12.9%</span><span class="metric-pts">+27.5 pts</span></td>
+            <td class="num metric-cell" data-val="17.00" title="85.0% Speaker Acc, +17.0 / 20 pts (85.0 / 100)"><span class="metric-raw">85.0%</span><span class="metric-pts">+17.0 pts</span></td>
             <td class="num" data-val="94.94">94.9%</td>
-            <td class="num metric-cell" data-val="9.88" title="7.2x real time · +9.9 / 15 pts (65.8 / 100)"><span class="metric-raw">0.139</span><span class="metric-pts">+9.9 pts</span></td>
-            <td class="num metric-cell" data-val="7.89" title="12.7 fake words/min · +7.9 / 10 pts (78.9 / 100)"><span class="metric-raw">12.7/min</span><span class="metric-pts">+7.9 pts</span></td>
-            <td class="num metric-cell" data-val="7.00" title="Public phone CPU runtime · +7.0 / 10 pts (70.0 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+7.0 pts</span></td>
-            <td class="num metric-cell" data-val="2.94" title="4.34 GB peak RAM · +2.9 / 10 pts (29.4 / 100)"><span class="metric-raw">4.34 GB</span><span class="metric-pts">+2.9 pts</span></td>
+            <td class="num metric-cell" data-val="9.88" title="7.2x real time, +9.9 / 15 pts (65.8 / 100)"><span class="metric-raw">0.139</span><span class="metric-pts">+9.9 pts</span></td>
+            <td class="num metric-cell" data-val="7.89" title="12.7 fake words/min, +7.9 / 10 pts (78.9 / 100)"><span class="metric-raw">12.7/min</span><span class="metric-pts">+7.9 pts</span></td>
+            <td class="num metric-cell" data-val="7.00" title="Public phone CPU runtime, +7.0 / 10 pts (70.0 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+7.0 pts</span></td>
+            <td class="num metric-cell" data-val="2.94" title="4.34 GB peak RAM, +2.9 / 10 pts (29.4 / 100)"><span class="metric-raw">4.34 GB</span><span class="metric-pts">+2.9 pts</span></td>
           </tr>
           <tr>
             <td class="num " data-val="4">4</td>
@@ -715,13 +470,13 @@
             <td data-val="q8_0"><span class="code-pill">q8_0</span></td>
             <td class="num" data-val="0"><span class="pill pill-muted">No</span></td>
             <td class="num score-total" data-val="71.75">71.8</td>
-            <td class="num metric-cell" data-val="24.99" title="17.2% English Error · +25.0 / 35 pts (71.4 / 100)"><span class="metric-raw">17.2%</span><span class="metric-pts">+25.0 pts</span></td>
-            <td class="num metric-cell" data-val="13.40" title="67.0% Speaker Acc · +13.4 / 20 pts (67.0 / 100)"><span class="metric-raw">67.0%</span><span class="metric-pts">+13.4 pts</span></td>
+            <td class="num metric-cell" data-val="24.99" title="17.2% English Error, +25.0 / 35 pts (71.4 / 100)"><span class="metric-raw">17.2%</span><span class="metric-pts">+25.0 pts</span></td>
+            <td class="num metric-cell" data-val="13.40" title="67.0% Speaker Acc, +13.4 / 20 pts (67.0 / 100)"><span class="metric-raw">67.0%</span><span class="metric-pts">+13.4 pts</span></td>
             <td class="num" data-val="78.11">78.1%</td>
-            <td class="num metric-cell" data-val="9.20" title="6.3x real time · +9.2 / 15 pts (61.3 / 100)"><span class="metric-raw">0.159</span><span class="metric-pts">+9.2 pts</span></td>
-            <td class="num metric-cell" data-val="8.89" title="6.7 fake words/min · +8.9 / 10 pts (88.9 / 100)"><span class="metric-raw">6.7/min</span><span class="metric-pts">+8.9 pts</span></td>
-            <td class="num metric-cell" data-val="7.00" title="Public phone CPU runtime · +7.0 / 10 pts (70.0 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+7.0 pts</span></td>
-            <td class="num metric-cell" data-val="8.26" title="1.44 GB peak RAM · +8.3 / 10 pts (82.6 / 100)"><span class="metric-raw">1.44 GB</span><span class="metric-pts">+8.3 pts</span></td>
+            <td class="num metric-cell" data-val="9.20" title="6.3x real time, +9.2 / 15 pts (61.3 / 100)"><span class="metric-raw">0.159</span><span class="metric-pts">+9.2 pts</span></td>
+            <td class="num metric-cell" data-val="8.89" title="6.7 fake words/min, +8.9 / 10 pts (88.9 / 100)"><span class="metric-raw">6.7/min</span><span class="metric-pts">+8.9 pts</span></td>
+            <td class="num metric-cell" data-val="7.00" title="Public phone CPU runtime, +7.0 / 10 pts (70.0 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+7.0 pts</span></td>
+            <td class="num metric-cell" data-val="8.26" title="1.44 GB peak RAM, +8.3 / 10 pts (82.6 / 100)"><span class="metric-raw">1.44 GB</span><span class="metric-pts">+8.3 pts</span></td>
           </tr>
           <tr>
             <td class="num " data-val="5">5</td>
@@ -729,13 +484,13 @@
             <td data-val="q8_0"><span class="code-pill">q8_0</span></td>
             <td class="num" data-val="1"><span class="pill pill-ok">Yes</span></td>
             <td class="num score-total" data-val="70.56">70.6</td>
-            <td class="num metric-cell" data-val="27.03" title="13.7% English Error · +27.0 / 35 pts (77.2 / 100)"><span class="metric-raw">13.7%</span><span class="metric-pts">+27.0 pts</span></td>
-            <td class="num metric-cell" data-val="16.94" title="84.7% Speaker Acc · +16.9 / 20 pts (84.7 / 100)"><span class="metric-raw">84.7%</span><span class="metric-pts">+16.9 pts</span></td>
+            <td class="num metric-cell" data-val="27.03" title="13.7% English Error, +27.0 / 35 pts (77.2 / 100)"><span class="metric-raw">13.7%</span><span class="metric-pts">+27.0 pts</span></td>
+            <td class="num metric-cell" data-val="16.94" title="84.7% Speaker Acc, +16.9 / 20 pts (84.7 / 100)"><span class="metric-raw">84.7%</span><span class="metric-pts">+16.9 pts</span></td>
             <td class="num" data-val="96.42">96.4%</td>
-            <td class="num metric-cell" data-val="9.26" title="6.3x real time · +9.3 / 15 pts (61.7 / 100)"><span class="metric-raw">0.158</span><span class="metric-pts">+9.3 pts</span></td>
-            <td class="num metric-cell" data-val="7.83" title="13.0 fake words/min · +7.8 / 10 pts (78.3 / 100)"><span class="metric-raw">13.0/min</span><span class="metric-pts">+7.8 pts</span></td>
-            <td class="num metric-cell" data-val="7.00" title="Public phone CPU runtime · +7.0 / 10 pts (70.0 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+7.0 pts</span></td>
-            <td class="num metric-cell" data-val="2.50" title="4.76 GB peak RAM · +2.5 / 10 pts (25.0 / 100)"><span class="metric-raw">4.76 GB</span><span class="metric-pts">+2.5 pts</span></td>
+            <td class="num metric-cell" data-val="9.26" title="6.3x real time, +9.3 / 15 pts (61.7 / 100)"><span class="metric-raw">0.158</span><span class="metric-pts">+9.3 pts</span></td>
+            <td class="num metric-cell" data-val="7.83" title="13.0 fake words/min, +7.8 / 10 pts (78.3 / 100)"><span class="metric-raw">13.0/min</span><span class="metric-pts">+7.8 pts</span></td>
+            <td class="num metric-cell" data-val="7.00" title="Public phone CPU runtime, +7.0 / 10 pts (70.0 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+7.0 pts</span></td>
+            <td class="num metric-cell" data-val="2.50" title="4.76 GB peak RAM, +2.5 / 10 pts (25.0 / 100)"><span class="metric-raw">4.76 GB</span><span class="metric-pts">+2.5 pts</span></td>
           </tr>
           <tr>
             <td class="num " data-val="6">6</td>
@@ -743,13 +498,13 @@
             <td data-val="q8_0"><span class="code-pill">q8_0</span></td>
             <td class="num" data-val="0"><span class="pill pill-muted">No</span></td>
             <td class="num score-total" data-val="62.16">62.2</td>
-            <td class="num metric-cell" data-val="24.99" title="17.2% English Error · +25.0 / 35 pts (71.4 / 100)"><span class="metric-raw">17.2%</span><span class="metric-pts">+25.0 pts</span></td>
-            <td class="num metric-cell" data-val="13.07" title="65.3% Speaker Acc · +13.1 / 20 pts (65.3 / 100)"><span class="metric-raw">65.3%</span><span class="metric-pts">+13.1 pts</span></td>
+            <td class="num metric-cell" data-val="24.99" title="17.2% English Error, +25.0 / 35 pts (71.4 / 100)"><span class="metric-raw">17.2%</span><span class="metric-pts">+25.0 pts</span></td>
+            <td class="num metric-cell" data-val="13.07" title="65.3% Speaker Acc, +13.1 / 20 pts (65.3 / 100)"><span class="metric-raw">65.3%</span><span class="metric-pts">+13.1 pts</span></td>
             <td class="num" data-val="77.27">77.3%</td>
-            <td class="num metric-cell" data-val="3.87" title="2.2x real time · +3.9 / 15 pts (25.8 / 100)"><span class="metric-raw">0.462</span><span class="metric-pts">+3.9 pts</span></td>
-            <td class="num metric-cell" data-val="8.78" title="7.3 fake words/min · +8.8 / 10 pts (87.8 / 100)"><span class="metric-raw">7.3/min</span><span class="metric-pts">+8.8 pts</span></td>
-            <td class="num metric-cell" data-val="7.00" title="Public phone CPU runtime · +7.0 / 10 pts (70.0 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+7.0 pts</span></td>
-            <td class="num metric-cell" data-val="4.46" title="3.17 GB peak RAM · +4.5 / 10 pts (44.6 / 100)"><span class="metric-raw">3.17 GB</span><span class="metric-pts">+4.5 pts</span></td>
+            <td class="num metric-cell" data-val="3.87" title="2.2x real time, +3.9 / 15 pts (25.8 / 100)"><span class="metric-raw">0.462</span><span class="metric-pts">+3.9 pts</span></td>
+            <td class="num metric-cell" data-val="8.78" title="7.3 fake words/min, +8.8 / 10 pts (87.8 / 100)"><span class="metric-raw">7.3/min</span><span class="metric-pts">+8.8 pts</span></td>
+            <td class="num metric-cell" data-val="7.00" title="Public phone CPU runtime, +7.0 / 10 pts (70.0 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+7.0 pts</span></td>
+            <td class="num metric-cell" data-val="4.46" title="3.17 GB peak RAM, +4.5 / 10 pts (44.6 / 100)"><span class="metric-raw">3.17 GB</span><span class="metric-pts">+4.5 pts</span></td>
           </tr>
           <tr>
             <td class="num " data-val="7">7</td>
@@ -757,13 +512,13 @@
             <td data-val="q8_0"><span class="code-pill">q8_0</span></td>
             <td class="num" data-val="1"><span class="pill pill-ok">Yes</span></td>
             <td class="num score-total" data-val="61.00">61.0</td>
-            <td class="num metric-cell" data-val="24.21" title="18.5% English Error · +24.2 / 35 pts (69.2 / 100)"><span class="metric-raw">18.5%</span><span class="metric-pts">+24.2 pts</span></td>
-            <td class="num metric-cell" data-val="15.74" title="78.7% Speaker Acc · +15.7 / 20 pts (78.7 / 100)"><span class="metric-raw">78.7%</span><span class="metric-pts">+15.7 pts</span></td>
+            <td class="num metric-cell" data-val="24.21" title="18.5% English Error, +24.2 / 35 pts (69.2 / 100)"><span class="metric-raw">18.5%</span><span class="metric-pts">+24.2 pts</span></td>
+            <td class="num metric-cell" data-val="15.74" title="78.7% Speaker Acc, +15.7 / 20 pts (78.7 / 100)"><span class="metric-raw">78.7%</span><span class="metric-pts">+15.7 pts</span></td>
             <td class="num" data-val="94.57">94.6%</td>
-            <td class="num metric-cell" data-val="5.48" title="3.0x real time · +5.5 / 15 pts (36.5 / 100)"><span class="metric-raw">0.335</span><span class="metric-pts">+5.5 pts</span></td>
-            <td class="num metric-cell" data-val="3.50" title="39.0 fake words/min · +3.5 / 10 pts (35.0 / 100)"><span class="metric-raw">39.0/min</span><span class="metric-pts">+3.5 pts</span></td>
-            <td class="num metric-cell" data-val="7.00" title="Public phone CPU runtime · +7.0 / 10 pts (70.0 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+7.0 pts</span></td>
-            <td class="num metric-cell" data-val="5.07" title="2.79 GB peak RAM · +5.1 / 10 pts (50.7 / 100)"><span class="metric-raw">2.79 GB</span><span class="metric-pts">+5.1 pts</span></td>
+            <td class="num metric-cell" data-val="5.48" title="3.0x real time, +5.5 / 15 pts (36.5 / 100)"><span class="metric-raw">0.335</span><span class="metric-pts">+5.5 pts</span></td>
+            <td class="num metric-cell" data-val="3.50" title="39.0 fake words/min, +3.5 / 10 pts (35.0 / 100)"><span class="metric-raw">39.0/min</span><span class="metric-pts">+3.5 pts</span></td>
+            <td class="num metric-cell" data-val="7.00" title="Public phone CPU runtime, +7.0 / 10 pts (70.0 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+7.0 pts</span></td>
+            <td class="num metric-cell" data-val="5.07" title="2.79 GB peak RAM, +5.1 / 10 pts (50.7 / 100)"><span class="metric-raw">2.79 GB</span><span class="metric-pts">+5.1 pts</span></td>
           </tr>
           <tr>
             <td class="num " data-val="8">8</td>
@@ -771,13 +526,13 @@
             <td data-val="q4_k"><span class="code-pill">q4_k</span></td>
             <td class="num" data-val="0"><span class="pill pill-muted">No</span></td>
             <td class="num score-total" data-val="59.52">59.5</td>
-            <td class="num metric-cell" data-val="21.67" title="22.8% English Error · +21.7 / 35 pts (61.9 / 100)"><span class="metric-raw">22.8%</span><span class="metric-pts">+21.7 pts</span></td>
-            <td class="num metric-cell" data-val="12.25" title="61.2% Speaker Acc · +12.2 / 20 pts (61.2 / 100)"><span class="metric-raw">61.2%</span><span class="metric-pts">+12.2 pts</span></td>
+            <td class="num metric-cell" data-val="21.67" title="22.8% English Error, +21.7 / 35 pts (61.9 / 100)"><span class="metric-raw">22.8%</span><span class="metric-pts">+21.7 pts</span></td>
+            <td class="num metric-cell" data-val="12.25" title="61.2% Speaker Acc, +12.2 / 20 pts (61.2 / 100)"><span class="metric-raw">61.2%</span><span class="metric-pts">+12.2 pts</span></td>
             <td class="num" data-val="76.61">76.6%</td>
-            <td class="num metric-cell" data-val="4.71" title="2.6x real time · +4.7 / 15 pts (31.4 / 100)"><span class="metric-raw">0.390</span><span class="metric-pts">+4.7 pts</span></td>
-            <td class="num metric-cell" data-val="7.56" title="14.7 fake words/min · +7.6 / 10 pts (75.6 / 100)"><span class="metric-raw">14.7/min</span><span class="metric-pts">+7.6 pts</span></td>
-            <td class="num metric-cell" data-val="7.00" title="Public phone CPU runtime · +7.0 / 10 pts (70.0 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+7.0 pts</span></td>
-            <td class="num metric-cell" data-val="6.34" title="2.14 GB peak RAM · +6.3 / 10 pts (63.4 / 100)"><span class="metric-raw">2.14 GB</span><span class="metric-pts">+6.3 pts</span></td>
+            <td class="num metric-cell" data-val="4.71" title="2.6x real time, +4.7 / 15 pts (31.4 / 100)"><span class="metric-raw">0.390</span><span class="metric-pts">+4.7 pts</span></td>
+            <td class="num metric-cell" data-val="7.56" title="14.7 fake words/min, +7.6 / 10 pts (75.6 / 100)"><span class="metric-raw">14.7/min</span><span class="metric-pts">+7.6 pts</span></td>
+            <td class="num metric-cell" data-val="7.00" title="Public phone CPU runtime, +7.0 / 10 pts (70.0 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+7.0 pts</span></td>
+            <td class="num metric-cell" data-val="6.34" title="2.14 GB peak RAM, +6.3 / 10 pts (63.4 / 100)"><span class="metric-raw">2.14 GB</span><span class="metric-pts">+6.3 pts</span></td>
           </tr>
           <tr>
             <td class="num " data-val="9">9</td>
@@ -785,13 +540,13 @@
             <td data-val="q8_0"><span class="code-pill">q8_0</span></td>
             <td class="num" data-val="0"><span class="pill pill-muted">No</span></td>
             <td class="num score-total" data-val="59.49">59.5</td>
-            <td class="num metric-cell" data-val="24.88" title="17.3% English Error · +24.9 / 35 pts (71.1 / 100)"><span class="metric-raw">17.3%</span><span class="metric-pts">+24.9 pts</span></td>
-            <td class="num metric-cell" data-val="13.40" title="67.0% Speaker Acc · +13.4 / 20 pts (67.0 / 100)"><span class="metric-raw">67.0%</span><span class="metric-pts">+13.4 pts</span></td>
+            <td class="num metric-cell" data-val="24.88" title="17.3% English Error, +24.9 / 35 pts (71.1 / 100)"><span class="metric-raw">17.3%</span><span class="metric-pts">+24.9 pts</span></td>
+            <td class="num metric-cell" data-val="13.40" title="67.0% Speaker Acc, +13.4 / 20 pts (67.0 / 100)"><span class="metric-raw">67.0%</span><span class="metric-pts">+13.4 pts</span></td>
             <td class="num" data-val="78.46">78.5%</td>
-            <td class="num metric-cell" data-val="3.91" title="2.2x real time · +3.9 / 15 pts (26.1 / 100)"><span class="metric-raw">0.458</span><span class="metric-pts">+3.9 pts</span></td>
-            <td class="num metric-cell" data-val="5.89" title="24.7 fake words/min · +5.9 / 10 pts (58.9 / 100)"><span class="metric-raw">24.7/min</span><span class="metric-pts">+5.9 pts</span></td>
-            <td class="num metric-cell" data-val="7.00" title="Public phone CPU runtime · +7.0 / 10 pts (70.0 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+7.0 pts</span></td>
-            <td class="num metric-cell" data-val="4.42" title="3.19 GB peak RAM · +4.4 / 10 pts (44.1 / 100)"><span class="metric-raw">3.19 GB</span><span class="metric-pts">+4.4 pts</span></td>
+            <td class="num metric-cell" data-val="3.91" title="2.2x real time, +3.9 / 15 pts (26.1 / 100)"><span class="metric-raw">0.458</span><span class="metric-pts">+3.9 pts</span></td>
+            <td class="num metric-cell" data-val="5.89" title="24.7 fake words/min, +5.9 / 10 pts (58.9 / 100)"><span class="metric-raw">24.7/min</span><span class="metric-pts">+5.9 pts</span></td>
+            <td class="num metric-cell" data-val="7.00" title="Public phone CPU runtime, +7.0 / 10 pts (70.0 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+7.0 pts</span></td>
+            <td class="num metric-cell" data-val="4.42" title="3.19 GB peak RAM, +4.4 / 10 pts (44.1 / 100)"><span class="metric-raw">3.19 GB</span><span class="metric-pts">+4.4 pts</span></td>
           </tr>
           <tr>
             <td class="num " data-val="10">10</td>
@@ -799,13 +554,13 @@
             <td data-val="q5_0"><span class="code-pill">q5_0</span></td>
             <td class="num" data-val="1"><span class="pill pill-ok">Yes</span></td>
             <td class="num score-total" data-val="59.44">59.4</td>
-            <td class="num metric-cell" data-val="23.22" title="20.2% English Error · +23.2 / 35 pts (66.3 / 100)"><span class="metric-raw">20.2%</span><span class="metric-pts">+23.2 pts</span></td>
-            <td class="num metric-cell" data-val="12.90" title="64.5% Speaker Acc · +12.9 / 20 pts (64.5 / 100)"><span class="metric-raw">64.5%</span><span class="metric-pts">+12.9 pts</span></td>
+            <td class="num metric-cell" data-val="23.22" title="20.2% English Error, +23.2 / 35 pts (66.3 / 100)"><span class="metric-raw">20.2%</span><span class="metric-pts">+23.2 pts</span></td>
+            <td class="num metric-cell" data-val="12.90" title="64.5% Speaker Acc, +12.9 / 20 pts (64.5 / 100)"><span class="metric-raw">64.5%</span><span class="metric-pts">+12.9 pts</span></td>
             <td class="num" data-val="78.23">78.2%</td>
-            <td class="num metric-cell" data-val="0.93" title="1.2x real time · +0.9 / 15 pts (6.2 / 100)"><span class="metric-raw">0.830</span><span class="metric-pts">+0.9 pts</span></td>
-            <td class="num metric-cell" data-val="5.39" title="27.7 fake words/min · +5.4 / 10 pts (53.9 / 100)"><span class="metric-raw">27.7/min</span><span class="metric-pts">+5.4 pts</span></td>
-            <td class="num metric-cell" data-val="7.00" title="Public phone CPU runtime · +7.0 / 10 pts (70.0 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+7.0 pts</span></td>
-            <td class="num metric-cell" data-val="10.00" title="0.77 GB peak RAM · +10.0 / 10 pts (100.0 / 100)"><span class="metric-raw">0.77 GB</span><span class="metric-pts">+10.0 pts</span></td>
+            <td class="num metric-cell" data-val="0.93" title="1.2x real time, +0.9 / 15 pts (6.2 / 100)"><span class="metric-raw">0.830</span><span class="metric-pts">+0.9 pts</span></td>
+            <td class="num metric-cell" data-val="5.39" title="27.7 fake words/min, +5.4 / 10 pts (53.9 / 100)"><span class="metric-raw">27.7/min</span><span class="metric-pts">+5.4 pts</span></td>
+            <td class="num metric-cell" data-val="7.00" title="Public phone CPU runtime, +7.0 / 10 pts (70.0 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+7.0 pts</span></td>
+            <td class="num metric-cell" data-val="10.00" title="0.77 GB peak RAM, +10.0 / 10 pts (100.0 / 100)"><span class="metric-raw">0.77 GB</span><span class="metric-pts">+10.0 pts</span></td>
           </tr>
           <tr>
             <td class="num " data-val="11">11</td>
@@ -813,13 +568,13 @@
             <td data-val="q8_0"><span class="code-pill">q8_0</span></td>
             <td class="num" data-val="0"><span class="pill pill-muted">No</span></td>
             <td class="num score-total" data-val="58.96">59.0</td>
-            <td class="num metric-cell" data-val="23.09" title="20.4% English Error · +23.1 / 35 pts (66.0 / 100)"><span class="metric-raw">20.4%</span><span class="metric-pts">+23.1 pts</span></td>
-            <td class="num metric-cell" data-val="12.37" title="61.9% Speaker Acc · +12.4 / 20 pts (61.9 / 100)"><span class="metric-raw">61.9%</span><span class="metric-pts">+12.4 pts</span></td>
+            <td class="num metric-cell" data-val="23.09" title="20.4% English Error, +23.1 / 35 pts (66.0 / 100)"><span class="metric-raw">20.4%</span><span class="metric-pts">+23.1 pts</span></td>
+            <td class="num metric-cell" data-val="12.37" title="61.9% Speaker Acc, +12.4 / 20 pts (61.9 / 100)"><span class="metric-raw">61.9%</span><span class="metric-pts">+12.4 pts</span></td>
             <td class="num" data-val="75.69">75.7%</td>
-            <td class="num metric-cell" data-val="3.86" title="2.2x real time · +3.9 / 15 pts (25.7 / 100)"><span class="metric-raw">0.463</span><span class="metric-pts">+3.9 pts</span></td>
-            <td class="num metric-cell" data-val="8.22" title="10.7 fake words/min · +8.2 / 10 pts (82.2 / 100)"><span class="metric-raw">10.7/min</span><span class="metric-pts">+8.2 pts</span></td>
-            <td class="num metric-cell" data-val="7.00" title="Public phone CPU runtime · +7.0 / 10 pts (70.0 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+7.0 pts</span></td>
-            <td class="num metric-cell" data-val="4.43" title="3.19 GB peak RAM · +4.4 / 10 pts (44.3 / 100)"><span class="metric-raw">3.19 GB</span><span class="metric-pts">+4.4 pts</span></td>
+            <td class="num metric-cell" data-val="3.86" title="2.2x real time, +3.9 / 15 pts (25.7 / 100)"><span class="metric-raw">0.463</span><span class="metric-pts">+3.9 pts</span></td>
+            <td class="num metric-cell" data-val="8.22" title="10.7 fake words/min, +8.2 / 10 pts (82.2 / 100)"><span class="metric-raw">10.7/min</span><span class="metric-pts">+8.2 pts</span></td>
+            <td class="num metric-cell" data-val="7.00" title="Public phone CPU runtime, +7.0 / 10 pts (70.0 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+7.0 pts</span></td>
+            <td class="num metric-cell" data-val="4.43" title="3.19 GB peak RAM, +4.4 / 10 pts (44.3 / 100)"><span class="metric-raw">3.19 GB</span><span class="metric-pts">+4.4 pts</span></td>
           </tr>
           <tr>
             <td class="num " data-val="12">12</td>
@@ -827,13 +582,13 @@
             <td data-val="q8_0"><span class="code-pill">q8_0</span></td>
             <td class="num" data-val="0"><span class="pill pill-muted">No</span></td>
             <td class="num score-total" data-val="58.75">58.8</td>
-            <td class="num metric-cell" data-val="23.27" title="20.1% English Error · +23.3 / 35 pts (66.5 / 100)"><span class="metric-raw">20.1%</span><span class="metric-pts">+23.3 pts</span></td>
-            <td class="num metric-cell" data-val="12.33" title="61.7% Speaker Acc · +12.3 / 20 pts (61.7 / 100)"><span class="metric-raw">61.7%</span><span class="metric-pts">+12.3 pts</span></td>
+            <td class="num metric-cell" data-val="23.27" title="20.1% English Error, +23.3 / 35 pts (66.5 / 100)"><span class="metric-raw">20.1%</span><span class="metric-pts">+23.3 pts</span></td>
+            <td class="num metric-cell" data-val="12.33" title="61.7% Speaker Acc, +12.3 / 20 pts (61.7 / 100)"><span class="metric-raw">61.7%</span><span class="metric-pts">+12.3 pts</span></td>
             <td class="num" data-val="75.22">75.2%</td>
-            <td class="num metric-cell" data-val="4.17" title="2.3x real time · +4.2 / 15 pts (27.8 / 100)"><span class="metric-raw">0.435</span><span class="metric-pts">+4.2 pts</span></td>
-            <td class="num metric-cell" data-val="7.56" title="14.7 fake words/min · +7.6 / 10 pts (75.6 / 100)"><span class="metric-raw">14.7/min</span><span class="metric-pts">+7.6 pts</span></td>
-            <td class="num metric-cell" data-val="7.00" title="Public phone CPU runtime · +7.0 / 10 pts (70.0 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+7.0 pts</span></td>
-            <td class="num metric-cell" data-val="4.42" title="3.19 GB peak RAM · +4.4 / 10 pts (44.2 / 100)"><span class="metric-raw">3.19 GB</span><span class="metric-pts">+4.4 pts</span></td>
+            <td class="num metric-cell" data-val="4.17" title="2.3x real time, +4.2 / 15 pts (27.8 / 100)"><span class="metric-raw">0.435</span><span class="metric-pts">+4.2 pts</span></td>
+            <td class="num metric-cell" data-val="7.56" title="14.7 fake words/min, +7.6 / 10 pts (75.6 / 100)"><span class="metric-raw">14.7/min</span><span class="metric-pts">+7.6 pts</span></td>
+            <td class="num metric-cell" data-val="7.00" title="Public phone CPU runtime, +7.0 / 10 pts (70.0 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+7.0 pts</span></td>
+            <td class="num metric-cell" data-val="4.42" title="3.19 GB peak RAM, +4.4 / 10 pts (44.2 / 100)"><span class="metric-raw">3.19 GB</span><span class="metric-pts">+4.4 pts</span></td>
           </tr>
           <tr>
             <td class="num " data-val="13">13</td>
@@ -841,13 +596,13 @@
             <td data-val="q4_k"><span class="code-pill">q4_k</span></td>
             <td class="num" data-val="0"><span class="pill pill-muted">No</span></td>
             <td class="num score-total" data-val="57.76">57.8</td>
-            <td class="num metric-cell" data-val="25.44" title="16.4% English Error · +25.4 / 35 pts (72.7 / 100)"><span class="metric-raw">16.4%</span><span class="metric-pts">+25.4 pts</span></td>
-            <td class="num metric-cell" data-val="13.10" title="65.5% Speaker Acc · +13.1 / 20 pts (65.5 / 100)"><span class="metric-raw">65.5%</span><span class="metric-pts">+13.1 pts</span></td>
+            <td class="num metric-cell" data-val="25.44" title="16.4% English Error, +25.4 / 35 pts (72.7 / 100)"><span class="metric-raw">16.4%</span><span class="metric-pts">+25.4 pts</span></td>
+            <td class="num metric-cell" data-val="13.10" title="65.5% Speaker Acc, +13.1 / 20 pts (65.5 / 100)"><span class="metric-raw">65.5%</span><span class="metric-pts">+13.1 pts</span></td>
             <td class="num" data-val="77.45">77.5%</td>
-            <td class="num metric-cell" data-val="0.00" title="0.9x real time · +0.0 / 15 pts (0.0 / 100)"><span class="metric-raw">1.073</span><span class="metric-pts pts-zero">+0.0 pts</span></td>
-            <td class="num metric-cell" data-val="9.33" title="4.0 fake words/min · +9.3 / 10 pts (93.3 / 100)"><span class="metric-raw">4.0/min</span><span class="metric-pts">+9.3 pts</span></td>
-            <td class="num metric-cell" data-val="7.00" title="Public phone CPU runtime · +7.0 / 10 pts (70.0 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+7.0 pts</span></td>
-            <td class="num metric-cell" data-val="2.89" title="4.38 GB peak RAM · +2.9 / 10 pts (28.9 / 100)"><span class="metric-raw">4.38 GB</span><span class="metric-pts">+2.9 pts</span></td>
+            <td class="num metric-cell" data-val="0.00" title="0.9x real time, +0.0 / 15 pts (0.0 / 100)"><span class="metric-raw">1.073</span><span class="metric-pts pts-zero">+0.0 pts</span></td>
+            <td class="num metric-cell" data-val="9.33" title="4.0 fake words/min, +9.3 / 10 pts (93.3 / 100)"><span class="metric-raw">4.0/min</span><span class="metric-pts">+9.3 pts</span></td>
+            <td class="num metric-cell" data-val="7.00" title="Public phone CPU runtime, +7.0 / 10 pts (70.0 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+7.0 pts</span></td>
+            <td class="num metric-cell" data-val="2.89" title="4.38 GB peak RAM, +2.9 / 10 pts (28.9 / 100)"><span class="metric-raw">4.38 GB</span><span class="metric-pts">+2.9 pts</span></td>
           </tr>
           <tr>
             <td class="num " data-val="14">14</td>
@@ -855,13 +610,13 @@
             <td data-val="q4_k"><span class="code-pill">q4_k</span></td>
             <td class="num" data-val="0"><span class="pill pill-muted">No</span></td>
             <td class="num score-total" data-val="56.83">56.8</td>
-            <td class="num metric-cell" data-val="25.73" title="15.9% English Error · +25.7 / 35 pts (73.5 / 100)"><span class="metric-raw">15.9%</span><span class="metric-pts">+25.7 pts</span></td>
-            <td class="num metric-cell" data-val="13.48" title="67.4% Speaker Acc · +13.5 / 20 pts (67.4 / 100)"><span class="metric-raw">67.4%</span><span class="metric-pts">+13.5 pts</span></td>
+            <td class="num metric-cell" data-val="25.73" title="15.9% English Error, +25.7 / 35 pts (73.5 / 100)"><span class="metric-raw">15.9%</span><span class="metric-pts">+25.7 pts</span></td>
+            <td class="num metric-cell" data-val="13.48" title="67.4% Speaker Acc, +13.5 / 20 pts (67.4 / 100)"><span class="metric-raw">67.4%</span><span class="metric-pts">+13.5 pts</span></td>
             <td class="num" data-val="77.79">77.8%</td>
-            <td class="num metric-cell" data-val="0.00" title="0.9x real time · +0.0 / 15 pts (0.0 / 100)"><span class="metric-raw">1.067</span><span class="metric-pts pts-zero">+0.0 pts</span></td>
-            <td class="num metric-cell" data-val="8.17" title="11.0 fake words/min · +8.2 / 10 pts (81.7 / 100)"><span class="metric-raw">11.0/min</span><span class="metric-pts">+8.2 pts</span></td>
-            <td class="num metric-cell" data-val="7.00" title="Public phone CPU runtime · +7.0 / 10 pts (70.0 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+7.0 pts</span></td>
-            <td class="num metric-cell" data-val="2.46" title="4.80 GB peak RAM · +2.5 / 10 pts (24.6 / 100)"><span class="metric-raw">4.80 GB</span><span class="metric-pts">+2.5 pts</span></td>
+            <td class="num metric-cell" data-val="0.00" title="0.9x real time, +0.0 / 15 pts (0.0 / 100)"><span class="metric-raw">1.067</span><span class="metric-pts pts-zero">+0.0 pts</span></td>
+            <td class="num metric-cell" data-val="8.17" title="11.0 fake words/min, +8.2 / 10 pts (81.7 / 100)"><span class="metric-raw">11.0/min</span><span class="metric-pts">+8.2 pts</span></td>
+            <td class="num metric-cell" data-val="7.00" title="Public phone CPU runtime, +7.0 / 10 pts (70.0 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+7.0 pts</span></td>
+            <td class="num metric-cell" data-val="2.46" title="4.80 GB peak RAM, +2.5 / 10 pts (24.6 / 100)"><span class="metric-raw">4.80 GB</span><span class="metric-pts">+2.5 pts</span></td>
           </tr>
           <tr>
             <td class="num " data-val="15">15</td>
@@ -869,13 +624,13 @@
             <td data-val="q8_0"><span class="code-pill">q8_0</span></td>
             <td class="num" data-val="0"><span class="pill pill-muted">No</span></td>
             <td class="num score-total" data-val="51.12">51.1</td>
-            <td class="num metric-cell" data-val="22.40" title="21.6% English Error · +22.4 / 35 pts (64.0 / 100)"><span class="metric-raw">21.6%</span><span class="metric-pts">+22.4 pts</span></td>
-            <td class="num metric-cell" data-val="13.32" title="66.6% Speaker Acc · +13.3 / 20 pts (66.6 / 100)"><span class="metric-raw">66.6%</span><span class="metric-pts">+13.3 pts</span></td>
+            <td class="num metric-cell" data-val="22.40" title="21.6% English Error, +22.4 / 35 pts (64.0 / 100)"><span class="metric-raw">21.6%</span><span class="metric-pts">+22.4 pts</span></td>
+            <td class="num metric-cell" data-val="13.32" title="66.6% Speaker Acc, +13.3 / 20 pts (66.6 / 100)"><span class="metric-raw">66.6%</span><span class="metric-pts">+13.3 pts</span></td>
             <td class="num" data-val="80.50">80.5%</td>
-            <td class="num metric-cell" data-val="4.02" title="2.2x real time · +4.0 / 15 pts (26.8 / 100)"><span class="metric-raw">0.448</span><span class="metric-pts">+4.0 pts</span></td>
-            <td class="num metric-cell" data-val="0.00" title="67.0 fake words/min · +0.0 / 10 pts (0.0 / 100)"><span class="metric-raw">67.0/min</span><span class="metric-pts pts-zero">+0.0 pts</span></td>
-            <td class="num metric-cell" data-val="7.00" title="Public phone CPU runtime · +7.0 / 10 pts (70.0 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+7.0 pts</span></td>
-            <td class="num metric-cell" data-val="4.38" title="3.22 GB peak RAM · +4.4 / 10 pts (43.8 / 100)"><span class="metric-raw">3.22 GB</span><span class="metric-pts">+4.4 pts</span></td>
+            <td class="num metric-cell" data-val="4.02" title="2.2x real time, +4.0 / 15 pts (26.8 / 100)"><span class="metric-raw">0.448</span><span class="metric-pts">+4.0 pts</span></td>
+            <td class="num metric-cell" data-val="0.00" title="67.0 fake words/min, +0.0 / 10 pts (0.0 / 100)"><span class="metric-raw">67.0/min</span><span class="metric-pts pts-zero">+0.0 pts</span></td>
+            <td class="num metric-cell" data-val="7.00" title="Public phone CPU runtime, +7.0 / 10 pts (70.0 / 100)"><span class="metric-raw">CPU</span><span class="metric-pts">+7.0 pts</span></td>
+            <td class="num metric-cell" data-val="4.38" title="3.22 GB peak RAM, +4.4 / 10 pts (43.8 / 100)"><span class="metric-raw">3.22 GB</span><span class="metric-pts">+4.4 pts</span></td>
           </tr>
               </tbody>
             </table>
@@ -887,19 +642,19 @@
         <div class="table-card">
           <div class="table-caption">Word Error Rate averaged across scenes for each language and averaged across all four languages for each acoustic scene. Lower is better.</div>
           <div class="table-scroll">
-            <table class="bench-table">
+            <table class="bench-table" data-sortable="true">
               <thead>
                 <tr>
-                  <th>Model</th>
-                  <th>Precision</th>
-                  <th class="num" title="English Word Error Rate across cafe, pocket, and home">English</th>
-                  <th class="num" title="Danish Word Error Rate across cafe, pocket, and home">Danish</th>
-                  <th class="num" title="Swedish Word Error Rate across cafe, pocket, and home">Swedish</th>
-                  <th class="num" title="Norwegian Bokmal Word Error Rate across cafe, pocket, and home">Norwegian</th>
-                  <th class="num" title="4-language Word Error Rate in loud cafe chatter">Cafe</th>
-                  <th class="num" title="4-language Word Error Rate in muffled pocket audio">Pocket</th>
-                  <th class="num" title="4-language Word Error Rate in home kitchen and living room noise">Home</th>
-                  <th class="num" title="Equal-weighted average Word Error Rate across all 4 languages">4-Lang Average</th>
+                  <th class="sortable" data-col="0" data-default-dir="asc">Model</th>
+                  <th class="sortable" data-col="1" data-default-dir="asc">Precision</th>
+                  <th class="num sortable" title="English Word Error Rate across cafe, pocket, and home" data-col="2" data-default-dir="asc">English</th>
+                  <th class="num sortable" title="Danish Word Error Rate across cafe, pocket, and home" data-col="3" data-default-dir="asc">Danish</th>
+                  <th class="num sortable" title="Swedish Word Error Rate across cafe, pocket, and home" data-col="4" data-default-dir="asc">Swedish</th>
+                  <th class="num sortable" title="Norwegian Bokmal Word Error Rate across cafe, pocket, and home" data-col="5" data-default-dir="asc">Norwegian</th>
+                  <th class="num sortable" title="4-language Word Error Rate in loud cafe chatter" data-col="6" data-default-dir="asc">Cafe</th>
+                  <th class="num sortable" title="4-language Word Error Rate in muffled pocket audio" data-col="7" data-default-dir="asc">Pocket</th>
+                  <th class="num sortable" title="4-language Word Error Rate in home kitchen and living room noise" data-col="8" data-default-dir="asc">Home</th>
+                  <th class="num sortable" title="Equal-weighted average Word Error Rate across all 4 languages" data-col="9" data-default-dir="asc">4-Lang Average</th>
                 </tr>
               </thead>
               <tbody>
@@ -1093,16 +848,16 @@
         <div class="table-card">
           <div class="table-caption">Invented words per minute produced during 30-second background noise clips with zero speech. Because nobody is speaking, every single word output here is a hallucination. Lower is better.</div>
           <div class="table-scroll">
-            <table class="bench-table">
+            <table class="bench-table" data-sortable="true">
               <thead>
                 <tr>
-                  <th>Model</th>
-                  <th class="num">Langs</th>
-                  <th class="num" title="Invented words per minute on pure cafeteria and restaurant noise">Cafe words/min</th>
-                  <th class="num" title="Invented words per minute on muffled square and station noise">Pocket words/min</th>
-                  <th class="num" title="Invented words per minute on pure kitchen and living room noise">Home words/min</th>
-                  <th class="num" title="Average invented words per minute on English noise clips">English words/min</th>
-                  <th class="num" title="Average invented words per minute across the languages this model supports">Supported Average</th>
+                  <th class="sortable" data-col="0" data-default-dir="asc">Model</th>
+                  <th class="num sortable" data-col="1" data-default-dir="desc">Langs</th>
+                  <th class="num sortable" title="Invented words per minute on pure cafeteria and restaurant noise" data-col="2" data-default-dir="asc">Cafe words/min</th>
+                  <th class="num sortable" title="Invented words per minute on muffled square and station noise" data-col="3" data-default-dir="asc">Pocket words/min</th>
+                  <th class="num sortable" title="Invented words per minute on pure kitchen and living room noise" data-col="4" data-default-dir="asc">Home words/min</th>
+                  <th class="num sortable" title="Average invented words per minute on English noise clips" data-col="5" data-default-dir="asc">English words/min</th>
+                  <th class="num sortable" title="Average invented words per minute across the languages this model supports" data-col="6" data-default-dir="asc">Supported Average</th>
                 </tr>
               </thead>
               <tbody>
@@ -1251,15 +1006,15 @@
         <div class="table-card">
           <div class="table-caption">Check that our desktop PC test matches running the exact same model on the Android phone over public cafe English track A. Seven models are bit-identical and 14 of 15 match within 0.60 percentage points.</div>
           <div class="table-scroll">
-            <table class="bench-table">
+            <table class="bench-table" data-sortable="true">
               <thead>
                 <tr>
-                  <th>Model</th>
-                  <th class="num">Phone Error %</th>
-                  <th class="num">PC Error %</th>
-                  <th class="num" title="Phone Error % minus PC Error %">Difference</th>
-                  <th class="num">Phone Speaker %</th>
-                  <th class="num">PC Speaker %</th>
+                  <th class="sortable" data-col="0" data-default-dir="asc">Model</th>
+                  <th class="num sortable" data-col="1" data-default-dir="asc">Phone Error %</th>
+                  <th class="num sortable" data-col="2" data-default-dir="asc">PC Error %</th>
+                  <th class="num sortable" title="Phone Error % minus PC Error %" data-col="3" data-default-dir="asc">Difference</th>
+                  <th class="num sortable" data-col="4" data-default-dir="desc">Phone Speaker %</th>
+                  <th class="num sortable" data-col="5" data-default-dir="desc">PC Speaker %</th>
                 </tr>
               </thead>
               <tbody>
@@ -1427,6 +1182,7 @@
           </div>
         </div>
       </div>
+    
     </div>
   </section>
 
@@ -1441,12 +1197,12 @@
         <article class="method-card">
           <h3>Category score weights</h3>
           <div class="weight-bar" aria-hidden="true">
-            <div style="width:35%;background:#0d9488"></div>
-            <div style="width:20%;background:#2563eb"></div>
-            <div style="width:15%;background:#6d28d9"></div>
-            <div style="width:10%;background:#d97706"></div>
-            <div style="width:10%;background:#0f766e"></div>
-            <div style="width:10%;background:#475569"></div>
+            <div style="width:35%;background:#824b00"></div>
+            <div style="width:20%;background:#3b7a57"></div>
+            <div style="width:15%;background:#64748b"></div>
+            <div style="width:10%;background:#b45309"></div>
+            <div style="width:10%;background:#2f6f8f"></div>
+            <div style="width:10%;background:#4a5662"></div>
           </div>
           <ul>
             <li>Accuracy 35%: per-language capped word error from 0% to 60%</li>
@@ -1485,7 +1241,7 @@
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-brand">
-      <img src="../assets/icon-192.png" width="28" height="28" alt="">
+      <img src="../assets/icon-192.png" width="32" height="32" alt="">
       <div>
         <strong>Auto Record Moments</strong>
         <span>Made in Sweden by Morten Fjord Christensen</span>
@@ -1497,45 +1253,180 @@
       <a href="index.html">Benchmark</a>
       <a href="../privacy.html">Privacy policy</a>
       <a href="../terms.html">Terms of service</a>
+      <a href="../account-deletion.html">Account deletion</a>
       <a href="https://huggingface.co/spaces/mortenfc/phone-asr-bench" target="_blank" rel="noopener">Hugging Face Space</a>
       <a href="https://huggingface.co/datasets/mortenfc/phone-asr-bench" target="_blank" rel="noopener">Hugging Face dataset</a>
     </div>
   </div>
 </footer>
 
+<script src="../site.js" defer></script>
 <script>
 (() => {
   const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
-  tabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      tabs.forEach(t => {
-        const on = t === tab;
-        t.setAttribute('aria-selected', on ? 'true' : 'false');
-        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+  const searchInput = document.getElementById('bench-search');
+  const filter4lBtn = document.getElementById('filter-4l-only');
+  const chartCard = document.getElementById('bench-chart-card');
+  const chartContainer = document.getElementById('stacked-chart');
+  const chartTitle = document.getElementById('chart-title');
+  const podiumEl = document.getElementById('bench-podium');
+
+  let only4l = false;
+
+  const PODIUMS = {
+    'panel-4l': [
+      { rank: '1st Place', gold: true, score: '68.4', name: 'mortenfc/cohere-transcribe-2-nordic', url: 'https://huggingface.co/mortenfc/cohere-transcribe-2-nordic', chips: [['18.5% error', 'accent'], ['80.0% speaker', 'signal'], ['0.0/min Nordic noise', ''], ['6.3x real time', '']] },
+      { rank: '2nd Place', gold: false, score: '66.8', name: 'mortenfc/rumble-2-flash-farfield', url: 'https://huggingface.co/mortenfc/rumble-2-flash-farfield', chips: [['23.1% error', ''], ['62.4% speaker', ''], ['1.45 GB RAM', 'signal'], ['5.8x real time', '']] },
+      { rank: '3rd Place', gold: false, score: '66.8', name: 'Reson8/Rumble-2-Flash', url: 'https://huggingface.co/Reson8/Rumble-2-Flash', chips: [['23.5% error', ''], ['62.0% speaker', ''], ['1.44 GB RAM', 'signal'], ['6.3x real time', '']] }
+    ],
+    'panel-en': [
+      { rank: '1st Place EN', gold: true, score: '74.7', name: 'CohereLabs/cohere-transcribe-2.0-nano', url: 'https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano', chips: [['15.4% EN error', 'accent'], ['83.6% speaker', 'signal'], ['24.2x real time', ''], ['1.00 GB RAM', '']] },
+      { rank: '2nd Place EN', gold: false, score: '72.3', name: 'mortenfc/rumble-2-flash-farfield', url: 'https://huggingface.co/mortenfc/rumble-2-flash-farfield', chips: [['17.0% EN error', ''], ['0.0/min EN noise', 'signal'], ['1.45 GB RAM', ''], ['5.8x real time', '']] },
+      { rank: '3rd Place EN', gold: false, score: '72.2', name: 'CohereLabs/cohere-transcribe-2.0', url: 'https://huggingface.co/CohereLabs/cohere-transcribe-2.0', chips: [['12.9% EN error', 'accent'], ['85.0% speaker', 'signal'], ['7.2x real time', ''], ['4.34 GB RAM', '']] }
+    ]
+  };
+
+  const SEG_COLORS = ['#824b00', '#3b7a57', '#64748b', '#b45309', '#2f6f8f', '#4a5662'];
+  const SEG_NAMES = ['Accuracy', 'Speaker', 'Speed', 'No Fake Words', 'Android', 'Memory'];
+  const SEG_COLS = [5, 6, 8, 9, 10, 11];
+
+  function renderPodium(panelId) {
+    const data = PODIUMS[panelId] || PODIUMS['panel-4l'];
+    podiumEl.innerHTML = data.map(item => `
+      <article class="podium-card${item.gold ? ' is-first' : ''}">
+        <div class="podium-top">
+          <span class="rank-pill${item.gold ? ' gold' : ''}">${item.rank}</span>
+          <span class="podium-score">${item.score}</span>
+        </div>
+        <div class="podium-model"><a href="${item.url}" target="_blank" rel="noopener">${item.name}</a></div>
+        <div class="podium-metrics">${item.chips.map(c => `<span class="micro-chip${c[1] ? ' ' + c[1] : ''}">${c[0]}</span>`).join('')}</div>
+      </article>
+    `).join('');
+  }
+
+  function renderChart(panelId) {
+    if (panelId !== 'panel-4l' && panelId !== 'panel-en') {
+      chartCard.hidden = true;
+      return;
+    }
+    chartCard.hidden = false;
+    chartTitle.textContent = panelId === 'panel-en'
+      ? 'English-Only Weighted Score Breakdown out of 100'
+      : '4-Language Weighted Score Breakdown out of 100';
+    const panel = document.getElementById(panelId);
+    const rows = Array.from(panel.querySelectorAll('tbody tr')).filter(r => !r.hidden);
+    chartContainer.innerHTML = rows.map(row => {
+      const name = row.cells[1].textContent.trim();
+      const total = Number(row.cells[4].dataset.val || row.cells[4].textContent);
+      const segs = SEG_COLS.map((col, idx) => {
+        const pts = Number(row.cells[col].dataset.val || 0);
+        return `<div class="stacked-seg" style="width:${Math.max(0, pts).toFixed(2)}%;background:${SEG_COLORS[idx]}" title="${SEG_NAMES[idx]}: +${pts.toFixed(1)} pts"></div>`;
+      }).join('');
+      return `<div class="stacked-row"><span class="stacked-label" title="${name}">${name}</span><div class="stacked-track">${segs}</div><span class="stacked-val">${total.toFixed(1)}</span></div>`;
+    }).join('');
+  }
+
+  function getActivePanelId() {
+    const activeTab = tabs.find(t => t.getAttribute('aria-selected') === 'true');
+    return activeTab ? activeTab.getAttribute('aria-controls') : 'panel-4l';
+  }
+
+  function applyFilters() {
+    const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+    const partialModels = new Set();
+    document.querySelectorAll('#panel-4l tbody tr.row-partial').forEach(r => {
+      partialModels.add(r.cells[1].textContent.trim().toLowerCase());
+    });
+    document.querySelectorAll('.bench-table tbody tr').forEach(row => {
+      const text = row.textContent.toLowerCase();
+      const modelCell = row.querySelector('.model-cell');
+      const modelName = modelCell ? modelCell.textContent.trim().toLowerCase() : '';
+      const isPartial = row.classList.contains('row-partial') || partialModels.has(modelName);
+      const matchQuery = !q || text.includes(q);
+      const matchLang = !only4l || !isPartial;
+      row.hidden = !(matchQuery && matchLang);
+    });
+    renderChart(getActivePanelId());
+  }
+
+  function selectTab(tab) {
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.setAttribute('tabindex', on ? '0' : '-1');
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    const pid = tab.getAttribute('aria-controls');
+    renderPodium(pid);
+    renderChart(pid);
+  }
+
+  tabs.forEach((tab, idx) => {
+    tab.setAttribute('tabindex', idx === 0 ? '0' : '-1');
+    tab.addEventListener('click', () => selectTab(tab));
+    tab.addEventListener('keydown', e => {
+      let next = null;
+      if (e.key === 'ArrowRight') next = tabs[(idx + 1) % tabs.length];
+      else if (e.key === 'ArrowLeft') next = tabs[(idx - 1 + tabs.length) % tabs.length];
+      else if (e.key === 'Home') next = tabs[0];
+      else if (e.key === 'End') next = tabs[tabs.length - 1];
+      if (next) {
+        e.preventDefault();
+        selectTab(next);
+        next.focus();
+      }
+    });
+  });
+
+  if (searchInput) searchInput.addEventListener('input', applyFilters);
+  if (filter4lBtn) {
+    filter4lBtn.addEventListener('click', () => {
+      only4l = !only4l;
+      filter4lBtn.setAttribute('aria-pressed', only4l ? 'true' : 'false');
+      applyFilters();
+    });
+  }
+
+  function parseCellVal(cell) {
+    if (cell.dataset.val !== undefined) return cell.dataset.val;
+    const raw = cell.textContent.trim().replace(/,/g, '');
+    const m = raw.match(/^[+-]?\d+(?:\.\d+)?/);
+    return m ? m[0] : raw;
+  }
+
+  document.querySelectorAll('table[data-sortable="true"]').forEach(table => {
+    const headers = Array.from(table.querySelectorAll('thead th.sortable'));
+    headers.forEach(th => {
+      th.addEventListener('click', () => {
+        const col = Number(th.dataset.col);
+        const currentSort = th.getAttribute('aria-sort');
+        let asc;
+        if (currentSort === 'ascending') asc = false;
+        else if (currentSort === 'descending') asc = true;
+        else asc = th.dataset.defaultDir === 'asc';
+
+        headers.forEach(h => h.removeAttribute('aria-sort'));
+        th.setAttribute('aria-sort', asc ? 'ascending' : 'descending');
+
+        const tbody = table.tBodies[0];
+        const rows = Array.from(tbody.rows);
+        rows.sort((a, b) => {
+          const av = parseCellVal(a.cells[col]);
+          const bv = parseCellVal(b.cells[col]);
+          const an = Number(av), bn = Number(bv);
+          const cmp = (!Number.isNaN(an) && !Number.isNaN(bn) && av !== '' && bv !== '')
+            ? (an - bn)
+            : av.localeCompare(bv);
+          return asc ? cmp : -cmp;
+        });
+        rows.forEach(r => tbody.appendChild(r));
+        renderChart(getActivePanelId());
       });
     });
   });
 
-  document.querySelectorAll('table[data-sortable="true"]').forEach(table => {
-    const headers = table.querySelectorAll('thead th.sortable');
-    headers.forEach(th => {
-      let asc = ['0'].includes(th.dataset.col);
-      th.addEventListener('click', () => {
-        const col = Number(th.dataset.col);
-        const tbody = table.tBodies[0];
-        const rows = Array.from(tbody.rows);
-        rows.sort((a, b) => {
-          const av = a.cells[col].dataset.val ?? a.cells[col].textContent.trim();
-          const bv = b.cells[col].dataset.val ?? b.cells[col].textContent.trim();
-          const an = Number(av), bn = Number(bv);
-          const cmp = (!Number.isNaN(an) && !Number.isNaN(bn)) ? (an - bn) : av.localeCompare(bv);
-          return asc ? cmp : -cmp;
-        });
-        asc = !asc;
-        rows.forEach(r => tbody.appendChild(r));
-      });
-    });
-  });
+  renderPodium('panel-4l');
+  renderChart('panel-4l');
 })();
 </script>
 </body>
